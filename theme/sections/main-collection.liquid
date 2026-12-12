@@ -1,0 +1,32 @@
+{%- comment -%}
+  Shop page: each product on its own coloured panel with the DOMA star behind it, like the product page.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="shop" aria-labelledby="shop-title-{{ section.id }}">
+  <div class="sec-head">
+    <h1 class="display h2 rise" id="shop-title-{{ section.id }}">{{ s.heading | default: collection.title }}</h1>
+    <p class="lede rise" style="--d: 90ms">{{ s.text }}</p>
+  </div>
+  {%- assign colors = s.panel_colors | split: ',' -%}
+  {%- assign stars = s.star_colors | split: ',' -%}
+  <div class="cards">
+    {%- for p in collection.products -%}
+      {%- assign i = forloop.index0 | modulo: colors.size -%}
+      <div class="rise" style="--d: {{ forloop.index0 | times: 90 }}ms">{%- render 'product-card', p: p, panel: colors[i], star: stars[i] -%}</div>
+    {%- else -%}
+      <p class="lede">Nothing here yet.</p>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The wax, the brush, or both together for 15% less." },
+    { "type": "text", "id": "panel_colors", "label": "Panel colours (comma separated)", "default": "#ffb6dc, #ffe3f0, #f6b6d4" },
+    { "type": "text", "id": "star_colors", "label": "Star colours (comma separated)", "default": "#ffe3f0, #ffb6dc, #ffe3f0" }
+  ]
+}
+{% endschema %}

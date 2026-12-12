@@ -1,0 +1,33 @@
+<header class="site-header" data-header>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><i></i><i></i></button>
+  <a href="{{ routes.root_url }}" class="wordmark" aria-label="{{ shop.name }}, home"><span class="logo-mask"></span></a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    {%- assign menu = linklists[section.settings.menu] -%}
+    {%- if menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Shop</a>
+      <a href="{{ pages['how-to'].url | default: '/pages/how-to' }}"{% if template.suffix == 'how-to' %} aria-current="page"{% endif %}>How to use</a>
+      <a href="{{ pages['about'].url | default: '/pages/about' }}"{% if template.suffix == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ pages['contact'].url | default: '/pages/contact' }}"{% if template.suffix == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+    {%- endif -%}
+  </nav>
+  <div class="header-tools">
+    <a class="ulink hide-sm" href="{{ routes.search_url | default: '/search' }}">Search</a>
+    <a class="ulink hide-sm" href="{{ routes.account_url | default: '/account' }}">Account</a>
+    <button class="bag-btn{% if cart.item_count == 0 %} is-empty{% endif %}" type="button" data-cart-open aria-label="Open cart, {{ cart.item_count }} items">
+      {%- render 'icon-cart', size: 22 -%}
+      <span class="bag-btn__n" data-cart-count>{{ cart.item_count }}</span>
+    </button>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

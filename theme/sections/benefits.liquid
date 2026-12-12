@@ -1,0 +1,19 @@
+<section class="benefits" aria-label="{{ section.settings.label }}">
+  <ul>
+    {%- for b in section.blocks -%}
+      <li {{ b.shopify_attributes }}><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits strip",
+  "settings": [ { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Why DOMA" } ],
+  "blocks": [ { "type": "item", "name": "Benefit", "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "text", "label": "Text" }
+  ] } ],
+  "presets": [{ "name": "Benefits strip" }]
+}
+{% endschema %}

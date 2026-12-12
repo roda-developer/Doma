@@ -1,0 +1,23 @@
+{%- comment -%}
+  Add-to-bag button for the Ajax cart: label + price pill.
+  Params: product (optional), name, price_cents, image (asset file), label, class
+{%- endcomment -%}
+{%- liquid
+  if product != blank
+    assign v = product.selected_or_first_available_variant
+    assign vid = v.id
+    assign pname = product.title
+    assign pc = v.price
+    assign img = product.featured_image | image_url: width: 300
+    assign available = v.available
+  else
+    assign vid = ''
+    assign pname = name
+    assign pc = price_cents
+    assign img = image | asset_url
+    assign available = true
+  endif
+-%}
+<button type="button" class="buy {{ class | default: '' }}" data-add="{{ vid }}" data-name="{{ pname | escape }}" data-price="{{ pc }}" data-img="{{ img }}"{% unless available %} disabled{% endunless %}>
+  <span class="buy__label">{%- if available -%}{{ label | default: 'Add to bag' }}{%- else -%}Sold out{%- endif -%}</span><span class="buy__price">{{ pc | money_without_trailing_zeros }}</span>
+</button>

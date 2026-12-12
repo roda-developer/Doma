@@ -1,0 +1,70 @@
+{%- assign s = section.settings -%}
+<section class="duo" aria-labelledby="duo-{{ section.id }}">
+  <div class="sec-head">
+    <h2 class="display h2 rise" id="duo-{{ section.id }}">{{ s.heading }}</h2>
+    <p class="lede rise" style="--d: 120ms">{{ s.text }}</p>
+  </div>
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign p = b.product
+      if p != blank
+        assign name = p.title
+        assign price = p.price | money_without_trailing_zeros
+        assign url = p.url
+      else
+        assign name = b.name
+        assign price = b.fallback_price | money_without_trailing_zeros
+        assign url = '#kit'
+      endif
+      assign flip = forloop.index | modulo: 2
+    -%}
+    <article class="duo__row{% if flip == 0 %} duo__row--flip{% endif %}" id="{{ b.anchor }}" {{ block.shopify_attributes }}>
+      <a class="duo__media rise" href="{{ url }}" aria-label="{{ name | escape }}">
+        {%- render 'pic', image: b.image, fallback: b.fallback_image, alt: b.image_alt, sizes: '(min-width: 900px) 55vw, 100vw' -%}
+      </a>
+      <div class="duo__info">
+        <h3 class="display h3 rise">{{ name }}</h3>
+        <p class="duo__meta rise" style="--d: 80ms">{{ b.meta }}</p>
+        <p class="rise" style="--d: 140ms">{{ b.description }}</p>
+        <ul class="stars rise" style="--d: 200ms">
+          {%- assign items = b.points | newline_to_br | split: '<br />' -%}
+          {%- for it in items -%}{%- assign t = it | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+        <div class="actions rise" style="--d: 260ms">
+          {%- render 'add-btn', product: p, name: b.name, price_cents: b.fallback_price, image: b.fallback_image, label: 'Add to bag' -%}
+          <a class="ulink ulink--strong" href="{{ url }}">Details</a>
+        </div>
+      </div>
+    </article>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to work together" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The stick holds, the brush shapes. A clean look in two minutes." }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "anchor", "label": "Anchor (for the menu)", "default": "wax" },
+        { "type": "text", "id": "name", "label": "Name if no product", "default": "Styling Hair Wax" },
+        { "type": "number", "id": "fallback_price", "label": "Price in cents if no product", "default": 2495 },
+        { "type": "text", "id": "meta", "label": "Short line", "default": "50 g stick" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "textarea", "id": "points", "label": "Points (one per line)" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-wax-studio.jpg" },
+        { "type": "text", "id": "image_alt", "label": "Image description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Products" }]
+}
+{% endschema %}

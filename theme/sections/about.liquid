@@ -1,0 +1,32 @@
+{%- liquid
+  assign s = section.settings
+  if s.image != blank
+    assign src = s.image | image_url: width: 1600
+  else
+    assign src = s.fallback_image | asset_url
+  endif
+-%}
+<section class="about" aria-labelledby="ab-{{ section.id }}">
+  <div class="about__text">
+    <h1 class="display h2 rise" id="ab-{{ section.id }}">{{ s.heading }}</h1>
+    <div class="about__body rise" style="--d: 90ms">{{ s.text }}</div>
+    {%- if s.button_label != blank -%}
+      <a class="buy rise" style="--d: 160ms" href="{{ routes.all_products_collection_url | default: '/collections/all' }}"><span class="buy__label">{{ s.button_label }}</span></a>
+    {%- endif -%}
+  </div>
+  <figure class="about__pic rise"><img src="{{ src }}" alt="{{ s.alt | escape }}" loading="eager" decoding="async"></figure>
+</section>
+
+{% schema %}
+{
+  "name": "About",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hey, you look really good" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>DOMA started with one idea: hair that stays in place without feeling stiff or greasy.</p><p>So we made a wax you swipe straight on, a brush that finishes the job, and wrote the line every one of us needs to hear on the cap.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop DOMA" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-hand-cap-city.jpg" },
+    { "type": "text", "id": "alt", "label": "Image description", "default": "The pink DOMA cap reading Hey! you look really good, held up with the city behind" }
+  ]
+}
+{% endschema %}

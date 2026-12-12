@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "howto": {
+      "type": "how-to",
+      "settings": {
+        "heading": "How to use DOMA",
+        "text": "Two minutes, on dry or freshly washed hair. Here's the routine."
+      },
+      "blocks": {
+        "a": {
+          "type": "step",
+          "settings": {
+            "title": "Swipe it on",
+            "text": "Glide the stick along your parting and over baby hairs.",
+            "fallback_image": "doma-hand-wax.jpg",
+            "alt": "A hand holding the open DOMA stick"
+          }
+        },
+        "b": {
+          "type": "step",
+          "settings": {
+            "title": "Brush it through",
+            "text": "Brush it toward your style: ponytail, bun or slick-back.",
+            "fallback_image": "doma-hand-brush.jpg",
+            "alt": "A hand holding the pink DOMA brush"
+          }
+        },
+        "c": {
+          "type": "step",
+          "settings": {
+            "title": "Take it with you",
+            "text": "Cap it and keep it in your bag for touch-ups.",
+            "fallback_image": "doma-hand-cap-city.jpg",
+            "alt": "The pink DOMA cap with the city behind"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "kit": {
+      "type": "bundle",
+      "settings": {
+        "product": "doma-kit",
+        "items": [
+          "styling-hair-wax",
+          "styling-brush"
+        ]
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "q0": {
+          "type": "qa",
+          "settings": {
+            "q": "What hair types is it for?",
+            "a": "<p>All of them: straight, wavy and curly. It's made for taming frizz, laying baby hairs and sleek ponytails and buns.</p>"
+          }
+        },
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "q": "Will it leave my hair stiff or greasy?",
+            "a": "<p>No. The hold is flexible: your style stays put but your hair still moves, with no wet look.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I use it on wet or dry hair?",
+            "a": "<p>Both. On dry hair for touch-ups during the day, on damp hair for a sleeker, tighter finish.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "q": "How long does a stick last?",
+            "a": "<p>It depends on how much you use, but with daily use a 50 g stick lasts several weeks.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I clean the brush?",
+            "a": "<p>Remove loose hair after each use and once a week wash the bristles with warm water and a little shampoo. Let it dry bristles down.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "q": "Do you ship Australia-wide?",
+            "a": "<p>Yes. Shipping is free on orders over A$60.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    }
+  },
+  "order": [
+    "howto",
+    "kit",
+    "faq"
+  ]
+}

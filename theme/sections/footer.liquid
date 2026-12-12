@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+<footer class="footer" aria-labelledby="footer-news">
+  <div class="footer__top">
+    <div class="footer__news">
+      <h2 class="display h3" id="footer-news">{{ s.heading }}</h2>
+      <p>{{ s.text }}</p>
+      {%- form 'customer', class: 'news-form', id: 'news-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="news-email">Your email</label>
+        <input id="news-email" type="email" name="contact[email]" placeholder="you@email.com" autocomplete="email" required>
+        <button class="buy buy--light" type="submit"><span class="buy__label">Sign up</span></button>
+        {%- if form.posted_successfully? -%}<p class="news-ok" role="status">You're in. Talk soon.</p>{%- endif -%}
+      {%- endform -%}
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <div>
+        <p class="footer__h">Shop</p>
+        <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">Shop all</a>
+        <a href="{{ pages['about'].url | default: '/pages/about' }}">About</a>
+        <a href="{{ pages['how-to'].url | default: '/pages/how-to' }}">How to use</a>
+      </div>
+      <div>
+        <p class="footer__h">Help</p>
+        <a href="{{ routes.root_url }}#faq">Shipping and FAQ</a>
+        <a href="/policies/refund-policy">Returns</a>
+        <a href="{{ pages['contact'].url | default: '/pages/contact' }}">Contact</a>
+      </div>
+      <div>
+        <p class="footer__h">Follow</p>
+        <a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer__base">
+    <a class="footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home"></a>
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }} · {{ s.place }}</span>
+    <a href="{{ s.instagram }}" target="_blank" rel="noopener">{{ s.handle }}</a>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "In my selfcare era" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Launches, restocks and styling tips. An email every now and then, never spam." },
+    { "type": "text", "id": "place", "label": "Place", "default": "Australia / Argentina" },
+    { "type": "text", "id": "handle", "label": "Instagram handle", "default": "@doma.hairwax" },
+    { "type": "text", "id": "instagram", "label": "Instagram URL", "default": "https://instagram.com/doma.hairwax" },
+    { "type": "text", "id": "tiktok", "label": "TikTok URL", "default": "https://www.tiktok.com/" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "about", "settings": {} }, "fav": { "type": "featured-products", "settings": { "heading": "Our favourites", "products": ["styling-hair-wax", "styling-brush", "doma-kit"] } } }, "order": ["main", "fav"] }

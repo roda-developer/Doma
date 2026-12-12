@@ -1,0 +1,59 @@
+{%- assign s = section.settings -%}
+<section class="ritual" id="ritual" aria-labelledby="ritual-{{ section.id }}" data-ritual>
+  <div class="sec-head">
+    <h2 class="display h2 rise" id="ritual-{{ section.id }}">{{ s.heading }}</h2>
+    <p class="lede rise" style="--d: 120ms">{{ s.text }}</p>
+  </div>
+
+  <div class="ritual__scroller" style="--n: {{ section.blocks.size }}">
+    <div class="ritual__sticky">
+      <div class="ritual__words">
+        <ol class="ritual__list" role="list">
+          {%- for block in section.blocks -%}<li{% if forloop.first %} class="is-on"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.word }}</li>{%- endfor -%}
+        </ol>
+        <div class="ritual__text">
+          {%- for block in section.blocks -%}<p{% if forloop.first %} class="is-on"{% endif %}>{{ block.settings.text }}</p>{%- endfor -%}
+        </div>
+      </div>
+      <div class="ritual__frame">
+        {%- for block in section.blocks -%}
+          {%- if forloop.first -%}{%- assign c = 'is-on' -%}{%- else -%}{%- assign c = '' -%}{%- endif -%}
+          {%- render 'pic', image: block.settings.image, fallback: block.settings.fallback_image, alt: block.settings.alt, class: c, sizes: '45vw' -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="ritual__steps" aria-hidden="true">{%- for block in section.blocks -%}<i class="ritual__step"></i>{%- endfor -%}</div>
+  </div>
+
+  <div class="ritual__mobile">
+    {%- for block in section.blocks -%}
+      <figure>
+        {%- render 'pic', image: block.settings.image, fallback: block.settings.fallback_image, alt: block.settings.alt, sizes: '100vw' -%}
+        <figcaption><h3 class="display">{{ block.settings.word }}</h3><p>{{ block.settings.text }}</p></figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ritual",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your everyday ritual" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Three moves, two minutes. Works on dry or freshly washed hair." }
+  ],
+  "blocks": [
+    {
+      "type": "step", "name": "Step",
+      "settings": [
+        { "type": "text", "id": "word", "label": "Word", "default": "Swipe." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-hand-wax.jpg" },
+        { "type": "text", "id": "alt", "label": "Image description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ritual" }]
+}
+{% endschema %}

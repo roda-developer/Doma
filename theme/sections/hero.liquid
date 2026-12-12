@@ -1,0 +1,68 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  if p != blank
+    assign v = p.selected_or_first_available_variant
+    assign price = v.price | money_without_trailing_zeros
+    assign vid = v.id
+    assign pname = p.title
+    assign pimg = p.featured_image | image_url: width: 300
+    assign pc = v.price
+  else
+    assign price = s.fallback_price | money_without_trailing_zeros
+    assign vid = ''
+    assign pname = 'Styling Hair Wax'
+    assign pimg = 'doma-wax-studio.jpg' | asset_url
+    assign pc = s.fallback_price
+  endif
+  if s.image != blank
+    assign desk = s.image | image_url: width: 2400
+  else
+    assign desk = 'doma-hero.webp' | asset_url
+  endif
+  if s.image_mobile != blank
+    assign mob = s.image_mobile | image_url: width: 900
+  else
+    assign mob = 'doma-hero-mobile.webp' | asset_url
+  endif
+-%}
+<section class="hero" aria-labelledby="hero-{{ section.id }}">
+  <picture class="hero__pic">
+    <source media="(max-width: 759px)" srcset="{{ mob }}">
+    <img src="{{ desk }}" alt="{{ s.image_alt | escape }}" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero__copy">
+    <h1 class="display hero__title" id="hero-{{ section.id }}">
+      <span class="ln"><span>{{ s.line_1 }}</span></span>
+      <span class="ln"><span>{{ s.line_2 }}</span></span>
+    </h1>
+    <p class="hero__text rise" style="--d: 450ms">{%- if s.text_mobile != blank -%}<span class="hide-sm">{{ s.text }}</span><span class="show-sm">{{ s.text_mobile }}</span>{%- else -%}{{ s.text }}{%- endif -%}</p>
+    <div class="hero__actions rise" style="--d: 600ms">
+      <button type="button" class="buy" data-add="{{ vid }}" data-name="{{ pname | escape }}" data-price="{{ pc }}" data-img="{{ pimg }}">
+        <span class="buy__label">{{ s.button_label }}</span><span class="buy__price">{{ price }}</span>
+      </button>
+      <a class="ulink ulink--strong" href="{{ s.link_url | default: all_products['doma-kit'].url | default: '#kit' }}">{{ s.link_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)", "info": "Landscape. The product sits on the left; the text goes on the right." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)", "info": "Portrait. Leave clean space at the top for the text." },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "DOMA wax stick, open, next to its cap reading Hey! you look really good, on an acrylic riser in a pink set" },
+    { "type": "text", "id": "line_1", "label": "Headline, line 1", "default": "Every hair," },
+    { "type": "text", "id": "line_2", "label": "Headline, line 2", "default": "in its place." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Styling Hair Wax is a 50 g stick that tames frizz and smooths baby hairs, without leaving your hair stiff or greasy." },
+    { "type": "textarea", "id": "text_mobile", "label": "Text on phones (shorter)", "default": "A 50 g wax stick that tames frizz and baby hairs. Never stiff, never greasy." },
+    { "type": "product", "id": "product", "label": "Product for the button" },
+    { "type": "number", "id": "fallback_price", "label": "Price in cents if no product", "default": 2495 },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add to bag" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Shop the kit" },
+    { "type": "url", "id": "link_url", "label": "Link URL" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<section class="beach" id="on-the-go" aria-labelledby="beach-{{ section.id }}">
+  <div class="beach__main rise">
+    {%- render 'pic', image: s.image_1, fallback: 'doma-sand-golden.jpg', alt: 'DOMA wax and brush on the sand at sunset', sizes: '(min-width: 900px) 66vw, 100vw' -%}
+    <div class="beach__copy">
+      <h2 class="display h2" id="beach-{{ section.id }}">{{ s.heading }}</h2>
+      <p>{{ s.text }}</p>
+      <a class="buy buy--white" href="{{ s.button_link | default: '#kit' }}"><span class="buy__label">{{ s.button_label }}</span></a>
+    </div>
+  </div>
+  <figure class="beach__side rise" style="--d: 120ms">{%- render 'pic', image: s.image_2, fallback: 'doma-beach-hand-2.jpg', alt: 'A hand holding the DOMA wax by the sea', sizes: '30vw' -%}</figure>
+  <figure class="beach__side rise" style="--d: 220ms">{%- render 'pic', image: s.image_3, fallback: 'doma-sand-1.jpg', alt: 'DOMA wax in the sand next to the pink brush', sizes: '30vw' -%}</figure>
+</section>
+
+{% schema %}
+{
+  "name": "On the go",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Bathroom to beach" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The 50 g stick fits in any pocket. Fix your ponytail after a swim, in the wind or before you head out, without sticky hands." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Build your kit" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "image_picker", "id": "image_1", "label": "Main image" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3" }
+  ],
+  "presets": [{ "name": "On the go" }]
+}
+{% endschema %}
