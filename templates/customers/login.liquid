@@ -1,0 +1,18 @@
+<section class="plain plain--narrow" aria-labelledby="t">
+  <h1 class="display h2" id="t">Log in</h1>
+  {%- form 'customer_login', class: 'contact__form' -%}
+    {{ form.errors | default_errors }}
+    <label>Email<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Password<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+    <button class="buy" type="submit"><span class="buy__label">Log in</span></button>
+  {%- endform -%}
+  <p><a class="ulink" href="{{ routes.account_register_url }}">Create an account</a> · <a class="ulink" href="#recover" onclick="document.getElementById('recover').hidden=false">Forgot your password?</a></p>
+  <div id="recover" hidden>
+    {%- form 'recover_customer_password', class: 'contact__form' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p class="contact__ok">Check your email for a reset link.</p>{%- endif -%}
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <button class="buy" type="submit"><span class="buy__label">Send reset link</span></button>
+    {%- endform -%}
+  </div>
+</section>

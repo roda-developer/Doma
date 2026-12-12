@@ -1,0 +1,18 @@
+{
+  "general": {
+    "404": {
+      "title": "Page not found"
+    },
+    "search": {
+      "title": "Search"
+    }
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Nothing here yet."
+  },
+  "customer": {
+    "login": "Log in",
+    "register": "Create account"
+  }
+}

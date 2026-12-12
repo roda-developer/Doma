@@ -1,0 +1,16 @@
+{%- comment -%}
+  Imagen con respaldo: usa la imagen elegida en el editor; si no hay, la del tema.
+  Parámetros: image, fallback (archivo en assets), alt, sizes, loading, class, width
+{%- endcomment -%}
+{%- liquid
+  assign w = width | default: 1600
+  assign ld = loading | default: 'lazy'
+  if image != blank
+    assign src = image | image_url: width: w
+    assign a = alt | default: image.alt | escape
+  else
+    assign src = fallback | asset_url
+    assign a = alt | escape
+  endif
+-%}
+<img width="1000" height="1250" src="{{ src }}" alt="{{ a }}" loading="{{ ld }}"{% if sizes %} sizes="{{ sizes }}"{% endif %}{% if class %} class="{{ class }}"{% endif %} decoding="async">

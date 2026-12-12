@@ -1,0 +1,36 @@
+<section class="plain" aria-labelledby="cart-title">
+  <h1 class="display h2" id="cart-title">Your bag</h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cartpage">
+      <ul class="cartpage__list" role="list">
+        {%- for item in cart.items -%}
+          <li class="cartpage__line">
+            {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="" width="80" height="80" loading="lazy">{%- endif -%}
+            <a href="{{ item.url }}" class="cartpage__name">{{ item.product.title }}{% unless item.variant.title contains 'Default' %} · {{ item.variant.title }}{% endunless %}</a>
+            <label class="visually-hidden" for="q-{{ forloop.index }}">Quantity</label>
+            <input class="cartpage__qty" id="q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+            <span class="cartpage__price">{{ item.final_line_price | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="cartpage__foot">
+        <p class="cartpage__total">Total <strong>{{ cart.total_price | money }}</strong></p>
+        <p>Shipping is worked out at checkout. Free Australia-wide over A$60.</p>
+        <div class="actions">
+          <button class="buy" type="submit" name="checkout"><span class="buy__label">Checkout</span></button>
+          <button class="ulink" type="submit" name="update">Update bag</button>
+        </div>
+      </div>
+    </form>
+  {%- else -%}
+    <p class="plain__body">Nothing here yet. Your hair is waiting.</p>
+    <a class="buy" href="{{ routes.all_products_collection_url }}"><span class="buy__label">Shop DOMA</span></a>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

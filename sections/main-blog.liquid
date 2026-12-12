@@ -1,0 +1,15 @@
+<section class="plain" aria-labelledby="blog-title">
+  <h1 class="display h2" id="blog-title">{{ blog.title }}</h1>
+  {%- paginate blog.articles by 12 -%}
+  <ul class="plain__links" role="list">
+    {%- for a in blog.articles -%}<li><a class="ulink ulink--strong" href="{{ a.url }}">{{ a.title }}</a> <span>{{ a.published_at | date: '%-d %B %Y' }}</span></li>{%- endfor -%}
+  </ul>
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

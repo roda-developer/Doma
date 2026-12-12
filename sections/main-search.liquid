@@ -1,0 +1,25 @@
+<section class="plain" aria-labelledby="search-title">
+  <h1 class="display h2" id="search-title">Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="news-form">
+    <label class="visually-hidden" for="search-q">Search the shop</label>
+    <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Wax, brush, kit..." autocomplete="off">
+    <input type="hidden" name="type" value="product">
+    <button class="buy" type="submit"><span class="buy__label">Search</span></button>
+  </form>
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      <div class="cards cards--flush">
+        {%- for p in search.results -%}{%- if p.object_type == 'product' -%}{%- render 'product-card', p: p -%}{%- endif -%}{%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="plain__body">Nothing found for “{{ search.terms | escape }}”.</p>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

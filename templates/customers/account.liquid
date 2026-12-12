@@ -1,0 +1,11 @@
+<section class="plain" aria-labelledby="t">
+  <h1 class="display h2" id="t">Hi {{ customer.first_name | default: 'there' }}</h1>
+  <p><a class="ulink" href="{{ routes.account_addresses_url }}">Addresses ({{ customer.addresses_count }})</a> · <a class="ulink" href="{{ routes.account_logout_url }}">Log out</a></p>
+  {%- paginate customer.orders by 20 -%}
+  {%- if customer.orders.size > 0 -%}
+    <ul class="plain__links" role="list">
+      {%- for order in customer.orders -%}<li><a class="ulink ulink--strong" href="{{ order.customer_url }}">Order {{ order.name }}</a> <span>{{ order.created_at | date: '%-d %B %Y' }} · {{ order.fulfillment_status_label }} · {{ order.total_price | money }}</span></li>{%- endfor -%}
+    </ul>
+  {%- else -%}<p class="plain__body">No orders yet.</p>{%- endif -%}
+  {%- endpaginate -%}
+</section>

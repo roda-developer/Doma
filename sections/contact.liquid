@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="contact" aria-labelledby="ct-{{ section.id }}">
+  <div class="contact__intro">
+    <h1 class="display h2 rise" id="ct-{{ section.id }}">{{ s.heading }}</h1>
+    <p class="lede rise" style="--d: 90ms">{{ s.text }}</p>
+    <ul class="contact__ways rise" style="--d: 160ms">
+      {%- if s.instagram != blank -%}<li><strong>Instagram</strong><a class="ulink" href="{{ s.instagram }}" target="_blank" rel="noopener">{{ s.instagram_label }}</a></li>{%- endif -%}
+      {%- if s.email != blank -%}<li><strong>Email</strong><a class="ulink" href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
+    </ul>
+    {%- if s.image != blank -%}{%- assign src = s.image | image_url: width: 1200 -%}{%- else -%}{%- assign src = s.fallback_image | asset_url -%}{%- endif -%}
+    <figure class="contact__pic rise" style="--d: 220ms"><img width="1000" height="1250" src="{{ src }}" alt="{{ s.alt | escape }}" loading="lazy" decoding="async"></figure>
+  </div>
+  {%- form 'contact', class: 'contact__form rise', id: 'contact-form' -%}
+    {%- if form.posted_successfully? -%}<p class="contact__ok" role="status">Thanks, we'll get back to you soon.</p>{%- endif -%}
+    <label><span>Name</span><input type="text" name="contact[name]" autocomplete="name" required></label>
+    <label><span>Email</span><input type="email" name="contact[email]" autocomplete="email" required></label>
+    <label><span>Message</span><textarea name="contact[body]" rows="5" required></textarea></label>
+    <button class="buy" type="submit"><span class="buy__label">Send message</span></button>
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Say hi" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Questions about your order or which product suits your hair? Send us a message." },
+    { "type": "url", "id": "instagram", "label": "Instagram link", "default": "https://instagram.com/domayourstyle" },
+    { "type": "text", "id": "instagram_label", "label": "Instagram handle", "default": "@domayourstyle" },
+    { "type": "text", "id": "email", "label": "Email address" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-beach-hand.jpg" },
+    { "type": "text", "id": "alt", "label": "Image description", "default": "The DOMA cap held up on the beach" }
+  ]
+}
+{% endschema %}

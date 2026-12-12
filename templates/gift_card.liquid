@@ -1,0 +1,19 @@
+{% layout none %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your {{ shop.name }} gift card</title>
+  {{ 'doma.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="plain plain--center">
+    <h1 class="display h2">Your gift card</h1>
+    <p class="plain__body">{{ gift_card.balance | money }} to spend at {{ shop.name }}.</p>
+    <p class="plain__body"><strong>{{ gift_card.code | format_code }}</strong></p>
+    {%- if gift_card.expires_on -%}<p>Valid until {{ gift_card.expires_on | date: '%-d %B %Y' }}</p>{%- endif -%}
+    <a class="buy" href="{{ shop.url }}"><span class="buy__label">Shop DOMA</span></a>
+  </main>
+</body>
+</html>

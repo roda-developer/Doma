@@ -1,0 +1,13 @@
+<article class="plain" aria-labelledby="art-title">
+  <h1 class="display h2" id="art-title">{{ article.title }}</h1>
+  <p>{{ article.published_at | date: '%-d %B %Y' }}</p>
+  {%- if article.image -%}<img width="1000" height="1250" class="plain__img" src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.image.alt | escape }}">{%- endif -%}
+  <div class="plain__body rte">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

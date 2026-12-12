@@ -1,0 +1,75 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign v = p.selected_or_first_available_variant
+  assign sum = 0
+  for item in s.items
+    assign sum = sum | plus: item.selected_or_first_available_variant.price
+  endfor
+  if sum == 0
+    assign sum = v.compare_at_price | default: v.price
+  endif
+  assign saved = sum | minus: v.price
+  if p.metafields.doma.cutout != blank
+    assign cut = p.metafields.doma.cutout | image_url: width: 1200
+  else
+    assign cut = p.featured_image | image_url: width: 1200
+  endif
+-%}
+{%- if p != blank -%}
+<section class="combo" id="{{ s.anchor | default: 'kit' }}" aria-labelledby="bd-{{ section.id }}" data-combo>
+  <div class="combo__head">
+    <h2 class="display combo__title" id="bd-{{ section.id }}">{{ s.heading }}</h2>
+    <p class="combo__lede">{{ s.text }}</p>
+  </div>
+
+  <ol class="combo__sum" role="list">
+    {%- for item in s.items -%}
+      {%- assign iv = item.selected_or_first_available_variant -%}
+      {%- if item.metafields.doma.cutout != blank -%}{%- assign icut = item.metafields.doma.cutout | image_url: width: 700 -%}{%- else -%}{%- assign icut = item.featured_image | image_url: width: 700 -%}{%- endif -%}
+      {%- unless forloop.first -%}<li class="combo__op" aria-hidden="true" style="--i: {{ forloop.index0 | times: 2 | minus: 1 }}">+</li>{%- endunless -%}
+      <li class="combo__part" style="--i: {{ forloop.index0 | times: 2 }}">
+        <a class="combo__tile" href="{{ item.url }}">
+          <img width="1000" height="1250" src="{{ icut }}" alt="" loading="lazy" decoding="async">
+          <span class="combo__tag"><span>{{ item.title }}</span><s>{{ iv.price | money_without_trailing_zeros }}</s></span>
+        </a>
+      </li>
+    {%- endfor -%}
+    <li class="combo__op combo__op--eq" aria-hidden="true" style="--i: {{ s.items.size | times: 2 | minus: 1 }}">=</li>
+    <li class="combo__part combo__part--kit" style="--i: {{ s.items.size | times: 2 }}">
+      <a class="combo__tile combo__tile--kit" href="{{ p.url }}">
+        <span class="pdp__star" aria-hidden="true"></span>
+        <img width="1000" height="1250" src="{{ cut }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
+        {%- if saved > 0 -%}<span class="combo__stamp">Save<br>{{ saved | money_without_trailing_zeros }}</span>{%- endif -%}
+      </a>
+    </li>
+  </ol>
+
+  <div class="combo__buy">
+    <p class="combo__price">
+      <span class="visually-hidden">{{ p.title }}:</span>
+      <strong data-combo-price data-from="{{ sum }}" data-to="{{ v.price }}">{{ v.price | money_without_trailing_zeros }}</strong>
+      {%- if saved > 0 -%}<s>{{ sum | money_without_trailing_zeros }}</s>{%- endif -%}
+    </p>
+    <div class="actions">
+      <button type="button" class="buy buy--light" data-add="{{ v.id }}" data-name="{{ p.title | escape }}" data-price="{{ v.price }}" data-img="{{ p.featured_image | image_url: width: 300 }}"><span class="buy__label">{{ s.button_label }}</span></button>
+      <a class="ulink ulink--strong" href="{{ p.url }}">See the kit</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kit offer",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "kit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Better together" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Wax to lay it down, brush to smooth it. Get both for 15% less." },
+    { "type": "product", "id": "product", "label": "Kit product" },
+    { "type": "product_list", "id": "items", "label": "What's inside (shown as Wax + Brush = Kit)", "limit": 3 },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add the kit to bag" }
+  ],
+  "presets": [{ "name": "Kit offer" }]
+}
+{% endschema %}

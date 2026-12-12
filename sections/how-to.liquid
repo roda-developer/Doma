@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<section class="howto" id="{{ s.anchor | default: 'how-to' }}" aria-labelledby="ht-{{ section.id }}">
+  <div class="sec-head sec-head--tight">
+    {%- if template.name == 'page' -%}<h1 class="display h2 rise" id="ht-{{ section.id }}">{{ s.heading }}</h1>{%- else -%}<h2 class="display h3 rise" id="ht-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<p class="lede rise" style="--d: 90ms">{{ s.text }}</p>{%- endif -%}
+  </div>
+  <ol class="howto__steps">
+    {%- for b in section.blocks -%}
+      {%- liquid
+        if b.settings.image != blank
+          assign src = b.settings.image | image_url: width: 900
+        else
+          assign src = b.settings.fallback_image | asset_url
+        endif
+      -%}
+      <li class="rise" style="--d: {{ forloop.index0 | times: 90 }}ms" {{ b.shopify_attributes }}>
+        <figure><img width="1000" height="1250" src="{{ src }}" alt="{{ b.settings.alt | escape }}" loading="lazy" decoding="async"></figure>
+        <h3><span class="howto__n" aria-hidden="true">{{ forloop.index }}</span>{{ b.settings.title }}</h3>
+        <p>{{ b.settings.text }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "How to use",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "how-to" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to use it" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Three steps, about two minutes. Works on dry or freshly washed hair." }
+  ],
+  "blocks": [ { "type": "step", "name": "Step", "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "fallback_image", "label": "Theme image (file)" },
+    { "type": "text", "id": "alt", "label": "Image description" }
+  ] } ],
+  "presets": [{ "name": "How to use" }]
+}
+{% endschema %}

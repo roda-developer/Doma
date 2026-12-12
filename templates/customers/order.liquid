@@ -1,0 +1,9 @@
+<section class="plain" aria-labelledby="t">
+  <h1 class="display h2" id="t">Order {{ order.name }}</h1>
+  <p>{{ order.created_at | date: '%-d %B %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <ul class="plain__links" role="list">
+    {%- for line in order.line_items -%}<li>{{ line.title }} × {{ line.quantity }} <span>{{ line.final_line_price | money }}</span></li>{%- endfor -%}
+  </ul>
+  <p class="cartpage__total">Total <strong>{{ order.total_price | money }}</strong></p>
+  <p><a class="ulink" href="{{ routes.account_url }}">Back to your account</a></p>
+</section>

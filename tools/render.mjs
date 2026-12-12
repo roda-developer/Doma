@@ -6,9 +6,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const T = p => path.join(ROOT, 'theme', p);
+const T = p => path.join(ROOT, p);
 const OUT = path.join(ROOT, 'preview');
-const ASSETS = '/theme/assets/';
+const ASSETS = '/assets/';
 
 const pre = src => src.replace(/posted_successfully\?/g, 'posted_successfully');
 

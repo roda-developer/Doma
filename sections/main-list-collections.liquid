@@ -1,0 +1,13 @@
+<section class="plain" aria-labelledby="lc-title">
+  <h1 class="display h2" id="lc-title">Collections</h1>
+  <ul class="plain__links" role="list">
+    {%- for c in collections -%}<li><a class="ulink ulink--strong" href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "List collections",
+  "settings": []
+}
+{% endschema %}
