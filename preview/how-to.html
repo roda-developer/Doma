@@ -14,8 +14,13 @@
       --logo-stack-mask: url("/theme/assets/logo-stack.png");
       --star-mask: url("/theme/assets/iso-star.png");
     }
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("/theme/assets/doma-cursor.png") 16 16, auto; }
+      a, button, summary, label, select, [role="button"], .pdp__slide { cursor: url("/theme/assets/doma-cursor-hover.png") 16 16, pointer; }
+      input, textarea { cursor: text; }
+    }
   </style>
-  <link rel="stylesheet" href="/theme/assets/doma.css?v=mxl0683p">
+  <link rel="stylesheet" href="/theme/assets/doma.css?v=mxl0cx28">
   
 </head>
 <body class="tpl-page">
@@ -185,6 +190,6 @@
       preview: true
     };
   </script>
-  <script src="/theme/assets/doma.js?v=mxl0683p" defer></script>
+  <script src="/theme/assets/doma.js?v=mxl0cx28" defer></script>
 </body>
 </html>

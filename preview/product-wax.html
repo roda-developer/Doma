@@ -14,8 +14,13 @@
       --logo-stack-mask: url("/theme/assets/logo-stack.png");
       --star-mask: url("/theme/assets/iso-star.png");
     }
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("/theme/assets/doma-cursor.png") 16 16, auto; }
+      a, button, summary, label, select, [role="button"], .pdp__slide { cursor: url("/theme/assets/doma-cursor-hover.png") 16 16, pointer; }
+      input, textarea { cursor: text; }
+    }
   </style>
-  <link rel="stylesheet" href="/theme/assets/doma.css?v=mxl0683p">
+  <link rel="stylesheet" href="/theme/assets/doma.css?v=mxl0cx28">
   
 </head>
 <body class="tpl-product">
@@ -44,20 +49,20 @@
 
   <div class="pdp__media" data-carousel>
     <div class="pdp__stage">
-      <div class="pdp__gallery" data-track tabindex="0" role="region" aria-label="Styling Hair Wax photos">
+      <div class="pdp__gallery" data-track data-zoom tabindex="0" role="region" aria-label="Styling Hair Wax photos">
         <figure class="pdp__slide pdp__slide--panel">
           <span class="pdp__star" aria-hidden="true"></span>
-          <img src="/theme/assets/doma-cut-wax.webp" alt="Styling Hair Wax" fetchpriority="high" decoding="async">
+          <img src="/theme/assets/doma-cut-wax.webp" alt="Styling Hair Wax" data-full="/theme/assets/doma-cut-wax.webp" fetchpriority="high" decoding="async">
         </figure><figure class="pdp__slide">
-            <img src="/theme/assets/doma-studio-wax.webp" alt="Wax stick and its cap in the studio" loading="lazy" decoding="async">
+            <img src="/theme/assets/doma-studio-wax.webp" data-full="/theme/assets/doma-studio-wax.webp" alt="Wax stick and its cap in the studio" loading="lazy" decoding="async">
           </figure><figure class="pdp__slide">
-            <img src="/theme/assets/doma-hand-wax.jpg" alt="Wax stick held in one hand" loading="lazy" decoding="async">
+            <img src="/theme/assets/doma-hand-wax.jpg" data-full="/theme/assets/doma-hand-wax.jpg" alt="Wax stick held in one hand" loading="lazy" decoding="async">
           </figure><figure class="pdp__slide">
-            <img src="/theme/assets/doma-window-wax.jpg" alt="Wax stick and cap on a sunny windowsill" loading="lazy" decoding="async">
+            <img src="/theme/assets/doma-window-wax.jpg" data-full="/theme/assets/doma-window-wax.jpg" alt="Wax stick and cap on a sunny windowsill" loading="lazy" decoding="async">
           </figure><figure class="pdp__slide">
-            <img src="/theme/assets/doma-hand-cap.jpg" alt="The cap reading Hey! you look really good" loading="lazy" decoding="async">
+            <img src="/theme/assets/doma-hand-cap.jpg" data-full="/theme/assets/doma-hand-cap.jpg" alt="The cap reading Hey! you look really good" loading="lazy" decoding="async">
           </figure><figure class="pdp__slide">
-            <img src="/theme/assets/doma-window-wax-2.jpg" alt="Wax stick by the window" loading="lazy" decoding="async">
+            <img src="/theme/assets/doma-window-wax-2.jpg" data-full="/theme/assets/doma-window-wax-2.jpg" alt="Wax stick by the window" loading="lazy" decoding="async">
           </figure></div>
       <button type="button" class="arrow arrow--prev pdp__arrow" data-prev aria-label="Previous photo"><span aria-hidden="true"></span></button>
       <button type="button" class="arrow arrow--next pdp__arrow" data-next aria-label="Next photo"><span aria-hidden="true"></span></button>
@@ -261,6 +266,6 @@
       preview: true
     };
   </script>
-  <script src="/theme/assets/doma.js?v=mxl0683p" defer></script>
+  <script src="/theme/assets/doma.js?v=mxl0cx28" defer></script>
 </body>
 </html>

@@ -29,15 +29,15 @@
 
   <div class="pdp__media" data-carousel>
     <div class="pdp__stage">
-      <div class="pdp__gallery" data-track tabindex="0" role="region" aria-label="{{ product.title | escape }} photos">
+      <div class="pdp__gallery" data-track data-zoom tabindex="0" role="region" aria-label="{{ product.title | escape }} photos">
         <figure class="pdp__slide pdp__slide--panel">
           <span class="pdp__star" aria-hidden="true"></span>
-          <img src="{{ cut }}" alt="{{ product.title | escape }}" fetchpriority="high" decoding="async">
+          <img src="{{ cut }}" alt="{{ product.title | escape }}" data-full="{{ cut }}" fetchpriority="high" decoding="async">
         </figure>
         {%- for media in product.media -%}
           {%- if forloop.first and s.skip_first_media -%}{%- continue -%}{%- endif -%}
           <figure class="pdp__slide">
-            <img src="{{ media.preview_image | image_url: width: 1600 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async">
+            <img src="{{ media.preview_image | image_url: width: 1600 }}" data-full="{{ media.preview_image | image_url: width: 2400 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async">
           </figure>
         {%- endfor -%}
       </div>

@@ -317,6 +317,39 @@
     update();
   });
 
+  /* ---------- Photo viewer: tap a product photo to see it whole ---------- */
+  $$('[data-zoom]').forEach(gal => {
+    const imgs = $$('img', gal);
+    let lb, track, prev, next, count, opener;
+    const build = () => {
+      lb = document.createElement('dialog'); lb.className = 'lb'; lb.setAttribute('aria-label', 'Photos');
+      lb.innerHTML = `<div class="lb__track">${imgs.map((im, i) => `<figure class="lb__slide${im.closest('.pdp__slide--panel') ? ' lb__slide--panel' : ''}"><img src="${esc(im.dataset.full || im.currentSrc || im.src)}" alt="${esc(im.alt)}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('')}</div>
+        <button type="button" class="lb__close" aria-label="Close">&times;</button>
+        <button type="button" class="lb__nav lb__nav--prev" aria-label="Previous photo">&lsaquo;</button>
+        <button type="button" class="lb__nav lb__nav--next" aria-label="Next photo">&rsaquo;</button>
+        <p class="lb__count" aria-live="polite"></p>`;
+      document.body.appendChild(lb);
+      track = $('.lb__track', lb); prev = $('.lb__nav--prev', lb); next = $('.lb__nav--next', lb); count = $('.lb__count', lb);
+      const at = () => Math.round(track.scrollLeft / track.clientWidth);
+      const sync = () => { const i = at(); count.textContent = `${i + 1} / ${imgs.length}`; prev.disabled = i === 0; next.disabled = i === imgs.length - 1; };
+      track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+      prev.onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      next.onclick = () => track.scrollBy({ left: track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      $('.lb__close', lb).onclick = () => lb.close();
+      lb.addEventListener('click', e => { if (e.target.classList.contains('lb__slide')) lb.close(); });
+      lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') prev.click(); if (e.key === 'ArrowRight') next.click(); });
+      lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener && opener.focus({ preventScroll: true }); });
+      lb.sync = sync;
+    };
+    gal.addEventListener('click', e => {
+      const fig = e.target.closest('.pdp__slide'); if (!fig) return;
+      if (!lb) build();
+      const i = imgs.indexOf($('img', fig));
+      opener = gal; document.documentElement.style.overflow = 'hidden';
+      lb.showModal(); track.scrollLeft = i * track.clientWidth; lb.sync(); $('.lb__close', lb).focus();
+    });
+  });
+
   /* ---------- Product details: open side by side on desktop, folded on phones ---------- */
   if (matchMedia('(max-width: 899px)').matches) $$('[data-fold]').forEach((d, i) => { if (i) d.open = false; });
 

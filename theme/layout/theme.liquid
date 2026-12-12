@@ -16,6 +16,11 @@
       --logo-stack-mask: url("{{ 'logo-stack.png' | asset_url }}");
       --star-mask: url("{{ 'iso-star.png' | asset_url }}");
     }
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("{{ 'doma-cursor.png' | asset_url }}") 16 16, auto; }
+      a, button, summary, label, select, [role="button"], .pdp__slide { cursor: url("{{ 'doma-cursor-hover.png' | asset_url }}") 16 16, pointer; }
+      input, textarea { cursor: text; }
+    }
   </style>
   {{ 'doma.css' | asset_url | stylesheet_tag }}
   {{ content_for_header }}
