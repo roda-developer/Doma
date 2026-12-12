@@ -11,7 +11,8 @@
     </div>
   </div>
   <div class="featured__track" data-track tabindex="0" role="region" aria-label="{{ s.heading | escape }}">
-    {%- for p in s.products -%}
+    {%- assign list = s.products -%}{%- if list == blank or list.size == 0 -%}{%- assign list = collections.all.products -%}{%- endif -%}
+    {%- for p in list limit: 12 -%}
       {%- assign i = forloop.index0 | modulo: colors.size -%}
       <div class="featured__item">{%- render 'product-card', p: p, panel: colors[i], star: stars[i], compact: true -%}</div>
     {%- endfor -%}

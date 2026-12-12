@@ -1,6 +1,15 @@
 {%- liquid
   assign s = section.settings
   assign p = s.product
+  if p == blank
+  for cand in collections.all.products
+      assign t = cand.title | downcase
+      if t contains 'wax'
+        assign p = cand
+        break
+      endif
+    endfor
+  endif
   if p != blank
     assign v = p.selected_or_first_available_variant
     assign price = v.price | money_without_trailing_zeros

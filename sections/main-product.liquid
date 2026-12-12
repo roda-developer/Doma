@@ -20,6 +20,15 @@
     assign total = total | minus: 1
   endif
   assign up = s.upsell
+  if up == blank
+  for cand in collections.all.products
+      assign t = cand.title | downcase
+      if t contains 'kit'
+        assign up = cand
+        break
+      endif
+    endfor
+  endif
   if up != blank and up.id == product.id
     assign up = blank
   endif

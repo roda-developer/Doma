@@ -1,10 +1,28 @@
 {%- liquid
   assign s = section.settings
   assign p = s.product
+  if p == blank
+  for cand in collections.all.products
+      assign t = cand.title | downcase
+      if t contains 'kit'
+        assign p = cand
+        break
+      endif
+    endfor
+  endif
+  assign items = s.items
+  if items == blank or items.size == 0
+    assign items = collections.all.products | where: 'available'
+  endif
   assign v = p.selected_or_first_available_variant
   assign sum = 0
-  for item in s.items
+  assign n = 0
+  for item in items
+    if item.id == p.id or n == 2
+      continue
+    endif
     assign sum = sum | plus: item.selected_or_first_available_variant.price
+    assign n = n | plus: 1
   endfor
   if sum == 0
     assign sum = v.compare_at_price | default: v.price
@@ -24,19 +42,22 @@
   </div>
 
   <ol class="combo__sum" role="list">
-    {%- for item in s.items -%}
+    {%- assign k = 0 -%}
+    {%- for item in items -%}
+      {%- if item.id == p.id or k == 2 -%}{%- continue -%}{%- endif -%}
       {%- assign iv = item.selected_or_first_available_variant -%}
       {%- if item.metafields.doma.cutout != blank -%}{%- assign icut = item.metafields.doma.cutout | image_url: width: 700 -%}{%- else -%}{%- assign icut = item.featured_image | image_url: width: 700 -%}{%- endif -%}
-      {%- unless forloop.first -%}<li class="combo__op" aria-hidden="true" style="--i: {{ forloop.index0 | times: 2 | minus: 1 }}">+</li>{%- endunless -%}
-      <li class="combo__part" style="--i: {{ forloop.index0 | times: 2 }}">
+      {%- if k > 0 -%}<li class="combo__op" aria-hidden="true" style="--i: {{ k | times: 2 | minus: 1 }}">+</li>{%- endif -%}
+      <li class="combo__part" style="--i: {{ k | times: 2 }}">
         <a class="combo__tile" href="{{ item.url }}">
           <img width="1000" height="1250" src="{{ icut }}" alt="" loading="lazy" decoding="async">
           <span class="combo__tag"><span>{{ item.title }}</span><s>{{ iv.price | money_without_trailing_zeros }}</s></span>
         </a>
       </li>
+      {%- assign k = k | plus: 1 -%}
     {%- endfor -%}
-    <li class="combo__op combo__op--eq" aria-hidden="true" style="--i: {{ s.items.size | times: 2 | minus: 1 }}">=</li>
-    <li class="combo__part combo__part--kit" style="--i: {{ s.items.size | times: 2 }}">
+    <li class="combo__op combo__op--eq" aria-hidden="true" style="--i: {{ n | times: 2 | minus: 1 }}">=</li>
+    <li class="combo__part combo__part--kit" style="--i: {{ n | times: 2 }}">
       <a class="combo__tile combo__tile--kit" href="{{ p.url }}">
         <span class="pdp__star" aria-hidden="true"></span>
         <img width="1000" height="1250" src="{{ cut }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
