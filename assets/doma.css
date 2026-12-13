@@ -737,7 +737,7 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 /* waitlist */
 .soon__wait { display: grid; gap: clamp(12px, 2.2vh, 18px); width: 100%; }
 .soon__fine { font-size: 14px; opacity: .8; }
-.soon__done { padding: 18px 22px; border-radius: 18px; background: var(--vino); color: var(--white); font-size: 18px; font-weight: 700; outline: 0; }
+.soon__done { display: none; }
 .soon__pw summary { list-style: none; width: max-content; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .soon__pw summary::-webkit-details-marker { display: none; }
 .soon__pw[open] summary { margin-bottom: 12px; }
@@ -751,3 +751,14 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 @media (max-width: 759px) {
   .soon__star { left: auto; right: -40vw; top: -8vh; width: 110vw; }
 }
+
+/* thank-you state after joining the waitlist */
+.soon.is-done .soon__wait, .soon.is-done .soon__pw { display: none; }
+.soon.is-done .soon__title, .soon.is-done .soon__text { animation: doneIn .9s var(--ease) both; }
+.soon.is-done .soon__text { animation-delay: .12s; max-width: 34ch; }
+.soon.is-done .soon__star { animation: spin 120s linear infinite, starPop 1.1s var(--spring) both; }
+@keyframes doneIn { from { opacity: 0; translate: 0 24px; } }
+@keyframes starPop { from { scale: .6; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .soon.is-done .soon__title, .soon.is-done .soon__text, .soon.is-done .soon__star { animation: none; } }
+.soon__ig { display: none; }
+.soon.is-done .soon__ig { display: block; font-size: 17px; animation: doneIn .9s .24s var(--ease) both; }
