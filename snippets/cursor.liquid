@@ -1,0 +1,18 @@
+<style>
+    @media (hover: hover) and (pointer: fine) {
+      :root {
+        --cur: url("{{ 'doma-cursor.png' | asset_url }}") 16 16, auto;
+        --cur-hover: url("{{ 'doma-cursor-hover.png' | asset_url }}") 16 16, pointer;
+      }
+      @supports (cursor: -webkit-image-set(url("x.png") 1x) 0 0, auto) {
+        :root {
+          --cur: -webkit-image-set(url("{{ 'doma-cursor.png' | asset_url }}") 1x, url("{{ 'doma-cursor-2x.png' | asset_url }}") 2x) 16 16, auto;
+          --cur-hover: -webkit-image-set(url("{{ 'doma-cursor-hover.png' | asset_url }}") 1x, url("{{ 'doma-cursor-hover-2x.png' | asset_url }}") 2x) 16 16, pointer;
+        }
+      }
+      html, body { cursor: var(--cur); }
+      a, button, summary, label, select, [role="button"], .pdp__slide, a *, button *, summary * { cursor: var(--cur-hover) !important; }
+      input, textarea { cursor: text; }
+      button:disabled { cursor: not-allowed !important; }
+    }
+</style>
