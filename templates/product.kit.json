@@ -3,7 +3,6 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "cutout_asset": "doma-cut-kit.webp",
         "panel_color": "#f6b6d4",
         "star_color": "#ffe3f0",
         "panel_tag": "Wax + brush · 15% off",

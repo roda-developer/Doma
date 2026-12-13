@@ -3,7 +3,6 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "cutout_asset": "doma-cut-brush.webp",
         "panel_color": "#ffe3f0",
         "star_color": "#ffb6dc",
         "panel_tag": "Firm bristles · curved handle",

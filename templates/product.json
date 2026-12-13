@@ -3,7 +3,6 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "cutout_asset": "doma-cut-wax.webp",
         "panel_color": "#ffb6dc",
         "star_color": "#ffe3f0",
         "panel_tag": "50 g stick",

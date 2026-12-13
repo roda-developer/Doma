@@ -5,18 +5,20 @@
 {%- liquid
   assign s = section.settings
   assign v = product.selected_or_first_available_variant
+  assign skip = s.skip_first_media
   if product.metafields.doma.cutout != blank
     assign cut = product.metafields.doma.cutout | image_url: width: 1400
   elsif s.cutout != blank
     assign cut = s.cutout | image_url: width: 1400
+  elsif product.featured_image != blank
+    assign cut = product.featured_image | image_url: width: 1400
+    assign skip = true
   elsif s.cutout_asset != blank
     assign cut = s.cutout_asset | asset_url
-  else
-    assign cut = product.featured_image | image_url: width: 1400
   endif
   assign thumb = product.featured_image | image_url: width: 300
   assign total = product.media.size | plus: 1
-  if s.skip_first_media and product.media.size > 0
+  if skip and product.media.size > 0
     assign total = total | minus: 1
   endif
   assign up = s.upsell
@@ -44,7 +46,7 @@
           <img width="1000" height="1250" src="{{ cut }}" alt="{{ product.title | escape }}" data-full="{{ cut }}" fetchpriority="high" decoding="async">
         </figure>
         {%- for media in product.media -%}
-          {%- if forloop.first and s.skip_first_media -%}{%- continue -%}{%- endif -%}
+          {%- if forloop.first and skip -%}{%- continue -%}{%- endif -%}
           <figure class="pdp__slide">
             <img width="1000" height="1250" src="{{ media.preview_image | image_url: width: 1600 }}" data-full="{{ media.preview_image | image_url: width: 2400 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" decoding="async">
           </figure>
@@ -156,7 +158,7 @@
   "settings": [
     { "type": "image_picker", "id": "cutout", "label": "Product cut-out", "info": "PNG or WebP with a transparent background, shown first on a coloured panel. A product metafield doma.cutout overrides it." },
     { "type": "text", "id": "cutout_asset", "label": "Cut-out theme file (fallback)" },
-    { "type": "checkbox", "id": "skip_first_media", "label": "Hide the first product photo", "default": false },
+    { "type": "checkbox", "id": "skip_first_media", "label": "Always hide the first product photo", "info": "It is hidden on its own when the first photo is already shown on the coloured panel.", "default": false },
     { "type": "color", "id": "panel_color", "label": "Panel colour", "default": "#ffb6dc" },
     { "type": "color", "id": "star_color", "label": "Star colour", "default": "#ffe3f0" },
     { "type": "text", "id": "panel_tag", "label": "Size or format (next to the price)", "default": "50 g stick" },
