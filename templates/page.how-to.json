@@ -94,7 +94,7 @@
           "type": "qa",
           "settings": {
             "q": "Do you ship Australia-wide?",
-            "a": "<p>Yes. Shipping is free on orders over A$60.</p>"
+            "a": "<p>Yes. Shipping is free on orders over [amount].</p>"
           }
         }
       },

@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7c0050">
-  <title>How to use · DOMA</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="icon" type="image/png" href="/assets/iso-star.png">
+  <title>How to use · DOMA</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="canonical" href="https://doma.example/how-to.html">
+<meta property="og:site_name" content="DOMA">
+<meta property="og:url" content="https://doma.example/how-to.html">
+<meta property="og:title" content="How to use · DOMA">
+<meta property="og:type" content="website"><meta property="og:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use · DOMA"><meta name="twitter:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+
+  <link rel="icon" type="image/png" href="/assets/iso-star.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
@@ -15,7 +23,11 @@
       --star-mask: url("/assets/iso-star.svg");
     }
   </style>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxl4tdeg">
+  <script>
+    /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
+    addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
+  </script>
+  <link rel="stylesheet" href="/assets/doma.css?v=mxl6np5o">
   <style>
     @media (hover: hover) and (pointer: fine) {
       :root {
@@ -44,15 +56,15 @@
   <nav class="nav" id="site-nav" aria-label="Main"><a href="collection.html">Shop</a>
       <a href="how-to.html" aria-current="page">How to use</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a></nav>
+      <a href="contact.html">Contact</a><div class="nav__extra"></div>
+  </nav>
   <div class="header-tools">
-    <a class="ulink hide-sm" href="#">Search</a>
-    <a class="ulink hide-sm" href="#">Account</a>
     <button class="bag-btn is-empty" type="button" data-cart-open aria-label="Open cart, 0 items"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 <span class="bag-btn__n" data-cart-count>0</span>
     </button>
   </div>
 </header>
+<div class="nav-scrim" data-menu-close aria-hidden="true"></div>
 
 </div>
   <main id="main">
@@ -89,40 +101,7 @@
 
 
 </div>
-<div id="shopify-section-kit" class="shopify-section"><section class="combo" id="kit" aria-labelledby="bd-kit" data-combo>
-  <div class="combo__head">
-    <h2 class="display combo__title" id="bd-kit">Better together</h2>
-    <p class="combo__lede">Wax to lay it down, brush to smooth it. Get both for 15% less.</p>
-  </div>
-
-  <ol class="combo__sum" role="list"><li class="combo__part" style="--i: 0">
-        <a class="combo__tile" href="product-wax.html">
-          <img width="1000" height="1250" src="/assets/doma-cut-wax.webp" alt="" loading="lazy" decoding="async">
-          <span class="combo__tag"><span>Styling Hair Wax</span><s>A$24.95</s></span>
-        </a>
-      </li><li class="combo__op" aria-hidden="true" style="--i: 1">+</li><li class="combo__part" style="--i: 2">
-        <a class="combo__tile" href="product-brush.html">
-          <img width="1000" height="1250" src="/assets/doma-cut-brush.webp" alt="" loading="lazy" decoding="async">
-          <span class="combo__tag"><span>Styling Brush</span><s>A$34.95</s></span>
-        </a>
-      </li><li class="combo__op combo__op--eq" aria-hidden="true" style="--i: 3">=</li>
-    <li class="combo__part combo__part--kit" style="--i: 4">
-      <a class="combo__tile combo__tile--kit" href="product-kit.html">
-        <span class="pdp__star" aria-hidden="true"></span>
-        <img width="1000" height="1250" src="/assets/doma-cut-kit.webp" alt="The DOMA Kit" loading="lazy" decoding="async"><span class="combo__stamp"><span>Save</span><span>A$8.98</span></span></a>
-    </li>
-  </ol>
-
-  <div class="combo__buy">
-    <p class="combo__price">
-      <span class="visually-hidden">The DOMA Kit:</span>
-      <strong data-combo-price data-from="5990" data-to="5092">A$50.92</strong><s>A$59.90</s></p>
-    <div class="actions">
-      <button type="button" class="buy buy--light" data-add="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp"><span class="buy__label">Add the kit to bag</span></button>
-      <a class="ulink ulink--strong" href="product-kit.html">See the kit</a>
-    </div>
-  </div>
-</section></div>
+<div id="shopify-section-kit" class="shopify-section"></div>
 <div id="shopify-section-faq" class="shopify-section"><section class="faq" id="faq" aria-labelledby="faq-faq">
   <div class="faq__head">
     <h2 class="display h2 rise" id="faq-faq">Questions</h2>
@@ -169,10 +148,9 @@
       </div>
       <div>
         <p class="footer__h">Help</p>
-        <a href="index.html#faq">Shipping and FAQ</a>
+        <a href="index.html#faq">Shipping &amp; FAQ</a>
         <a href="/policies/refund-policy">Returns</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <a href="contact.html">Contact</a></div>
       <div>
         <p class="footer__h">Follow</p>
         <a href="https://instagram.com/domayourstyle" target="_blank" rel="noopener">Instagram</a>
@@ -197,12 +175,10 @@
       <button class="drawer__close" type="button" data-cart-close aria-label="Close bag"><i></i><i></i></button>
     </div>
     <div class="drawer__items" data-cart-items></div>
-    <div class="drawer__foot">
-      <div class="drawer__progress" data-free="6000">
+    <div class="drawer__foot"><div class="drawer__progress" data-free="6000">
         <span data-free-text>Free shipping over A$60</span>
         <div class="drawer__bar"><i data-free-bar></i></div>
-      </div>
-      <div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
+      </div><div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
       <a class="buy buy--full" href="/checkout" data-checkout><span class="buy__label">Checkout</span></a>
     </div>
   </aside>
@@ -211,11 +187,11 @@
 
   <script>
     window.DOMA = {
-      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change" },
+      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change", all: "collection.html" },
       currency: "AUD",
       preview: true
     };
   </script>
-  <script src="/assets/doma.js?v=mxl4tdeg" defer></script>
+  <script src="/assets/doma.js?v=mxl6np5o" defer></script>
 </body>
 </html>

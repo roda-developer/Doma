@@ -4,101 +4,25 @@
       "type": "main-product",
       "settings": {
         "panel_color": "#ffb6dc",
-        "star_color": "#ffe3f0",
-        "panel_tag": "50 g stick",
-        "subtitle": "A wax stick for frizz and baby hairs",
-        "upsell": "doma-kit"
+        "star_color": "#ffe3f0"
       },
-      "blocks": {
-        "pt0": {
-          "type": "point",
-          "settings": {
-            "text": "Flexible hold, no wet look"
-          }
-        },
-        "pt1": {
-          "type": "point",
-          "settings": {
-            "text": "Sleek ponytails, buns and slick-backs"
-          }
-        },
-        "pt2": {
-          "type": "point",
-          "settings": {
-            "text": "Fits in any bag"
-          }
-        },
-        "dt0": {
-          "type": "detail",
-          "settings": {
-            "title": "How to use",
-            "content": "<p>Twist up a little wax and glide it straight onto your hair, along the parting and over the baby hairs. Brush it through toward your style. Cap it and keep it for touch-ups.</p>"
-          }
-        },
-        "dship": {
-          "type": "detail",
-          "settings": {
-            "title": "Shipping and returns",
-            "content": "<p>Free shipping Australia-wide on orders over A$60. If something isn't right with your order, message us and we'll sort it out.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "pt0",
-        "pt1",
-        "pt2",
-        "dt0",
-        "dship"
-      ]
+      "blocks": {},
+      "block_order": []
     },
     "howto": {
-      "type": "how-to",
-      "settings": {
-        "text": "Two minutes, on dry or freshly washed hair."
-      },
-      "blocks": {
-        "a": {
-          "type": "step",
-          "settings": {
-            "title": "Swipe it on",
-            "text": "Glide the stick along your parting and over baby hairs.",
-            "fallback_image": "doma-hand-wax.jpg",
-            "alt": "A hand holding the open DOMA stick"
-          }
-        },
-        "b": {
-          "type": "step",
-          "settings": {
-            "title": "Brush it through",
-            "text": "Brush it toward your style: ponytail, bun or slick-back.",
-            "fallback_image": "doma-hand-brush.jpg",
-            "alt": "A hand holding the pink DOMA brush"
-          }
-        },
-        "c": {
-          "type": "step",
-          "settings": {
-            "title": "Take it with you",
-            "text": "Cap it and keep it in your bag for touch-ups.",
-            "fallback_image": "doma-hand-cap-city.jpg",
-            "alt": "The pink DOMA cap with the city behind"
-          }
-        }
-      },
-      "block_order": [
-        "a",
-        "b",
-        "c"
-      ]
+      "type": "product-how-to",
+      "settings": {}
     },
     "kit": {
       "type": "bundle",
+      "settings": {}
+    },
+    "more": {
+      "type": "featured-products",
       "settings": {
-        "product": "doma-kit",
-        "items": [
-          "styling-hair-wax",
-          "styling-brush"
-        ]
+        "heading": "You might also like",
+        "link_label": "Shop all",
+        "anchor": "more"
       }
     },
     "faq": {
@@ -144,7 +68,7 @@
           "type": "qa",
           "settings": {
             "q": "Do you ship Australia-wide?",
-            "a": "<p>Yes. Shipping is free on orders over A$60.</p>"
+            "a": "<p>Yes. Shipping is free on orders over [amount].</p>"
           }
         }
       },
@@ -162,6 +86,7 @@
     "main",
     "howto",
     "kit",
+    "more",
     "faq"
   ]
 }

@@ -56,6 +56,8 @@
   };
   menuBtn && menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
   $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  $$('[data-menu-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setMenu(false); menuBtn && menuBtn.focus(); } });
 
   /* ---------- Ritual: active word and photo follow the scroll ---------- */
   const ritual = $('[data-ritual]');
@@ -113,7 +115,11 @@
   }
   async function changeLine(key, quantity) {
     if (D.preview) { const it = cart.items.find(i => i.key === key); if (it) it.quantity = quantity; cart.items = cart.items.filter(i => i.quantity > 0); saveLocal(); }
-    else { const r = await fetch((D.routes.cartChange || '/cart/change') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: key, quantity }) }); cart = await r.json(); }
+    else {
+      const r = await fetch((D.routes.cartChange || '/cart/change') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: key, quantity }) }).catch(() => null);
+      if (r && r.ok) cart = await r.json();
+      else { const e = r ? await r.json().catch(() => ({})) : {}; toast(e.description || e.message || "We couldn't update your bag. Try again."); await fetchCart().catch(() => {}); }
+    }
     render();
   }
 
@@ -130,7 +136,7 @@
     $$('.bag-btn').forEach(b => { b.classList.toggle('is-empty', !cart.item_count); b.setAttribute('aria-label', `Open cart, ${cart.item_count} items`); });
     const box = $('[data-cart-items]'); if (!box) return;
     if (!cart.items.length) {
-      box.innerHTML = `<div class="drawer__empty"><p>Nothing here yet. Your hair is waiting.</p><a class="buy" href="#wax" data-cart-close><span class="buy__label">Shop the wax</span></a></div>`;
+      box.innerHTML = `<div class="drawer__empty"><p>Nothing here yet. Your hair is waiting.</p><a class="buy" href="${esc(D.routes.all || '/collections/all')}"><span class="buy__label">Shop DOMA</span></a></div>`;
     } else {
       box.innerHTML = cart.items.map(i => `
         <div class="line">
@@ -193,7 +199,10 @@
     const add = e.target.closest('[data-add]');
     if (add) {
       e.preventDefault();
+      if (add.disabled || add.getAttribute('aria-busy') === 'true') return;
+      add.setAttribute('aria-busy', 'true'); add.classList.add('is-busy');
       const ok = await addItems([{ id: add.dataset.add, quantity: +add.dataset.qty || 1, name: add.dataset.name, price: add.dataset.price, img: add.dataset.img }]);
+      add.removeAttribute('aria-busy'); add.classList.remove('is-busy');
       if (ok) {
         flyFrom(add, add.dataset.img);
         const lab = $('.buy__label', add), old = lab.textContent;
@@ -206,9 +215,22 @@
     if (e.target.closest('[data-cart-open]')) { openCart(); return; }
     if (e.target.closest('[data-cart-close]')) { closeCart(); return; }
     const ln = e.target.closest('[data-line]');
-    if (ln) changeLine(ln.dataset.line, +ln.dataset.q);
+    if (ln && !ln.closest('.line').classList.contains('is-busy')) { ln.closest('.line').classList.add('is-busy'); changeLine(ln.dataset.line, +ln.dataset.q); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); setMenu(false); } });
+  // Keep Tab inside the open bag, or inside the open mobile menu (its button plus its links)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    let box = null;
+    if (drawer && drawer.classList.contains('is-open')) box = [...$$('a[href], button:not([disabled]), input, [tabindex="0"]', drawer)];
+    else if (document.body.classList.contains('nav-open') && menuBtn && getComputedStyle(menuBtn).display !== 'none') box = [menuBtn, ...$$('#site-nav a[href]')];
+    if (!box || !box.length) return;
+    box = box.filter(el => el.offsetParent !== null || el === menuBtn);
+    const first = box[0], last = box[box.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!box.includes(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
   fetchCart().then(render);
 
   /* ---------- Build your kit ---------- */
@@ -265,13 +287,23 @@
     const vjson = $('[data-pdp-variants]', pdp);
     if (vjson) {
       const variants = JSON.parse(vjson.textContent);
+      const first = $('.buy__label', add).textContent.trim();
+      const label = first === 'Sold out' ? 'Add to bag' : first;
+      // a value is crossed out when no in-stock variant has it together with the other picked values
+      const markOut = picked => $$('.pdp__opt', pdp).forEach((f, oi) => $$('input', f).forEach(inp => {
+        const out = !variants.some(x => x.available && x.options[oi] === inp.value && x.options.every((o, j) => j === oi || !picked[j] || o === picked[j]));
+        inp.parentElement.classList.toggle('is-out', out);
+      }));
+      markOut($$('.pdp__opt', pdp).map(f => ($('input:checked', f) || {}).value));
       pdp.addEventListener('change', () => {
         const picked = $$('.pdp__opt', pdp).map(f => ($('input:checked', f) || {}).value);
         const v = variants.find(x => x.options.every((o, i) => o === picked[i]));
-        const lab = $('.buy__label', add);
-        if (!v) { add.disabled = true; lab.textContent = 'Unavailable'; return; }
+        const lab = $('.buy__label', add), proxy = bar && $('[data-pdp-proxy]', bar);
+        markOut(picked);
+        if (!v) { add.disabled = true; lab.textContent = 'Unavailable'; if (proxy) { proxy.disabled = true; $('.buy__label', proxy).textContent = 'Unavailable'; } return; }
         add.dataset.add = v.id; add.dataset.price = v.price; add.disabled = !v.available;
-        lab.textContent = v.available ? 'Add to bag' : 'Sold out';
+        lab.textContent = v.available ? label : 'Sold out';
+        if (proxy) { proxy.disabled = !v.available; $('.buy__label', proxy).textContent = lab.textContent; }
         const u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
         paint();
       });
@@ -379,6 +411,60 @@
     raf = requestAnimationFrame(loop);
     addEventListener('resize', () => goTo(cur, false));
     goTo(0, false);
+  });
+
+  /* ---------- Videos (snippets/vid.liquid): play only on screen, one with sound at a time ---------- */
+  const vidStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = $$('[data-vid]');
+  // a video someone paused stays paused; one the phone refused to autoplay shows the play button
+  const tryPlay = (box, v) => v.play().then(() => box.classList.remove('is-paused')).catch(() => box.classList.add('is-paused'));
+  const vidIO = new IntersectionObserver(entries => entries.forEach(e => {
+    const box = e.target, v = $('video', box); if (!v) return;
+    if (e.isIntersecting && !vidStill && !box.dataset.userPaused) tryPlay(box, v); else if (!e.isIntersecting) v.pause();
+  }), { threshold: .5 });
+  vids.forEach(box => {
+    const v = $('video', box), btn = $('[data-vid-sound]', box); if (!v) return;
+    v.muted = true; v.removeAttribute('controls');
+    if (vidStill) box.classList.add('is-paused');
+    vidIO.observe(box);
+    const toggle = () => {
+      if (v.paused) { delete box.dataset.userPaused; tryPlay(box, v); }
+      else { v.pause(); box.dataset.userPaused = '1'; box.classList.add('is-paused'); }
+    };
+    $('[data-vid-play]', box)?.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    btn && btn.addEventListener('click', () => {
+      const on = v.muted;
+      vids.forEach(o => { if (o === box) return; const ov = $('video', o); if (ov) ov.muted = true; o.classList.remove('is-sound'); $('[data-vid-sound]', o)?.setAttribute('aria-pressed', 'false'); });
+      v.muted = !on; box.classList.toggle('is-sound', on); btn.setAttribute('aria-pressed', on);
+      if (on && v.paused) v.play().catch(() => {});
+    });
+  });
+
+  /* ---------- Cart page: own − / + around the quantity, then the bag updates ---------- */
+  $$('[data-cart-step]').forEach(g => {
+    const inp = $('input', g);
+    $$('[data-step]', g).forEach(b => b.addEventListener('click', () => {
+      inp.value = Math.max(0, (+inp.value || 0) + +b.dataset.step);
+      const f = g.closest('form'), up = f && f.querySelector('[name="update"]');
+      g.classList.add('is-busy');
+      up ? f.requestSubmit(up) : f && f.submit();
+    }));
+  });
+
+  /* ---------- Shop: sort menu (own listbox, no native select) ---------- */
+  $$('[data-sort]').forEach(box => {
+    const btn = $('[data-sort-btn]', box), links = $$('a', box);
+    const set = open => { box.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => { const open = !box.classList.contains('is-open'); set(open); if (open) (box.querySelector('[aria-selected="true"] a') || links[0])?.focus(); });
+    box.addEventListener('keydown', e => {
+      const i = links.indexOf(document.activeElement);
+      if (e.key === 'Escape') { set(false); btn.focus(); }
+      if (e.key === 'ArrowDown' && i > -1) { e.preventDefault(); links[Math.min(links.length - 1, i + 1)].focus(); }
+      if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); links[Math.max(0, i - 1)].focus(); }
+    });
+    document.addEventListener('click', e => { if (!box.contains(e.target)) set(false); });
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) set(false); });
   });
 
   /* ---------- Photo viewer: tap a product photo to see it whole ---------- */

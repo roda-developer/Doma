@@ -10,6 +10,12 @@
   <div class="about__text">
     <h1 class="display h2 rise" id="ab-{{ section.id }}">{{ s.heading }}</h1>
     <div class="about__body rise" style="--d: 90ms">{{ s.text }}</div>
+    {%- if s.founder_name != blank -%}
+      <figure class="founder rise" style="--d: 130ms">
+        {%- if s.founder_image != blank -%}<img src="{{ s.founder_image | image_url: width: 240 }}" width="120" height="120" alt="{{ s.founder_name | escape }}" loading="lazy">{%- endif -%}
+        <figcaption><strong>{{ s.founder_name }}</strong>{%- if s.founder_line != blank -%}<span>{{ s.founder_line }}</span>{%- endif -%}</figcaption>
+      </figure>
+    {%- endif -%}
     {%- if s.button_label != blank -%}
       <a class="buy rise" style="--d: 160ms" href="{{ routes.all_products_collection_url | default: '/collections/all' }}"><span class="buy__label">{{ s.button_label }}</span></a>
     {%- endif -%}
@@ -24,6 +30,10 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Hey, you look really good" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>DOMA started with one idea: hair that stays in place without feeling stiff or greasy.</p><p>So we made a wax you swipe straight on, a brush that finishes the job, and wrote the line every one of us needs to hear on the cap.</p>" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Shop DOMA" },
+    { "type": "header", "content": "Who is behind DOMA" },
+    { "type": "image_picker", "id": "founder_image", "label": "Founder photo" },
+    { "type": "text", "id": "founder_name", "label": "Name", "info": "Leave empty to hide this part." },
+    { "type": "text", "id": "founder_line", "label": "One line", "info": "For example: Founder of DOMA" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-hand-cap-city.jpg" },
     { "type": "text", "id": "alt", "label": "Image description", "default": "The pink DOMA cap reading Hey! you look really good, held up with the city behind" }

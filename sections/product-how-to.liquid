@@ -1,0 +1,49 @@
+{%- comment -%}
+  How to use THIS product, from its own metafields:
+  doma.how_to (multi-line text, one step per line), doma.how_to_video (video file),
+  doma.how_to_video_on (true/false: false hides the video without deleting it).
+  Renders nothing when the product has neither.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign m = product.metafields.doma
+  assign video = m.how_to_video.value
+  assign show_video = false
+  if video != blank and m.how_to_video_on.value != false
+    assign show_video = true
+  endif
+  assign steps = m.how_to.value | strip | newline_to_br | split: '<br />'
+-%}
+{%- if show_video or m.how_to.value != blank -%}
+<section class="pht{% unless show_video %} pht--text{% endunless %}" id="how-to" aria-labelledby="pht-{{ section.id }}">
+  {%- if show_video -%}
+    <div class="pht__media rise">{%- render 'vid', video: video, label: product.title -%}</div>
+  {%- endif -%}
+  <div class="pht__text">
+    <h2 class="display h3 rise" id="pht-{{ section.id }}">{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="lede rise" style="--d: 90ms">{{ s.text }}</p>{%- endif -%}
+    {%- if m.how_to.value != blank -%}
+      <ol class="pht__steps" role="list">
+        {%- for line in steps -%}
+          {%- assign t = line | strip -%}
+          {%- if t == blank -%}{%- continue -%}{%- endif -%}
+          <li class="rise" style="--d: {{ forloop.index | times: 90 | plus: 90 }}ms"><span class="pht__n" aria-hidden="true">{{ forloop.index }}</span><p>{{ t }}</p></li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: how to use",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the product's own metafields: doma.how_to (one step per line), doma.how_to_video and doma.how_to_video_on (switch it off to hide the video). Hidden when the product has neither." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to use it" },
+    { "type": "text", "id": "text", "label": "Text under the heading" }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "Product: how to use" }]
+}
+{% endschema %}

@@ -2,13 +2,16 @@
   assign s = section.settings
   assign p = s.product
   if p == blank
-  for cand in collections.all.products
-      assign t = cand.title | downcase
-      if t contains 'kit'
+    for cand in collections.all.products
+      if cand.tags contains 'kit'
         assign p = cand
         break
       endif
     endfor
+  endif
+  assign show = true
+  if p == blank or product != blank and p.id == product.id
+    assign show = false
   endif
   assign items = s.items
   if items == blank or items.size == 0
@@ -34,7 +37,7 @@
     assign cut = p.featured_image | image_url: width: 1200
   endif
 -%}
-{%- if p != blank -%}
+{%- if show -%}
 <section class="combo" id="{{ s.anchor | default: 'kit' }}" aria-labelledby="bd-{{ section.id }}" data-combo>
   <div class="combo__head">
     <h2 class="display combo__title" id="bd-{{ section.id }}">{{ s.heading }}</h2>
@@ -87,7 +90,7 @@
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "kit" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Better together" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Wax to lay it down, brush to smooth it. Get both for 15% less." },
-    { "type": "product", "id": "product", "label": "Kit product" },
+    { "type": "product", "id": "product", "label": "Kit product", "info": "When empty, the first product tagged kit. Hidden on the kit's own page." },
     { "type": "product_list", "id": "items", "label": "What's inside (shown as Wax + Brush = Kit)", "limit": 3 },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Add the kit to bag" }
   ],

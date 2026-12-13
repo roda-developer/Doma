@@ -2,13 +2,7 @@
   assign s = section.settings
   assign p = s.product
   if p == blank
-  for cand in collections.all.products
-      assign t = cand.title | downcase
-      if t contains 'wax'
-        assign p = cand
-        break
-      endif
-    endfor
+    assign p = collections.all.products.first
   endif
   if p != blank
     assign v = p.selected_or_first_available_variant
@@ -50,7 +44,7 @@
       <button type="button" class="buy" data-add="{{ vid }}" data-name="{{ pname | escape }}" data-price="{{ pc }}" data-img="{{ pimg }}">
         <span class="buy__label">{{ s.button_label }}</span><span class="buy__price">{{ price }}</span>
       </button>
-      <a class="ulink ulink--strong" href="{{ s.link_url | default: all_products['doma-kit'].url | default: '#kit' }}">{{ s.link_label }}</a>
+      <a class="ulink ulink--strong" href="{{ s.link_url | default: '#kit' }}">{{ s.link_label }}</a>
     </div>
   </div>
 </section>
@@ -66,7 +60,7 @@
     { "type": "text", "id": "line_2", "label": "Headline, line 2", "default": "in its place." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Styling Hair Wax is a 50 g stick that tames frizz and smooths baby hairs, without leaving your hair stiff or greasy." },
     { "type": "textarea", "id": "text_mobile", "label": "Text on phones (shorter)", "default": "A 50 g wax stick that tames frizz and baby hairs. Never stiff, never greasy." },
-    { "type": "product", "id": "product", "label": "Product for the button" },
+    { "type": "product", "id": "product", "label": "Product for the button", "info": "When empty, the first product of the store." },
     { "type": "number", "id": "fallback_price", "label": "Price in cents if no product", "default": 2495 },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Add to bag" },
     { "type": "text", "id": "link_label", "label": "Link", "default": "Shop the kit" },

@@ -7,15 +7,18 @@
           <li class="cartpage__line">
             {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="" width="80" height="80" loading="lazy">{%- endif -%}
             <a href="{{ item.url }}" class="cartpage__name">{{ item.product.title }}{% unless item.variant.title contains 'Default' %} · {{ item.variant.title }}{% endunless %}</a>
-            <label class="visually-hidden" for="q-{{ forloop.index }}">Quantity</label>
-            <input class="cartpage__qty" id="q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
-            <span class="cartpage__price">{{ item.final_line_price | money }}</span>
+            <div class="stepper cartpage__step" role="group" aria-label="Quantity of {{ item.product.title | escape }}" data-cart-step>
+              <button type="button" data-step="-1" aria-label="One less">&minus;</button>
+              <input class="cartpage__qty" id="q-{{ forloop.index }}" type="number" inputmode="numeric" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+            <span class="cartpage__price">{{ item.final_line_price | money }}<a class="ulink cartpage__remove" href="{{ item.url_to_remove }}">Remove<span class="visually-hidden"> {{ item.product.title }}</span></a></span>
           </li>
         {%- endfor -%}
       </ul>
       <div class="cartpage__foot">
         <p class="cartpage__total">Total <strong>{{ cart.total_price | money }}</strong></p>
-        <p>Shipping is worked out at checkout. Free Australia-wide over A$60.</p>
+        <p>Shipping is worked out at checkout.{%- if settings.free_shipping_cents > 0 %} Free Australia-wide over {{ settings.free_shipping_cents | money_without_trailing_zeros }}.{%- endif -%}</p>
         <div class="actions">
           <button class="buy" type="submit" name="checkout"><span class="buy__label">Checkout</span></button>
           <button class="ulink" type="submit" name="update">Update bag</button>

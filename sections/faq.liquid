@@ -1,3 +1,4 @@
+{%- assign amt = settings.free_shipping_cents | default: 0 | money_without_trailing_zeros -%}
 {%- assign s = section.settings -%}
 <section class="faq" id="faq" aria-labelledby="faq-{{ section.id }}">
   <div class="faq__head">
@@ -8,7 +9,7 @@
     {%- for block in section.blocks -%}
       <details class="qa" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
         <summary>{{ block.settings.q }}<span class="pm" aria-hidden="true"></span></summary>
-        <div class="qa__a">{{ block.settings.a }}</div>
+        <div class="qa__a">{{ block.settings.a | replace: '[amount]', amt }}</div>
       </details>
     {%- endfor -%}
   </div>

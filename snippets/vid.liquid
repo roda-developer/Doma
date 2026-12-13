@@ -1,0 +1,18 @@
+{%- comment -%}
+  A silent looping video that plays only while it is on screen (assets/doma.js → [data-vid]).
+  The button turns the sound on. When the phone blocks autoplay (iPhone low power mode) or motion is reduced,
+  a play button shows instead and tapping the video plays or pauses it.
+  Params: video (a Shopify video, from a metafield or a video setting), label (what it shows, for the button)
+{%- endcomment -%}
+{%- if video != blank -%}
+<div class="vid" data-vid>
+  {{ video | video_tag: muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', image_size: '900x' }}
+  <button type="button" class="vid__play" data-vid-play aria-label="Play video: {{ label | escape }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+  </button>
+  <button type="button" class="vid__btn" data-vid-sound aria-pressed="false" aria-label="Sound on: {{ label | escape }}">
+    <svg class="vid__off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    <svg class="vid__on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</div>
+{%- endif -%}

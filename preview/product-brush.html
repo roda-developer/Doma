@@ -4,7 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7c0050">
-  <title>Styling Brush · DOMA</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="icon" type="image/png" href="/assets/iso-star.png">
+  <title>Styling Brush · DOMA</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="canonical" href="https://doma.example/product-brush.html">
+<meta property="og:site_name" content="DOMA">
+<meta property="og:url" content="https://doma.example/product-brush.html">
+<meta property="og:title" content="Styling Brush · DOMA">
+<meta property="og:type" content="product"><meta property="og:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+<meta property="og:price:amount" content="34.95">
+<meta property="og:price:currency" content="AUD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Styling Brush · DOMA"><meta name="twitter:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Styling Brush"}</script>
+
+  <link rel="icon" type="image/png" href="/assets/iso-star.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
@@ -15,7 +26,11 @@
       --star-mask: url("/assets/iso-star.svg");
     }
   </style>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxl4tdeg">
+  <script>
+    /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
+    addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
+  </script>
+  <link rel="stylesheet" href="/assets/doma.css?v=mxl6np5o">
   <style>
     @media (hover: hover) and (pointer: fine) {
       :root {
@@ -44,15 +59,15 @@
   <nav class="nav" id="site-nav" aria-label="Main"><a href="collection.html" aria-current="page">Shop</a>
       <a href="how-to.html">How to use</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a></nav>
+      <a href="contact.html">Contact</a><div class="nav__extra"></div>
+  </nav>
   <div class="header-tools">
-    <a class="ulink hide-sm" href="#">Search</a>
-    <a class="ulink hide-sm" href="#">Account</a>
     <button class="bag-btn is-empty" type="button" data-cart-open aria-label="Open cart, 0 items"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 <span class="bag-btn__n" data-cart-count>0</span>
     </button>
   </div>
 </header>
+<div class="nav-scrim" data-menu-close aria-hidden="true"></div>
 
 </div>
   <main id="main">
@@ -62,9 +77,9 @@
   <div class="pdp__media" data-carousel>
     <div class="pdp__stage">
       <div class="pdp__gallery" data-track data-zoom tabindex="0" role="region" aria-label="Styling Brush photos">
-        <figure class="pdp__slide pdp__slide--panel">
+        <figure class="pdp__slide pdp__slide--panel" style="view-transition-name: panel-2">
           <span class="pdp__star" aria-hidden="true"></span>
-          <img width="1000" height="1250" src="/assets/doma-cut-brush.webp" alt="Styling Brush" data-full="/assets/doma-cut-brush.webp" fetchpriority="high" decoding="async">
+          <img width="1000" height="1250" src="/assets/doma-cut-brush.webp" alt="Styling Brush" data-full="/assets/doma-cut-brush.webp" fetchpriority="high" decoding="async" style="view-transition-name: cut-2">
         </figure><figure class="pdp__slide">
             <img width="1000" height="1250" src="/assets/doma-studio-brush.webp" data-full="/assets/doma-studio-brush.webp" alt="Pink styling brush leaning on its wine box" loading="lazy" decoding="async">
           </figure><figure class="pdp__slide">
@@ -83,8 +98,12 @@
   <div class="pdp__info">
     <div class="pdp__head">
       <h1 class="display pdp__title" id="pdp-title-main">Styling Brush</h1><p class="pdp__sub">The brush made to go with the wax</p><p class="pdp__price">
-        <span data-pdp-price>A$34.95</span><span class="pdp__size">Firm bristles · curved handle</span></p>
-    </div>
+        <span data-pdp-price>A$34.95</span><span class="pdp__size">Firm bristles · curved handle</span></p><ul class="pay" role="list" aria-label="Payment methods"><li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-labelledby="pi-visa"><title id="pi-visa">Visa</title><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"/><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#142FBD" style="fill:#142FBD;fill:color(display-p3 0.0784 0.1843 0.7412);fill-opacity:1;"/><path d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z" fill="#1532CB" style="fill:#1532CB;fill:color(display-p3 0.0824 0.1961 0.7961);fill-opacity:1;"/><path d="M29.5944 10.2167H29.2778C28.8556 11.2722 28.5389 11.8 28.2222 13.3833H30.2278C29.9111 11.8 29.9111 11.0611 29.5944 10.2167V10.2167ZM32.6556 16.4444H30.8611C30.7556 16.4444 30.7556 16.4444 30.65 16.3389L30.4389 15.3889L30.3333 15.1778H27.8C27.6944 15.1778 27.5889 15.1778 27.5889 15.3889L27.2722 16.3389C27.2722 16.4444 27.1667 16.4444 27.1667 16.4444H24.95L25.1611 15.9167L28.2222 8.73889C28.2222 8.21111 28.5389 8 29.0667 8H30.65C30.7556 8 30.8611 8 30.8611 8.21111L32.3389 15.0722C32.4444 15.4944 32.55 15.8111 32.55 16.2333C32.6556 16.3389 32.6556 16.3389 32.6556 16.4444V16.4444ZM18.5111 16.1278L18.9333 14.2278C19.0389 14.2278 19.1444 14.3333 19.1444 14.3333C19.8833 14.65 20.6222 14.8611 21.3611 14.7556C21.5722 14.7556 21.8889 14.65 22.1 14.5444C22.6278 14.3333 22.6278 13.8056 22.2056 13.3833C21.9944 13.1722 21.6778 13.0667 21.3611 12.8556C20.9389 12.6444 20.5167 12.4333 20.2 12.1167C18.9333 11.0611 19.3556 9.58333 20.0944 8.84444C20.7278 8.42222 21.0444 8 21.8889 8C23.1556 8 24.5278 8 25.1611 8.21111H25.2667C25.1611 8.84444 25.0556 9.37222 24.8444 10.0056C24.3167 9.79444 23.7889 9.58333 23.2611 9.58333C22.9444 9.58333 22.6278 9.58333 22.3111 9.68889C22.1 9.68889 21.9944 9.79444 21.8889 9.9C21.6778 10.1111 21.6778 10.4278 21.8889 10.6389L22.4167 11.0611C22.8389 11.2722 23.2611 11.4833 23.5778 11.6944C24.1056 12.0111 24.6333 12.5389 24.7389 13.1722C24.95 14.1222 24.6333 14.9667 23.7889 15.6C23.2611 16.0222 23.05 16.2333 22.3111 16.2333C20.8333 16.2333 19.6722 16.3389 18.7222 16.0222C18.6167 16.2333 18.6167 16.2333 18.5111 16.1278V16.1278ZM14.8167 16.4444C14.9222 15.7056 14.9222 15.7056 15.0278 15.3889C15.5556 13.0667 16.0833 10.6389 16.5056 8.31667C16.6111 8.10556 16.6111 8 16.8222 8H18.7222C18.5111 9.26667 18.3 10.2167 17.9833 11.3778C17.6667 12.9611 17.35 14.5444 16.9278 16.1278C16.9278 16.3389 16.8222 16.3389 16.6111 16.3389L14.8167 16.4444ZM5 8.21111C5 8.10556 5.21111 8 5.31667 8H8.90556C9.43333 8 9.85556 8.31667 9.96111 8.84444L10.9111 13.4889C10.9111 13.5944 10.9111 13.5944 11.0167 13.7C11.0167 13.5944 11.1222 13.5944 11.1222 13.5944L13.3389 8.21111C13.2333 8.10556 13.3389 8 13.4444 8H15.6611C15.6611 8.10556 15.6611 8.10556 15.5556 8.21111L12.2833 15.9167C12.1778 16.1278 12.1778 16.2333 12.0722 16.3389C11.9667 16.4444 11.7556 16.3389 11.5444 16.3389H9.96111C9.85556 16.3389 9.75 16.3389 9.75 16.1278L8.06111 9.58333C7.85 9.37222 7.53333 9.05556 7.11111 8.95C6.47778 8.63333 5.31667 8.42222 5.10556 8.42222L5 8.21111Z" fill="white" style="fill:white;fill-opacity:1;"/></svg>
+</li><li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-labelledby="pi-master"><title id="pi-master">Mastercard</title><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"/><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#1C1C1C" style="fill:#1C1C1C;fill:color(display-p3 0.1098 0.1098 0.1098);fill-opacity:1;"/><path d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z" fill="#232323" style="fill:#232323;fill:color(display-p3 0.1373 0.1373 0.1373);fill-opacity:1;"/><path d="M14.6364 19.2727C18.8538 19.2727 22.2727 15.8538 22.2727 11.6364C22.2727 7.41892 18.8538 4 14.6364 4C10.4189 4 7 7.41892 7 11.6364C7 15.8538 10.4189 19.2727 14.6364 19.2727Z" fill="#EB001B" style="fill:#EB001B;fill:color(display-p3 0.9216 0.0000 0.1059);fill-opacity:1;"/><path d="M23.3637 19.2727C27.5811 19.2727 31 15.8538 31 11.6364C31 7.41892 27.5811 4 23.3637 4C19.1462 4 15.7273 7.41892 15.7273 11.6364C15.7273 15.8538 19.1462 19.2727 23.3637 19.2727Z" fill="#F79E1B" style="fill:#F79E1B;fill:color(display-p3 0.9686 0.6196 0.1059);fill-opacity:1;"/><path d="M22.2727 11.6362C22.2727 9.01797 20.9637 6.72706 19 5.41797C17.0364 6.83615 15.7273 9.12706 15.7273 11.6362C15.7273 14.1452 17.0364 16.5452 19 17.8543C20.9637 16.5452 22.2727 14.2543 22.2727 11.6362Z" fill="#FF5F00" style="fill:#FF5F00;fill:color(display-p3 1.0000 0.3725 0.0000);fill-opacity:1;"/></svg>
+</li><li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-labelledby="pi-american_express"><title id="pi-american_express">American Express</title><rect x=".5" y=".5" width="37" height="23" rx="2.5" stroke="#000" stroke-opacity=".07" fill="none"/><path d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z" fill="#0071CE" style="fill:#0071CE;fill:color(display-p3 0.0000 0.4431 0.8078);fill-opacity:1;"/><path d="M3 0.5H35C36.3348 0.5 37.5 1.58692 37.5 3V21C37.5 22.4239 36.4239 23.5 35 23.5H3C1.66524 23.5 0.5 22.4131 0.5 21V3C0.5 1.57614 1.57614 0.5 3 0.5Z" stroke="black" stroke-opacity="0.07" style="stroke:black;stroke-opacity:0.07;"/><path d="M25.8662 6.33203V3H31L31.8662 5.5332L32.7334 3H37V14.2002H36.7998L34.8672 16.2656L36.7998 18.3594H37V21.2666H33.5996L31.9336 19.3994L30.2002 21.2666H19.4668V12.666H16L20.2666 3H24.4004L25.8662 6.33203ZM20.5996 20.2656H27V18.5322H22.666V17.3994H26.8662V15.666H22.666V14.5322H27V12.7988H20.5996V20.2656ZM30.5332 16.5322L27 20.2656H29.5996L31.8662 17.8662L34.0664 20.2656H36.7324L33.1992 16.4658L36.7324 12.7988H34.1328L31.8662 15.1992L29.7324 12.7988H27L30.5332 16.5322ZM17.666 11.7324H19.9326L20.5332 10.1992H23.999L24.666 11.7324H26.999L23.666 4.19922H20.999L17.666 11.7324ZM33.5996 4.19922L31.9326 8.86621L30.1992 4.19922H27V11.666H29.0664V6.39941L31 11.666H32.7998L34.7324 6.39941V11.666H36.7324V4.13281L33.5996 4.19922ZM23.2656 8.46582H21.2656L22.2656 5.99902L23.2656 8.46582Z" fill="white" style="fill:white;fill-opacity:1;"/></svg>
+</li><li><svg version="1.1" xmlns="http://www.w3.org/2000/svg" role="img" x="0" y="0" width="38" height="24" viewBox="0 0 165.521 105.965" xml:space="preserve" aria-labelledby="pi-apple_pay"><title id="pi-apple_pay">Apple Pay</title><path fill="#000" d="M150.698 0H14.823c-.566 0-1.133 0-1.698.003-.477.004-.953.009-1.43.022-1.039.028-2.087.09-3.113.274a10.51 10.51 0 0 0-2.958.975 9.932 9.932 0 0 0-4.35 4.35 10.463 10.463 0 0 0-.975 2.96C.113 9.611.052 10.658.024 11.696a70.22 70.22 0 0 0-.022 1.43C0 13.69 0 14.256 0 14.823v76.318c0 .567 0 1.132.002 1.699.003.476.009.953.022 1.43.028 1.036.09 2.084.275 3.11a10.46 10.46 0 0 0 .974 2.96 9.897 9.897 0 0 0 1.83 2.52 9.874 9.874 0 0 0 2.52 1.83c.947.483 1.917.79 2.96.977 1.025.183 2.073.245 3.112.273.477.011.953.017 1.43.02.565.004 1.132.004 1.698.004h135.875c.565 0 1.132 0 1.697-.004.476-.002.952-.009 1.431-.02 1.037-.028 2.085-.09 3.113-.273a10.478 10.478 0 0 0 2.958-.977 9.955 9.955 0 0 0 4.35-4.35c.483-.947.789-1.917.974-2.96.186-1.026.246-2.074.274-3.11.013-.477.02-.954.022-1.43.004-.567.004-1.132.004-1.699V14.824c0-.567 0-1.133-.004-1.699a63.067 63.067 0 0 0-.022-1.429c-.028-1.038-.088-2.085-.274-3.112a10.4 10.4 0 0 0-.974-2.96 9.94 9.94 0 0 0-4.35-4.35A10.52 10.52 0 0 0 156.939.3c-1.028-.185-2.076-.246-3.113-.274a71.417 71.417 0 0 0-1.431-.022C151.83 0 151.263 0 150.698 0z" /><path fill="#FFF" d="M150.698 3.532l1.672.003c.452.003.905.008 1.36.02.793.022 1.719.065 2.583.22.75.135 1.38.34 1.984.648a6.392 6.392 0 0 1 2.804 2.807c.306.6.51 1.226.645 1.983.154.854.197 1.783.218 2.58.013.45.019.9.02 1.36.005.557.005 1.113.005 1.671v76.318c0 .558 0 1.114-.004 1.682-.002.45-.008.9-.02 1.35-.022.796-.065 1.725-.221 2.589a6.855 6.855 0 0 1-.645 1.975 6.397 6.397 0 0 1-2.808 2.807c-.6.306-1.228.511-1.971.645-.881.157-1.847.2-2.574.22-.457.01-.912.017-1.379.019-.555.004-1.113.004-1.669.004H14.801c-.55 0-1.1 0-1.66-.004a74.993 74.993 0 0 1-1.35-.018c-.744-.02-1.71-.064-2.584-.22a6.938 6.938 0 0 1-1.986-.65 6.337 6.337 0 0 1-1.622-1.18 6.355 6.355 0 0 1-1.178-1.623 6.935 6.935 0 0 1-.646-1.985c-.156-.863-.2-1.788-.22-2.578a66.088 66.088 0 0 1-.02-1.355l-.003-1.327V14.474l.002-1.325a66.7 66.7 0 0 1 .02-1.357c.022-.792.065-1.717.222-2.587a6.924 6.924 0 0 1 .646-1.981c.304-.598.7-1.144 1.18-1.623a6.386 6.386 0 0 1 1.624-1.18 6.96 6.96 0 0 1 1.98-.646c.865-.155 1.792-.198 2.586-.22.452-.012.905-.017 1.354-.02l1.677-.003h135.875" /><g><g><path fill="#000" d="M43.508 35.77c1.404-1.755 2.356-4.112 2.105-6.52-2.054.102-4.56 1.355-6.012 3.112-1.303 1.504-2.456 3.959-2.156 6.266 2.306.2 4.61-1.152 6.063-2.858" /><path fill="#000" d="M45.587 39.079c-3.35-.2-6.196 1.9-7.795 1.9-1.6 0-4.049-1.8-6.698-1.751-3.447.05-6.645 2-8.395 5.1-3.598 6.2-.95 15.4 2.55 20.45 1.699 2.5 3.747 5.25 6.445 5.151 2.55-.1 3.549-1.65 6.647-1.65 3.097 0 3.997 1.65 6.696 1.6 2.798-.05 4.548-2.5 6.247-5 1.95-2.85 2.747-5.6 2.797-5.75-.05-.05-5.396-2.101-5.446-8.251-.05-5.15 4.198-7.6 4.398-7.751-2.399-3.548-6.147-3.948-7.447-4.048" /></g><g><path fill="#000" d="M78.973 32.11c7.278 0 12.347 5.017 12.347 12.321 0 7.33-5.173 12.373-12.529 12.373h-8.058V69.62h-5.822V32.11h14.062zm-8.24 19.807h6.68c5.07 0 7.954-2.729 7.954-7.46 0-4.73-2.885-7.434-7.928-7.434h-6.706v14.894z" /><path fill="#000" d="M92.764 61.847c0-4.809 3.665-7.564 10.423-7.98l7.252-.442v-2.08c0-3.04-2.001-4.704-5.562-4.704-2.938 0-5.07 1.507-5.51 3.82h-5.252c.157-4.86 4.731-8.395 10.918-8.395 6.654 0 10.995 3.483 10.995 8.89v18.663h-5.38v-4.497h-.13c-1.534 2.937-4.914 4.782-8.579 4.782-5.406 0-9.175-3.222-9.175-8.057zm17.675-2.417v-2.106l-6.472.416c-3.64.234-5.536 1.585-5.536 3.95 0 2.288 1.975 3.77 5.068 3.77 3.95 0 6.94-2.522 6.94-6.03z" /><path fill="#000" d="M120.975 79.652v-4.496c.364.051 1.247.103 1.715.103 2.573 0 4.029-1.09 4.913-3.899l.52-1.663-9.852-27.293h6.082l6.863 22.146h.13l6.862-22.146h5.927l-10.216 28.67c-2.34 6.577-5.017 8.735-10.683 8.735-.442 0-1.872-.052-2.261-.157z" /></g></g></svg>
+</li><li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" aria-labelledby="pi-google_pay"><title id="pi-google_pay">Google Pay</title><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z" fill="#000" opacity=".07"/><path d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32" fill="#FFF"/><path d="M18.093 11.976v3.2h-1.018v-7.9h2.691a2.447 2.447 0 0 1 1.747.692 2.28 2.28 0 0 1 .11 3.224l-.11.116c-.47.447-1.098.69-1.747.674l-1.673-.006zm0-3.732v2.788h1.698c.377.012.741-.135 1.005-.404a1.391 1.391 0 0 0-1.005-2.354l-1.698-.03zm6.484 1.348c.65-.03 1.286.188 1.778.613.445.43.682 1.03.65 1.649v3.334h-.969v-.766h-.049a1.93 1.93 0 0 1-1.673.931 2.17 2.17 0 0 1-1.496-.533 1.667 1.667 0 0 1-.613-1.324 1.606 1.606 0 0 1 .613-1.336 2.746 2.746 0 0 1 1.698-.515c.517-.02 1.03.093 1.49.331v-.208a1.134 1.134 0 0 0-.417-.901 1.416 1.416 0 0 0-.98-.368 1.545 1.545 0 0 0-1.319.717l-.895-.564a2.488 2.488 0 0 1 2.182-1.06zM23.29 13.52a.79.79 0 0 0 .337.662c.223.176.5.269.785.263.429-.001.84-.17 1.146-.472.305-.286.478-.685.478-1.103a2.047 2.047 0 0 0-1.324-.374 1.716 1.716 0 0 0-1.03.294.883.883 0 0 0-.392.73zm9.286-3.75l-3.39 7.79h-1.048l1.281-2.728-2.224-5.062h1.103l1.612 3.885 1.569-3.885h1.097z" fill="#5F6368"/><path d="M13.986 11.284c0-.308-.024-.616-.073-.92h-4.29v1.747h2.451a2.096 2.096 0 0 1-.9 1.373v1.134h1.464a4.433 4.433 0 0 0 1.348-3.334z" fill="#4285F4"/><path d="M9.629 15.721a4.352 4.352 0 0 0 3.01-1.097l-1.466-1.14a2.752 2.752 0 0 1-4.094-1.44H5.577v1.17a4.53 4.53 0 0 0 4.052 2.507z" fill="#34A853"/><path d="M7.079 12.05a2.709 2.709 0 0 1 0-1.735v-1.17H5.577a4.505 4.505 0 0 0 0 4.075l1.502-1.17z" fill="#FBBC04"/><path d="M9.629 8.44a2.452 2.452 0 0 1 1.74.68l1.3-1.293a4.37 4.37 0 0 0-3.065-1.183 4.53 4.53 0 0 0-4.027 2.5l1.502 1.171a2.715 2.715 0 0 1 2.55-1.875z" fill="#EA4335"/></svg>
+</li><li><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" aria-labelledby="pi-afterpay"><title id="pi-afterpay">Afterpay</title><path fill="#b2fce4" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path d="m27.4 6.8-2.7-1.6-2.7-1.6c-1.8-1-4.1.3-4.1 2.4v.4c0 .2.1.4.3.5l1.3.7c.4.2.8-.1.8-.5v-.8c0-.4.4-.7.8-.5l2.5 1.4 2.4 1.5c.4.2.4.7 0 .9l-2.5 1.4-2.5 1.6c-.4.2-.8-.1-.8-.5v-.4c0-2.1-2.3-3.4-4.1-2.4l-2.7 1.6-2.7 1.6c-1.8 1-1.8 3.7 0 4.7l2.7 1.6 2.7 1.6c1.8 1 4.1-.3 4.1-2.4v-.4c0-.2-.1-.4-.3-.5l-1.3-.7c-.4-.2-.8.1-.8.5v.8c0 .4-.4.7-.8.5l-2.5-1.4-2.5-1.5c-.4-.2-.4-.7 0-.9l2.5-1.4 2.5-1.4c.4-.2.8.1.8.5v.4c0 2.1 2.3 3.4 4.1 2.4l2.7-1.6 2.7-1.6c1.9-1.2 1.9-3.8.1-4.9z"/></svg></li></ul></div>
 
     <div class="pdp__desc">
       <p>The brush that finishes what the wax starts. Firm bristles smooth from the root and the curved handle sits comfortably in your hand.</p>
@@ -105,25 +124,21 @@
             The DOMA Kit · A$50.92 <s>A$59.90</s></p>
         </div>
         <button type="button" class="upsell__add" data-add="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp" aria-label="Add The DOMA Kit to bag"><span class="buy__label">Add</span></button>
-      </div><ul class="trust"><li>Free shipping over A$60</li><li>Secure checkout</li><li><a href="https://instagram.com/domayourstyle" target="_blank" rel="noopener">Questions? DM us</a></li></ul>
+      </div><form method="post" action="/cart/add" class="pdp__terms"><input type="hidden" name="id" value="20">
+        </form><ul class="trust"><li>Free shipping over A$60</li><li>Secure checkout</li><li><a href="https://instagram.com/domayourstyle" target="_blank" rel="noopener">Questions? DM us</a></li></ul>
 
   </div>
-  </div>
-
-  <div class="pdp__more"><details class="fold" open data-fold>
+  </div><div class="pdp__more"><details class="fold" open data-fold>
         <summary>Why you'll love it<span class="pm" aria-hidden="true"></span></summary>
-        <ul class="stars fold__body"><li >Spreads the wax evenly through your hair</li><li >Made for polished ponytails</li><li >Comes boxed, ready to gift</li></ul>
-      </details><details class="fold" open data-fold >
-        <summary>How to use<span class="pm" aria-hidden="true"></span></summary>
-        <div class="fold__body"><p>Swipe the wax on first, then brush from the root toward your style. For a sleek ponytail, brush back and tie while the hair is still smooth.</p></div>
-      </details><details class="fold" open data-fold >
+        <ul class="stars fold__body"><li>Spreads the wax evenly through your hair</li><li>Made for polished ponytails</li><li>Comes boxed, ready to gift</li></ul>
+      </details><details class="fold" open data-fold>
         <summary>Care<span class="pm" aria-hidden="true"></span></summary>
         <div class="fold__body"><p>Pull loose hairs from the bristles after use and wipe the brush with a damp cloth now and then.</p></div>
-      </details><details class="fold" open data-fold >
+      </details><details class="fold" open data-fold>
         <summary>Shipping and returns<span class="pm" aria-hidden="true"></span></summary>
-        <div class="fold__body"><p>Free shipping Australia-wide on orders over A$60. If something isn't right with your order, message us and we'll sort it out.</p></div>
-      </details></div>
-</section>
+        <div class="fold__body">
+          <p>Free shipping Australia-wide on orders over A$60.</p><p>If something isn't right with your order, message us and we'll sort it out.</p></div>
+      </details></div></section>
 
 <div class="pdp-bar" data-pdp-bar aria-hidden="true">
   <img src="/assets/doma-studio-brush.webp" alt="" width="44" height="44">
@@ -133,39 +148,9 @@
 
 
 </div>
-<div id="shopify-section-howto" class="shopify-section"><section class="howto" id="how-to" aria-labelledby="ht-howto" aria-roledescription="carousel" data-reel>
-  <div class="sec-head sec-head--tight"><h2 class="display h3 rise" id="ht-howto">How to use it</h2><p class="lede rise" style="--d: 90ms">Two minutes, on dry or freshly washed hair.</p></div>
-  <ol class="reel__track" data-reel-track><li class="reel__card is-on" aria-roledescription="slide" aria-label="Step 1 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-wax.jpg" alt="A hand holding the open DOMA stick" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>1</span>
-          <h3>Swipe it on</h3>
-          <p>Glide the stick along your parting and over baby hairs.</p>
-        </div>
-      </li><li class="reel__card" aria-roledescription="slide" aria-label="Step 2 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-brush.jpg" alt="A hand holding the pink DOMA brush" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>2</span>
-          <h3>Brush it through</h3>
-          <p>Brush it toward your style: ponytail, bun or slick-back.</p>
-        </div>
-      </li><li class="reel__card" aria-roledescription="slide" aria-label="Step 3 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-cap-city.jpg" alt="The pink DOMA cap with the city behind" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>3</span>
-          <h3>Take it with you</h3>
-          <p>Cap it and keep it in your bag for touch-ups.</p>
-        </div>
-      </li></ol>
-  <div class="reel__nav">
-    <button class="reel__arrow" type="button" data-reel-prev aria-label="Previous step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="reel__tabs"><button class="reel__tab is-on" type="button" data-reel-go="0" aria-label="Step 1: Swipe it on"><span class="reel__bar"><i></i></span><span class="reel__tabname">Swipe it on</span></button><button class="reel__tab" type="button" data-reel-go="1" aria-label="Step 2: Brush it through"><span class="reel__bar"><i></i></span><span class="reel__tabname">Brush it through</span></button><button class="reel__tab" type="button" data-reel-go="2" aria-label="Step 3: Take it with you"><span class="reel__bar"><i></i></span><span class="reel__tabname">Take it with you</span></button></div>
-    <button class="reel__arrow" type="button" data-reel-next aria-label="Next step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-</section>
-
-
-</div>
+<div id="shopify-section-howto" class="shopify-section"><section class="pht pht--text" id="how-to" aria-labelledby="pht-howto"><div class="pht__text">
+    <h2 class="display h3 rise" id="pht-howto">How to use it</h2><ol class="pht__steps" role="list"><li class="rise" style="--d: 180ms"><span class="pht__n" aria-hidden="true">1</span><p>Swipe the wax on first.</p></li><li class="rise" style="--d: 270ms"><span class="pht__n" aria-hidden="true">2</span><p>Brush from the root toward your style.</p></li><li class="rise" style="--d: 360ms"><span class="pht__n" aria-hidden="true">3</span><p>For a sleek ponytail, brush back and tie while the hair is still smooth.</p></li></ol></div>
+</section></div>
 <div id="shopify-section-kit" class="shopify-section"><section class="combo" id="kit" aria-labelledby="bd-kit" data-combo>
   <div class="combo__head">
     <h2 class="display combo__title" id="bd-kit">Better together</h2>
@@ -200,6 +185,50 @@
     </div>
   </div>
 </section></div>
+<div id="shopify-section-more" class="shopify-section"><section class="featured" id="more" aria-labelledby="fp-more" data-carousel>
+  <div class="featured__head">
+    <h2 class="display h3 rise" id="fp-more">You might also like</h2>
+    <div class="featured__nav"><a class="ulink ulink--strong" href="collection.html">Shop all</a><button type="button" class="arrow arrow--prev" data-prev aria-label="Previous products"><span aria-hidden="true"></span></button>
+      <button type="button" class="arrow arrow--next" data-next aria-label="More products"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="featured__track" data-track tabindex="0" role="region" aria-label="You might also like"><div class="featured__item"><article class="card" style="--panel: #ffb6dc; --panel-star: #ffe3f0">
+  <a class="card__pic" href="product-wax.html" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-1">
+    <span class="pdp__star" aria-hidden="true"></span>
+    <img width="1000" height="1250" src="/assets/doma-cut-wax.webp" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-1"></a>
+  <div class="card__info">
+    <a class="card__name" href="product-wax.html">Styling Hair Wax</a>
+    <p class="card__price">A$24.95</p>
+  </div><div class="quick" data-quick data-id="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp">
+      <button type="button" class="quick__open" data-quick-add aria-label="Add Styling Hair Wax to bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
+</button>
+      <div class="quick__step" role="group" aria-label="Styling Hair Wax in your bag">
+        <button type="button" data-quick-step="-1" aria-label="One less">&minus;</button>
+        <output data-quick-n>0</output>
+        <button type="button" data-quick-step="1" aria-label="One more">+</button>
+      </div>
+    </div></article>
+</div><div class="featured__item"><article class="card" style="--panel:  #f6b6d4; --panel-star:  #ffe3f0">
+  <a class="card__pic" href="product-kit.html" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-3">
+    <span class="pdp__star" aria-hidden="true"></span>
+    <img width="1000" height="1250" src="/assets/doma-cut-kit.webp" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-3"><span class="card__badge">Save A$8.98</span></a>
+  <div class="card__info">
+    <a class="card__name" href="product-kit.html">The DOMA Kit</a>
+    <p class="card__price">A$50.92 <s><span class="visually-hidden">Was </span>A$59.90</s></p>
+  </div><div class="quick" data-quick data-id="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp">
+      <button type="button" class="quick__open" data-quick-add aria-label="Add The DOMA Kit to bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
+</button>
+      <div class="quick__step" role="group" aria-label="The DOMA Kit in your bag">
+        <button type="button" data-quick-step="-1" aria-label="One less">&minus;</button>
+        <output data-quick-n>0</output>
+        <button type="button" data-quick-step="1" aria-label="One more">+</button>
+      </div>
+    </div></article>
+</div></div>
+</section>
+
+
+</div>
 <div id="shopify-section-faq" class="shopify-section"><section class="faq" id="faq" aria-labelledby="faq-faq">
   <div class="faq__head">
     <h2 class="display h2 rise" id="faq-faq">Questions</h2>
@@ -246,10 +275,9 @@
       </div>
       <div>
         <p class="footer__h">Help</p>
-        <a href="index.html#faq">Shipping and FAQ</a>
+        <a href="index.html#faq">Shipping &amp; FAQ</a>
         <a href="/policies/refund-policy">Returns</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <a href="contact.html">Contact</a></div>
       <div>
         <p class="footer__h">Follow</p>
         <a href="https://instagram.com/domayourstyle" target="_blank" rel="noopener">Instagram</a>
@@ -274,12 +302,10 @@
       <button class="drawer__close" type="button" data-cart-close aria-label="Close bag"><i></i><i></i></button>
     </div>
     <div class="drawer__items" data-cart-items></div>
-    <div class="drawer__foot">
-      <div class="drawer__progress" data-free="6000">
+    <div class="drawer__foot"><div class="drawer__progress" data-free="6000">
         <span data-free-text>Free shipping over A$60</span>
         <div class="drawer__bar"><i data-free-bar></i></div>
-      </div>
-      <div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
+      </div><div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
       <a class="buy buy--full" href="/checkout" data-checkout><span class="buy__label">Checkout</span></a>
     </div>
   </aside>
@@ -288,11 +314,11 @@
 
   <script>
     window.DOMA = {
-      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change" },
+      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change", all: "collection.html" },
       currency: "AUD",
       preview: true
     };
   </script>
-  <script src="/assets/doma.js?v=mxl4tdeg" defer></script>
+  <script src="/assets/doma.js?v=mxl6np5o" defer></script>
 </body>
 </html>

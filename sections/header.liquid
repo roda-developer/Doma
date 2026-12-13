@@ -13,16 +13,18 @@
       <a href="{{ pages['about'].url | default: '/pages/about' }}"{% if template.suffix == 'about' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ pages['contact'].url | default: '/pages/contact' }}"{% if template.suffix == 'contact' %} aria-current="page"{% endif %}>Contact</a>
     {%- endif -%}
+    <div class="nav__extra">
+      {%- if shop.customer_accounts_enabled -%}<a class="ulink" href="{{ routes.account_url | default: '/account' }}">My account</a>{%- endif -%}
+    </div>
   </nav>
   <div class="header-tools">
-    <a class="ulink hide-sm" href="{{ routes.search_url | default: '/search' }}">Search</a>
-    <a class="ulink hide-sm" href="{{ routes.account_url | default: '/account' }}">Account</a>
     <button class="bag-btn{% if cart.item_count == 0 %} is-empty{% endif %}" type="button" data-cart-open aria-label="Open cart, {{ cart.item_count }} items">
       {%- render 'icon-cart', size: 22 -%}
       <span class="bag-btn__n" data-cart-count>{{ cart.item_count }}</span>
     </button>
   </div>
 </header>
+<div class="nav-scrim" data-menu-close aria-hidden="true"></div>
 {% schema %}
 {
   "name": "Header",

@@ -35,7 +35,7 @@
           "type": "item",
           "settings": {
             "title": "Free shipping",
-            "text": "Australia-wide over A$60"
+            "text": "Australia-wide over [amount]"
           }
         }
       },
@@ -56,46 +56,6 @@
           "doma-kit"
         ]
       }
-    },
-    "howto": {
-      "type": "how-to",
-      "settings": {
-        "text": "Two minutes, on dry or freshly washed hair."
-      },
-      "blocks": {
-        "a": {
-          "type": "step",
-          "settings": {
-            "title": "Swipe it on",
-            "text": "Glide the stick along your parting and over baby hairs.",
-            "fallback_image": "doma-hand-wax.jpg",
-            "alt": "A hand holding the open DOMA stick"
-          }
-        },
-        "b": {
-          "type": "step",
-          "settings": {
-            "title": "Brush it through",
-            "text": "Brush it toward your style: ponytail, bun or slick-back.",
-            "fallback_image": "doma-hand-brush.jpg",
-            "alt": "A hand holding the pink DOMA brush"
-          }
-        },
-        "c": {
-          "type": "step",
-          "settings": {
-            "title": "Take it with you",
-            "text": "Cap it and keep it in your bag for touch-ups.",
-            "fallback_image": "doma-hand-cap-city.jpg",
-            "alt": "The pink DOMA cap with the city behind"
-          }
-        }
-      },
-      "block_order": [
-        "a",
-        "b",
-        "c"
-      ]
     },
     "kit": {
       "type": "bundle",
@@ -150,7 +110,7 @@
           "type": "qa",
           "settings": {
             "q": "Do you ship Australia-wide?",
-            "a": "<p>Yes. Shipping is free on orders over A$60.</p>"
+            "a": "<p>Yes. Shipping is free on orders over [amount].</p>"
           }
         }
       },
@@ -162,13 +122,60 @@
         "q4",
         "q5"
       ]
+    },
+    "real": {
+      "type": "ugc-videos",
+      "settings": {
+        "heading": "Real hair, real people",
+        "text": "How they wear DOMA."
+      },
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "fallback_image": "doma-hand-wax.jpg",
+            "alt": "A hand holding the open DOMA wax stick",
+            "product": "styling-hair-wax"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "fallback_image": "doma-hand-brush.jpg",
+            "alt": "A hand holding the pink DOMA brush",
+            "product": "styling-brush"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "fallback_image": "doma-beach-hand.jpg",
+            "alt": "The DOMA cap held up at the beach",
+            "product": "doma-kit"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "fallback_image": "doma-hand-cap-city.jpg",
+            "alt": "The DOMA cap held up with the city behind",
+            "product": "styling-hair-wax"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
     }
   },
   "order": [
     "hero",
     "benefits",
     "shop",
-    "howto",
+    "real",
     "kit",
     "faq"
   ]

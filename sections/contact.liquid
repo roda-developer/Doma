@@ -7,6 +7,7 @@
       {%- if s.instagram != blank -%}<li><strong>Instagram</strong><a class="ulink" href="{{ s.instagram }}" target="_blank" rel="noopener">{{ s.instagram_label }}</a></li>{%- endif -%}
       {%- if s.email != blank -%}<li><strong>Email</strong><a class="ulink" href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
     </ul>
+    {%- if s.reply_time != blank -%}<p class="contact__reply rise" style="--d: 190ms">{{ s.reply_time }}</p>{%- endif -%}
     {%- if s.image != blank -%}{%- assign src = s.image | image_url: width: 1200 -%}{%- else -%}{%- assign src = s.fallback_image | asset_url -%}{%- endif -%}
     <figure class="contact__pic rise" style="--d: 220ms"><img width="1000" height="1250" src="{{ src }}" alt="{{ s.alt | escape }}" loading="lazy" decoding="async"></figure>
   </div>
@@ -28,6 +29,7 @@
     { "type": "text", "id": "instagram", "label": "Instagram link", "default": "https://instagram.com/domayourstyle" },
     { "type": "text", "id": "instagram_label", "label": "Instagram handle", "default": "@domayourstyle" },
     { "type": "text", "id": "email", "label": "Email address" },
+    { "type": "text", "id": "reply_time", "label": "How fast you reply", "info": "Only if it is true, for example: We reply within 24 hours. Leave empty to hide." },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "default": "doma-beach-hand.jpg" },
     { "type": "text", "id": "alt", "label": "Image description", "default": "The DOMA cap held up on the beach" }

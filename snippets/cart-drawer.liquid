@@ -7,10 +7,12 @@
     </div>
     <div class="drawer__items" data-cart-items></div>
     <div class="drawer__foot">
-      <div class="drawer__progress" data-free="{{ settings.free_shipping_cents | default: 6000 }}">
-        <span data-free-text>Free shipping over {{ settings.free_shipping_cents | default: 6000 | money_without_trailing_zeros }}</span>
+      {%- if settings.free_shipping_cents > 0 -%}
+      <div class="drawer__progress" data-free="{{ settings.free_shipping_cents }}">
+        <span data-free-text>Free shipping over {{ settings.free_shipping_cents | money_without_trailing_zeros }}</span>
         <div class="drawer__bar"><i data-free-bar></i></div>
       </div>
+      {%- endif -%}
       <div class="drawer__total"><span>Total</span><b data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</b></div>
       <a class="buy buy--full" href="/checkout" data-checkout><span class="buy__label">Checkout</span></a>
     </div>

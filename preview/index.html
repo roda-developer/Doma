@@ -4,7 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7c0050">
-  <title>DOMA · Styling hair wax and brush</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="icon" type="image/png" href="/assets/iso-star.png">
+  <title>DOMA · Styling hair wax and brush</title><meta name="description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it."><link rel="canonical" href="https://doma.example/index.html">
+<meta property="og:site_name" content="DOMA">
+<meta property="og:url" content="https://doma.example/index.html">
+<meta property="og:title" content="DOMA · Styling hair wax and brush">
+<meta property="og:type" content="website"><meta property="og:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DOMA · Styling hair wax and brush"><meta name="twitter:description" content="A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DOMA",
+    "url": "https://doma.exampleindex.html"
+  }
+</script>
+
+  <link rel="icon" type="image/png" href="/assets/iso-star.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
@@ -15,7 +31,11 @@
       --star-mask: url("/assets/iso-star.svg");
     }
   </style>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxl4tdeg">
+  <script>
+    /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
+    addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
+  </script>
+  <link rel="stylesheet" href="/assets/doma.css?v=mxl6np5o">
   <style>
     @media (hover: hover) and (pointer: fine) {
       :root {
@@ -44,15 +64,15 @@
   <nav class="nav" id="site-nav" aria-label="Main"><a href="collection.html">Shop</a>
       <a href="how-to.html">How to use</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a></nav>
+      <a href="contact.html">Contact</a><div class="nav__extra"></div>
+  </nav>
   <div class="header-tools">
-    <a class="ulink hide-sm" href="#">Search</a>
-    <a class="ulink hide-sm" href="#">Account</a>
     <button class="bag-btn is-empty" type="button" data-cart-open aria-label="Open cart, 0 items"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 <span class="bag-btn__n" data-cart-count>0</span>
     </button>
   </div>
 </header>
+<div class="nav-scrim" data-menu-close aria-hidden="true"></div>
 
 </div>
   <main id="main">
@@ -71,15 +91,19 @@
       <button type="button" class="buy" data-add="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp">
         <span class="buy__label">Add to bag</span><span class="buy__price">A$24.95</span>
       </button>
-      <a class="ulink ulink--strong" href="product-kit.html">Shop the kit</a>
+      <a class="ulink ulink--strong" href="#kit">Shop the kit</a>
     </div>
   </div>
 </section>
 
 
 </div>
-<div id="shopify-section-benefits" class="shopify-section"><section class="benefits" aria-label="Why DOMA">
-  <ul><li ><strong>Tames frizz</strong><span>and lays baby hairs flat</span></li><li ><strong>Never stiff or greasy</strong><span>Your hair still moves</span></li><li ><strong>Wet or dry hair</strong><span>Glide the stick straight on</span></li><li ><strong>Free shipping</strong><span>Australia-wide over A$60</span></li></ul>
+<div id="shopify-section-benefits" class="shopify-section"><section class="benefits" aria-label="Why DOMA"><div class="benefits__clip">
+    <div class="benefits__band">
+      <ul><li ><strong>Tames frizz</strong><span>and lays baby hairs flat</span></li><li ><strong>Never stiff or greasy</strong><span>Your hair still moves</span></li><li ><strong>Wet or dry hair</strong><span>Glide the stick straight on</span></li><li ><strong>Free shipping</strong><span>Australia-wide over A$60</span></li></ul>
+      <ul class="benefits__dup" aria-hidden="true"><li ><strong>Tames frizz</strong><span>and lays baby hairs flat</span></li><li ><strong>Never stiff or greasy</strong><span>Your hair still moves</span></li><li ><strong>Wet or dry hair</strong><span>Glide the stick straight on</span></li><li ><strong>Free shipping</strong><span>Australia-wide over A$60</span></li></ul>
+    </div>
+  </div>
 </section>
 
 
@@ -92,13 +116,13 @@
     </div>
   </div>
   <div class="featured__track" data-track tabindex="0" role="region" aria-label="Our favourites"><div class="featured__item"><article class="card" style="--panel: #ffb6dc; --panel-star: #ffe3f0">
-  <a class="card__pic" href="product-wax.html">
+  <a class="card__pic" href="product-wax.html" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-1">
     <span class="pdp__star" aria-hidden="true"></span>
-    <img width="1000" height="1250" src="/assets/doma-cut-wax.webp" alt="" loading="lazy" decoding="async">
-    <span class="card__tags">
-      <span class="card__name">Styling Hair Wax</span>
-      <span class="card__price">A$24.95</span>
-    </span></a><div class="quick" data-quick data-id="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp">
+    <img width="1000" height="1250" src="/assets/doma-cut-wax.webp" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-1"></a>
+  <div class="card__info">
+    <a class="card__name" href="product-wax.html">Styling Hair Wax</a>
+    <p class="card__price">A$24.95</p>
+  </div><div class="quick" data-quick data-id="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp">
       <button type="button" class="quick__open" data-quick-add aria-label="Add Styling Hair Wax to bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 </button>
       <div class="quick__step" role="group" aria-label="Styling Hair Wax in your bag">
@@ -108,13 +132,13 @@
       </div>
     </div></article>
 </div><div class="featured__item"><article class="card" style="--panel:  #ffe3f0; --panel-star:  #ffb6dc">
-  <a class="card__pic" href="product-brush.html">
+  <a class="card__pic" href="product-brush.html" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-2">
     <span class="pdp__star" aria-hidden="true"></span>
-    <img width="1000" height="1250" src="/assets/doma-cut-brush.webp" alt="" loading="lazy" decoding="async">
-    <span class="card__tags">
-      <span class="card__name">Styling Brush</span>
-      <span class="card__price">A$34.95</span>
-    </span></a><div class="quick" data-quick data-id="20" data-name="Styling Brush" data-price="3495" data-img="/assets/doma-studio-brush.webp">
+    <img width="1000" height="1250" src="/assets/doma-cut-brush.webp" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-2"></a>
+  <div class="card__info">
+    <a class="card__name" href="product-brush.html">Styling Brush</a>
+    <p class="card__price">A$34.95</p>
+  </div><div class="quick" data-quick data-id="20" data-name="Styling Brush" data-price="3495" data-img="/assets/doma-studio-brush.webp">
       <button type="button" class="quick__open" data-quick-add aria-label="Add Styling Brush to bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 </button>
       <div class="quick__step" role="group" aria-label="Styling Brush in your bag">
@@ -124,13 +148,13 @@
       </div>
     </div></article>
 </div><div class="featured__item"><article class="card" style="--panel:  #f6b6d4; --panel-star:  #ffe3f0">
-  <a class="card__pic" href="product-kit.html">
+  <a class="card__pic" href="product-kit.html" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-3">
     <span class="pdp__star" aria-hidden="true"></span>
-    <img width="1000" height="1250" src="/assets/doma-cut-kit.webp" alt="" loading="lazy" decoding="async">
-    <span class="card__tags">
-      <span class="card__name">The DOMA Kit</span>
-      <span class="card__price">A$50.92 <s>A$59.90</s></span>
-    </span><span class="card__badge">Save A$8.98</span></a><div class="quick" data-quick data-id="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp">
+    <img width="1000" height="1250" src="/assets/doma-cut-kit.webp" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-3"><span class="card__badge">Save A$8.98</span></a>
+  <div class="card__info">
+    <a class="card__name" href="product-kit.html">The DOMA Kit</a>
+    <p class="card__price">A$50.92 <s><span class="visually-hidden">Was </span>A$59.90</s></p>
+  </div><div class="quick" data-quick data-id="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp">
       <button type="button" class="quick__open" data-quick-add aria-label="Add The DOMA Kit to bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg>
 </button>
       <div class="quick__step" role="group" aria-label="The DOMA Kit in your bag">
@@ -144,39 +168,29 @@
 
 
 </div>
-<div id="shopify-section-howto" class="shopify-section"><section class="howto" id="how-to" aria-labelledby="ht-howto" aria-roledescription="carousel" data-reel>
-  <div class="sec-head sec-head--tight"><h2 class="display h3 rise" id="ht-howto">How to use it</h2><p class="lede rise" style="--d: 90ms">Two minutes, on dry or freshly washed hair.</p></div>
-  <ol class="reel__track" data-reel-track><li class="reel__card is-on" aria-roledescription="slide" aria-label="Step 1 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-wax.jpg" alt="A hand holding the open DOMA stick" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>1</span>
-          <h3>Swipe it on</h3>
-          <p>Glide the stick along your parting and over baby hairs.</p>
-        </div>
-      </li><li class="reel__card" aria-roledescription="slide" aria-label="Step 2 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-brush.jpg" alt="A hand holding the pink DOMA brush" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>2</span>
-          <h3>Brush it through</h3>
-          <p>Brush it toward your style: ponytail, bun or slick-back.</p>
-        </div>
-      </li><li class="reel__card" aria-roledescription="slide" aria-label="Step 3 of 3" >
-        <figure class="reel__media"><img width="1000" height="1250" src="/assets/doma-hand-cap-city.jpg" alt="The pink DOMA cap with the city behind" loading="lazy" decoding="async"></figure>
-        <div class="reel__txt">
-          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>3</span>
-          <h3>Take it with you</h3>
-          <p>Cap it and keep it in your bag for touch-ups.</p>
-        </div>
-      </li></ol>
-  <div class="reel__nav">
-    <button class="reel__arrow" type="button" data-reel-prev aria-label="Previous step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="reel__tabs"><button class="reel__tab is-on" type="button" data-reel-go="0" aria-label="Step 1: Swipe it on"><span class="reel__bar"><i></i></span><span class="reel__tabname">Swipe it on</span></button><button class="reel__tab" type="button" data-reel-go="1" aria-label="Step 2: Brush it through"><span class="reel__bar"><i></i></span><span class="reel__tabname">Brush it through</span></button><button class="reel__tab" type="button" data-reel-go="2" aria-label="Step 3: Take it with you"><span class="reel__bar"><i></i></span><span class="reel__tabname">Take it with you</span></button></div>
-    <button class="reel__arrow" type="button" data-reel-next aria-label="Next step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="shopify-section-real" class="shopify-section"><section class="ugc" id="real" aria-labelledby="ugc-real" data-carousel>
+  <div class="featured__head">
+    <div class="ugc__head">
+      <h2 class="display h3 rise" id="ugc-real">Real hair, real people</h2><p class="lede rise" style="--d: 90ms">How they wear DOMA.</p></div>
+    <div class="featured__nav">
+      <button type="button" class="arrow arrow--prev" data-prev aria-label="Previous videos"><span aria-hidden="true"></span></button>
+      <button type="button" class="arrow arrow--next" data-next aria-label="More videos"><span aria-hidden="true"></span></button>
+    </div>
   </div>
-</section>
-
-
-</div>
+  <ul class="ugc__track rise" style="--d: 120ms" data-track role="list"><li class="ugc__item" >
+        <div class="ugc__media"><img src="/assets/doma-hand-wax.jpg" width="800" height="1422" alt="A hand holding the open DOMA wax stick" loading="lazy" decoding="async"></div><div class="ugc__prod">
+            <a class="ugc__pic" href="product-wax.html" tabindex="-1" aria-hidden="true"><img src="/assets/doma-cut-wax.webp" width="96" height="120" alt="" loading="lazy"></a>
+            <a class="ugc__name" href="product-wax.html">Styling Hair Wax<span>A$24.95</span></a><button type="button" class="ugc__add" data-add="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp" aria-label="Add Styling Hair Wax to bag"><span class="buy__label">Add</span></button></div></li><li class="ugc__item" >
+        <div class="ugc__media"><img src="/assets/doma-hand-brush.jpg" width="800" height="1422" alt="A hand holding the pink DOMA brush" loading="lazy" decoding="async"></div><div class="ugc__prod">
+            <a class="ugc__pic" href="product-brush.html" tabindex="-1" aria-hidden="true"><img src="/assets/doma-cut-brush.webp" width="96" height="120" alt="" loading="lazy"></a>
+            <a class="ugc__name" href="product-brush.html">Styling Brush<span>A$34.95</span></a><button type="button" class="ugc__add" data-add="20" data-name="Styling Brush" data-price="3495" data-img="/assets/doma-studio-brush.webp" aria-label="Add Styling Brush to bag"><span class="buy__label">Add</span></button></div></li><li class="ugc__item" >
+        <div class="ugc__media"><img src="/assets/doma-beach-hand.jpg" width="800" height="1422" alt="The DOMA cap held up at the beach" loading="lazy" decoding="async"></div><div class="ugc__prod">
+            <a class="ugc__pic" href="product-kit.html" tabindex="-1" aria-hidden="true"><img src="/assets/doma-cut-kit.webp" width="96" height="120" alt="" loading="lazy"></a>
+            <a class="ugc__name" href="product-kit.html">The DOMA Kit<span>A$50.92</span></a><button type="button" class="ugc__add" data-add="30" data-name="The DOMA Kit" data-price="5092" data-img="/assets/doma-studio-kit.webp" aria-label="Add The DOMA Kit to bag"><span class="buy__label">Add</span></button></div></li><li class="ugc__item" >
+        <div class="ugc__media"><img src="/assets/doma-hand-cap-city.jpg" width="800" height="1422" alt="The DOMA cap held up with the city behind" loading="lazy" decoding="async"></div><div class="ugc__prod">
+            <a class="ugc__pic" href="product-wax.html" tabindex="-1" aria-hidden="true"><img src="/assets/doma-cut-wax.webp" width="96" height="120" alt="" loading="lazy"></a>
+            <a class="ugc__name" href="product-wax.html">Styling Hair Wax<span>A$24.95</span></a><button type="button" class="ugc__add" data-add="10" data-name="Styling Hair Wax" data-price="2495" data-img="/assets/doma-studio-wax.webp" aria-label="Add Styling Hair Wax to bag"><span class="buy__label">Add</span></button></div></li></ul>
+</section></div>
 <div id="shopify-section-kit" class="shopify-section"><section class="combo" id="kit" aria-labelledby="bd-kit" data-combo>
   <div class="combo__head">
     <h2 class="display combo__title" id="bd-kit">Better together</h2>
@@ -257,10 +271,9 @@
       </div>
       <div>
         <p class="footer__h">Help</p>
-        <a href="index.html#faq">Shipping and FAQ</a>
+        <a href="index.html#faq">Shipping &amp; FAQ</a>
         <a href="/policies/refund-policy">Returns</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <a href="contact.html">Contact</a></div>
       <div>
         <p class="footer__h">Follow</p>
         <a href="https://instagram.com/domayourstyle" target="_blank" rel="noopener">Instagram</a>
@@ -285,12 +298,10 @@
       <button class="drawer__close" type="button" data-cart-close aria-label="Close bag"><i></i><i></i></button>
     </div>
     <div class="drawer__items" data-cart-items></div>
-    <div class="drawer__foot">
-      <div class="drawer__progress" data-free="6000">
+    <div class="drawer__foot"><div class="drawer__progress" data-free="6000">
         <span data-free-text>Free shipping over A$60</span>
         <div class="drawer__bar"><i data-free-bar></i></div>
-      </div>
-      <div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
+      </div><div class="drawer__total"><span>Total</span><b data-cart-total>A$0</b></div>
       <a class="buy buy--full" href="/checkout" data-checkout><span class="buy__label">Checkout</span></a>
     </div>
   </aside>
@@ -299,11 +310,11 @@
 
   <script>
     window.DOMA = {
-      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change" },
+      routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change", all: "collection.html" },
       currency: "AUD",
       preview: true
     };
   </script>
-  <script src="/assets/doma.js?v=mxl4tdeg" defer></script>
+  <script src="/assets/doma.js?v=mxl6np5o" defer></script>
 </body>
 </html>

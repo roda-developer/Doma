@@ -1,23 +1,83 @@
 {%- comment -%}
   Shop page: each product on its own coloured panel with the DOMA star behind it, like the product page.
+  It grows with the store: sort, filters (Shopify Search & Discovery) and pages of 12. The tools only show
+  when there is something to sort or filter, so a small catalogue stays clean.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
+{%- paginate collection.products by s.per_page -%}
 <section class="shop" aria-labelledby="shop-title-{{ section.id }}">
   <div class="sec-head">
     <h1 class="display h2 rise" id="shop-title-{{ section.id }}">{{ s.heading | default: collection.title }}</h1>
     <p class="lede rise" style="--d: 90ms">{{ s.text }}</p>
   </div>
+
+  {%- liquid
+    assign active = 0
+    for f in collection.filters
+      assign active = active | plus: f.active_values.size
+    endfor
+    assign tools = false
+    if collection.all_products_count > s.tools_from or active > 0
+      assign tools = true
+    endif
+  -%}
+  {%- if tools -%}
+    <div class="shop__tools" data-shop-tools>
+      <div class="shop__filters" role="group" aria-label="Filter">
+        {%- for f in collection.filters -%}
+          {%- if f.type == 'list' or f.type == 'boolean' -%}
+            {%- for val in f.values -%}
+              {%- if val.count == 0 and val.active == false -%}{%- continue -%}{%- endif -%}
+              <a class="chip{% if val.active %} is-on{% endif %}" href="{% if val.active %}{{ val.url_to_remove }}{% else %}{{ val.url_to_add }}{% endif %}" aria-pressed="{{ val.active }}" data-shop-link>
+                {{- val.label -}}<span class="chip__n">{{ val.count }}</span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if active > 0 -%}<a class="ulink chip__clear" href="{{ collection.url }}?sort_by={{ collection.sort_by | default: collection.default_sort_by }}" data-shop-link>Clear</a>{%- endif -%}
+      </div>
+      {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+      <div class="sort" data-sort>
+        <button type="button" class="sort__btn" aria-haspopup="listbox" aria-expanded="false" data-sort-btn>
+          <span>Sort: {% for o in collection.sort_options %}{% if o.value == current_sort %}{{ o.name }}{% endif %}{% endfor %}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="sort__list" role="listbox" aria-label="Sort products" data-sort-list>
+          {%- for o in collection.sort_options -%}
+            <li role="option" aria-selected="{% if o.value == current_sort %}true{% else %}false{% endif %}"><a href="?sort_by={{ o.value }}{% for f in collection.filters %}{% for v in f.active_values %}&{{ v.param_name }}={{ v.value | url_encode }}{% endfor %}{% endfor %}" data-shop-link>{{ o.name }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+
   {%- assign colors = s.panel_colors | split: ',' -%}
   {%- assign stars = s.star_colors | split: ',' -%}
-  <div class="cards">
+  <div class="cards" id="shop-grid-{{ section.id }}">
     {%- for p in collection.products -%}
       {%- assign i = forloop.index0 | modulo: colors.size -%}
-      <div class="rise" style="--d: {{ forloop.index0 | times: 90 }}ms">{%- render 'product-card', p: p, panel: colors[i], star: stars[i] -%}</div>
+      <div class="rise" style="--d: {{ forloop.index0 | modulo: 6 | times: 70 }}ms">{%- render 'product-card', p: p, panel: colors[i], star: stars[i] -%}</div>
     {%- else -%}
-      <p class="lede">Nothing here yet.</p>
+      <div class="shop__empty">
+        <p class="lede">{% if active > 0 %}Nothing matches those filters.{% else %}Nothing here yet.{% endif %}</p>
+        {%- if active > 0 -%}<a class="buy" href="{{ collection.url }}"><span class="buy__label">Show everything</span></a>{%- endif -%}
+      </div>
     {%- endfor -%}
   </div>
+
+  {%- if paginate.pages > 1 -%}
+    <nav class="pager" aria-label="Pages">
+      {%- if paginate.previous -%}<a class="arrow arrow--prev" href="{{ paginate.previous.url }}" aria-label="Previous page"><span aria-hidden="true"></span></a>{%- endif -%}
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}<a class="pager__n" href="{{ part.url }}">{{ part.title }}</a>
+        {%- elsif part.title == paginate.current_page -%}<span class="pager__n is-on" aria-current="page">{{ part.title }}</span>
+        {%- else -%}<span class="pager__gap">{{ part.title }}</span>{%- endif -%}
+      {%- endfor -%}
+      {%- if paginate.next -%}<a class="arrow arrow--next" href="{{ paginate.next.url }}" aria-label="Next page"><span aria-hidden="true"></span></a>{%- endif -%}
+    </nav>
+  {%- endif -%}
 </section>
+{%- endpaginate -%}
 
 {% schema %}
 {
@@ -25,6 +85,8 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "The wax, the brush, or both together for 15% less." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 },
+    { "type": "range", "id": "tools_from", "label": "Show sort and filters from this many products", "min": 0, "max": 12, "step": 1, "default": 6, "info": "Filters come from the Search & Discovery app (free, by Shopify)." },
     { "type": "text", "id": "panel_colors", "label": "Panel colours (comma separated)", "default": "#ffb6dc, #ffe3f0, #f6b6d4" },
     { "type": "text", "id": "star_colors", "label": "Star colours (comma separated)", "default": "#ffe3f0, #ffb6dc, #ffe3f0" }
   ]

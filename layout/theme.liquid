@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#7c0050">
   <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
   {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
   <link rel="icon" type="image/png" href="{{ 'iso-star.png' | asset_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +18,10 @@
       --star-mask: url("{{ 'iso-star.svg' | asset_url }}");
     }
   </style>
+  <script>
+    /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
+    addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
+  </script>
   {{ 'doma.css' | asset_url | stylesheet_tag }}
   {{ content_for_header }}
   {%- render 'cursor' -%}
@@ -32,7 +37,7 @@
   {% render 'cart-drawer' %}
   <script>
     window.DOMA = {
-      routes: { cartAdd: "{{ routes.cart_add_url }}", cart: "{{ routes.cart_url }}", cartChange: "{{ routes.cart_change_url }}" },
+      routes: { cartAdd: "{{ routes.cart_add_url }}", cart: "{{ routes.cart_url }}", cartChange: "{{ routes.cart_change_url }}", all: "{{ routes.all_products_collection_url }}" },
       currency: "{{ cart.currency.iso_code | default: 'AUD' }}",
       preview: {% if preview_mode %}true{% else %}false{% endif %}
     };

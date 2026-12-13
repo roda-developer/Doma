@@ -1,5 +1,5 @@
 {%- comment -%}
-  Product card: the name and price sit as labels on the coloured panel, the button underneath.
+  Product card: the cut-out on its coloured panel, the name and price underneath on the page ground.
   Params: p (product), panel, star, compact (unused, kept for older calls)
 {%- endcomment -%}
 {%- liquid
@@ -10,18 +10,20 @@
   endif
   assign v = p.selected_or_first_available_variant
 -%}
-<article class="card" style="--panel: {{ panel | default: '#ffb6dc' }}; --panel-star: {{ star | default: '#ffe3f0' }}">
-  <a class="card__pic" href="{{ p.url }}">
+<article class="card{% unless p.available %} card--out{% endunless %}" style="--panel: {{ panel | default: '#ffb6dc' }}; --panel-star: {{ star | default: '#ffe3f0' }}">
+  <a class="card__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-{{ p.id }}">
     <span class="pdp__star" aria-hidden="true"></span>
-    <img width="1000" height="1250" src="{{ cut }}" alt="" loading="lazy" decoding="async">
-    <span class="card__tags">
-      <span class="card__name">{{ p.title }}</span>
-      <span class="card__price">{{ v.price | money_without_trailing_zeros }}{%- if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
-    </span>
-    {%- if v.compare_at_price > v.price -%}
+    <img width="1000" height="1250" src="{{ cut }}" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-{{ p.id }}">
+    {%- unless p.available -%}
+      <span class="card__badge card__badge--out">Sold out</span>
+    {%- elsif v.compare_at_price > v.price -%}
       <span class="card__badge">Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</span>
-    {%- endif -%}
+    {%- endunless -%}
   </a>
+  <div class="card__info">
+    <a class="card__name" href="{{ p.url }}">{{ p.title }}</a>
+    <p class="card__price">{{ v.price | money_without_trailing_zeros }}{%- if v.compare_at_price > v.price %} <s><span class="visually-hidden">Was </span>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</p>
+  </div>
   {%- if v.available -%}
     <div class="quick" data-quick data-id="{{ v.id }}" data-name="{{ p.title | escape }}" data-price="{{ v.price }}" data-img="{{ p.featured_image | image_url: width: 300 }}">
       <button type="button" class="quick__open" data-quick-add aria-label="Add {{ p.title | escape }} to bag">{%- render 'icon-cart', size: 20 -%}</button>
