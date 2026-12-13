@@ -61,7 +61,7 @@
       <a class="combo__tile combo__tile--kit" href="{{ p.url }}">
         <span class="pdp__star" aria-hidden="true"></span>
         <img width="1000" height="1250" src="{{ cut }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
-        {%- if saved > 0 -%}<span class="combo__stamp">Save<br>{{ saved | money_without_trailing_zeros }}</span>{%- endif -%}
+        {%- if saved > 0 -%}<span class="combo__stamp"><span>Save</span><span>{{ saved | money_without_trailing_zeros }}</span></span>{%- endif -%}
       </a>
     </li>
   </ol>
