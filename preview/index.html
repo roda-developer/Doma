@@ -15,12 +15,23 @@
       --star-mask: url("/assets/iso-star.png");
     }
     @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: url("/assets/doma-cursor.png") 16 16, auto; cursor: -webkit-image-set(url("/assets/doma-cursor.png") 1x, url("/assets/doma-cursor@2x.png") 2x) 16 16, auto; }
-      a, button, summary, label, select, [role="button"], .pdp__slide { cursor: url("/assets/doma-cursor-hover.png") 16 16, pointer; cursor: -webkit-image-set(url("/assets/doma-cursor-hover.png") 1x, url("/assets/doma-cursor-hover@2x.png") 2x) 16 16, pointer; }
+      :root {
+        --cur: url("/assets/doma-cursor.png") 16 16, auto;
+        --cur-hover: url("/assets/doma-cursor-hover.png") 16 16, pointer;
+      }
+      @supports (cursor: -webkit-image-set(url("x.png") 1x) 0 0, auto) {
+        :root {
+          --cur: -webkit-image-set(url("/assets/doma-cursor.png") 1x, url("/assets/doma-cursor-2x.png") 2x) 16 16, auto;
+          --cur-hover: -webkit-image-set(url("/assets/doma-cursor-hover.png") 1x, url("/assets/doma-cursor-hover-2x.png") 2x) 16 16, pointer;
+        }
+      }
+      html, body { cursor: var(--cur); }
+      a, button, summary, label, select, [role="button"], .pdp__slide, a *, button *, summary * { cursor: var(--cur-hover) !important; }
       input, textarea { cursor: text; }
+      button:disabled { cursor: not-allowed !important; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxl3iz1s">
+  <link rel="stylesheet" href="/assets/doma.css?v=mxl3m035">
   
 </head>
 <body class="tpl-index">
@@ -278,6 +289,6 @@
       preview: true
     };
   </script>
-  <script src="/assets/doma.js?v=mxl3iz1s" defer></script>
+  <script src="/assets/doma.js?v=mxl3m035" defer></script>
 </body>
 </html>
