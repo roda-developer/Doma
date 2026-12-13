@@ -317,6 +317,70 @@
     update();
   });
 
+  /* ---------- How to use carousel: one step at a time, videos play in turn, tabs fill like story bars ---------- */
+  $$('[data-reel]').forEach(sec => {
+    const track = $('[data-reel-track]', sec), cards = $$('.reel__card', sec), tabs = $$('[data-reel-go]', sec);
+    if (!track || !cards.length) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const IMAGE_MS = 6000;
+    let cur = 0, inView = false, t0 = 0, raf = 0;
+    const vid = i => $('video', cards[i]);
+    const goTo = (i, smooth = true) => {
+      i = (i + cards.length) % cards.length;
+      const c = cards[i];
+      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth && !still ? 'smooth' : 'auto' });
+      setActive(i);
+    };
+    const setActive = i => {
+      if (i === cur && cards[i].classList.contains('is-on') && t0) return;
+      cur = i; t0 = performance.now();
+      cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.classList.toggle('is-done', k < i); $('.reel__bar i', t).style.removeProperty('--p'); });
+      cards.forEach((c, k) => { const v = vid(k); if (!v) return; if (k === i && inView && !still) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+    };
+    const loop = now => {
+      raf = requestAnimationFrame(loop);
+      if (!inView || still) return;
+      const v = vid(cur);
+      const p = v && v.duration ? v.currentTime / v.duration : Math.min(1, (now - t0) / IMAGE_MS);
+      $('.reel__bar i', tabs[cur]).style.setProperty('--p', p.toFixed(3));
+      if (!v && p >= 1) goTo(cur + 1);
+    };
+    cards.forEach((c, k) => { const v = vid(k); if (v) { v.muted = true; v.loop = false; v.addEventListener('ended', () => { if (k === cur) goTo(cur + 1); }); } });
+    // follow the swipe: the card nearest the middle becomes the active one
+    let st;
+    track.addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, d = Infinity;
+        cards.forEach((c, k) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
+        if (best !== cur) setActive(best);
+      }, 90);
+    }, { passive: true });
+    tabs.forEach((t, k) => t.addEventListener('click', () => goTo(k)));
+    $('[data-reel-prev]', sec)?.addEventListener('click', () => goTo(cur - 1));
+    $('[data-reel-next]', sec)?.addEventListener('click', () => goTo(cur + 1));
+    cards.forEach((c, k) => c.addEventListener('click', () => { if (k !== cur) goTo(k); }));
+    sec.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(cur + 1); if (e.key === 'ArrowLeft') goTo(cur - 1); });
+    // drag with a mouse
+    let sx = 0, sl = 0, down = false, moved = false;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; track.classList.add('is-drag'); } track.scrollLeft = sl - dx; });
+    addEventListener('pointerup', e => {
+      if (!down) return; down = false; track.classList.remove('is-drag');
+      if (moved) { const dx = e.clientX - sx; goTo(Math.abs(dx) > 60 ? cur + (dx < 0 ? 1 : -1) : cur); }
+    });
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      const v = vid(cur);
+      if (inView) { t0 = performance.now(); if (v && !still) v.play().catch(() => {}); } else if (v) v.pause();
+    }, { threshold: .4 }).observe(track);
+    raf = requestAnimationFrame(loop);
+    addEventListener('resize', () => goTo(cur, false));
+    goTo(0, false);
+  });
+
   /* ---------- Photo viewer: tap a product photo to see it whole ---------- */
   $$('[data-zoom]').forEach(gal => {
     const imgs = $$('img', gal);

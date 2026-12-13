@@ -1,25 +1,43 @@
 {%- assign s = section.settings -%}
-<section class="howto" id="{{ s.anchor | default: 'how-to' }}" aria-labelledby="ht-{{ section.id }}">
+<section class="howto" id="{{ s.anchor | default: 'how-to' }}" aria-labelledby="ht-{{ section.id }}" aria-roledescription="carousel" data-reel>
   <div class="sec-head sec-head--tight">
     {%- if template.name == 'page' -%}<h1 class="display h2 rise" id="ht-{{ section.id }}">{{ s.heading }}</h1>{%- else -%}<h2 class="display h3 rise" id="ht-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}
     {%- if s.text != blank -%}<p class="lede rise" style="--d: 90ms">{{ s.text }}</p>{%- endif -%}
   </div>
-  <ol class="howto__steps">
+  <ol class="reel__track" data-reel-track>
     {%- for b in section.blocks -%}
       {%- liquid
         if b.settings.image != blank
-          assign src = b.settings.image | image_url: width: 900
+          assign src = b.settings.image | image_url: width: 1000
         else
           assign src = b.settings.fallback_image | asset_url
         endif
       -%}
-      <li class="rise" style="--d: {{ forloop.index0 | times: 90 }}ms" {{ b.shopify_attributes }}>
-        <figure><img width="1000" height="1250" src="{{ src }}" alt="{{ b.settings.alt | escape }}" loading="lazy" decoding="async"></figure>
-        <h3><span class="howto__n" aria-hidden="true">{{ forloop.index }}</span>{{ b.settings.title }}</h3>
-        <p>{{ b.settings.text }}</p>
+      <li class="reel__card{% if forloop.first %} is-on{% endif %}" aria-roledescription="slide" aria-label="Step {{ forloop.index }} of {{ forloop.length }}" {{ b.shopify_attributes }}>
+        <figure class="reel__media">
+          {%- if b.settings.video != blank -%}
+            {{ b.settings.video | video_tag: muted: true, playsinline: true, controls: false, image_size: '1000x', class: 'howto__vid' }}
+          {%- else -%}
+            <img width="1000" height="1250" src="{{ src }}" alt="{{ b.settings.alt | escape }}" loading="lazy" decoding="async">
+          {%- endif -%}
+        </figure>
+        <div class="reel__txt">
+          <span class="howto__n" aria-hidden="true"><span class="howto__burst"></span>{{ forloop.index }}</span>
+          <h3>{{ b.settings.title }}</h3>
+          <p>{{ b.settings.text }}</p>
+        </div>
       </li>
     {%- endfor -%}
   </ol>
+  <div class="reel__nav">
+    <button class="reel__arrow" type="button" data-reel-prev aria-label="Previous step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="reel__tabs">
+      {%- for b in section.blocks -%}
+        <button class="reel__tab{% if forloop.first %} is-on{% endif %}" type="button" data-reel-go="{{ forloop.index0 }}" aria-label="Step {{ forloop.index }}: {{ b.settings.title | escape }}"><span class="reel__bar"><i></i></span><span class="reel__tabname">{{ b.settings.title }}</span></button>
+      {%- endfor -%}
+    </div>
+    <button class="reel__arrow" type="button" data-reel-next aria-label="Next step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 {% schema %}
@@ -33,7 +51,8 @@
   "blocks": [ { "type": "step", "name": "Step", "settings": [
     { "type": "text", "id": "title", "label": "Title" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays silently when its step is showing, then the carousel moves on. Shown instead of the image." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Used when there is no video." },
     { "type": "text", "id": "fallback_image", "label": "Theme image (file)" },
     { "type": "text", "id": "alt", "label": "Image description" }
   ] } ],

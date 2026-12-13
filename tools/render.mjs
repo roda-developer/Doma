@@ -30,6 +30,7 @@ const BUST = Date.now().toString(36);
 engine.registerFilter('asset_url', f => ASSETS + f + (/\.(css|js)$/.test(f) ? '?v=' + BUST : ''));
 engine.registerFilter('stylesheet_tag', u => `<link rel="stylesheet" href="${u}">`);
 engine.registerFilter('script_tag', u => `<script src="${u}" defer></script>`);
+engine.registerFilter('video_tag', (v, ...a) => `<video class="howto__vid" src="${v}" loop muted playsinline></video>`);
 engine.registerFilter('money', fmt);
 engine.registerFilter('money_without_trailing_zeros', fmt);
 engine.registerFilter('money_with_currency', c => fmt(c) + ' AUD');
@@ -138,7 +139,7 @@ async function renderTemplate(name, out, extra = {}) {
   const parts = [];
   const tplObj = { template: { name: name.split('.')[0], suffix: name.split('.')[1] || null } };
   for (const id of tpl.order) parts.push(await renderSection(id, tpl.sections[id].type, tpl.sections[id], { ...extra, ...tplObj }));
-  const layout = pre(fs.readFileSync(T('layout/theme.liquid'), 'utf8'));
+  const layout = pre(fs.readFileSync(T(`layout/${tpl.layout || 'theme'}.liquid`), 'utf8'));
   const html = await engine.parseAndRender(layout, {
     ...globals, ...extra, template: { name: name.split('.')[0], suffix: name.split('.')[1] || null }, content_for_layout: parts.join('\n'), content_for_header: '',
     page_title: extra.page_title || 'DOMA · Styling hair wax and brush',
@@ -157,5 +158,6 @@ for (const [tpl, handle, out] of [['product', 'styling-hair-wax', 'product-wax.h
 await renderTemplate('page.how-to', 'how-to.html', { page: { title: 'How to use' }, page_title: 'How to use · DOMA' });
 await renderTemplate('page.about', 'about.html', { page: { title: 'About' }, page_title: 'About · DOMA' });
 await renderTemplate('page.contact', 'contact.html', { page: { title: 'Contact' }, page_title: 'Contact · DOMA' });
+await renderTemplate('password', 'password.html', { page_title: 'DOMA' });
 await renderTemplate('collection', 'collection.html', { collection: { title: 'Shop', products: Object.values(PRODUCTS) }, page_title: 'Shop · DOMA' });
 for (const [name, out, extra] of (globalThis.EXTRA_PAGES || [])) await renderTemplate(name, out, extra);
