@@ -64,7 +64,7 @@ engine.registerTag('schema', class extends Tag {
 });
 blockTag('form', args => {
   const attr = {}; for (const m of args.matchAll(/(\w+):\s*'([^']*)'/g)) attr[m[1]] = m[2];
-  const action = /'product'/.test(args) ? '/cart/add' : '/contact';
+  const action = /'product'/.test(args) ? '/cart/add' : '/contact'; if (/'customer'/.test(args)) attr.id = attr.id || 'waitlist';
   return `<form method="post" action="${action}"${attr.class ? ` class="${attr.class}"` : ''}${attr.id ? ` id="${attr.id}"` : ''}>`;
 }, '</form>');
 blockTag('style', () => '<style>', '</style>');
