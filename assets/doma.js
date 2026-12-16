@@ -194,7 +194,7 @@
   }
 
   let lastFocus;
-  function openCart() { if (!drawer) return; lastFocus = document.activeElement; render(); drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.drawer__close', drawer).focus(), 60); }
+  function openCart() { if (!drawer) return; lastFocus = document.activeElement; render(); drawer.classList.add('is-open', 'is-entering'); clearTimeout(openCart.t); openCart.t = setTimeout(() => drawer.classList.remove('is-entering'), 1200); drawer.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.drawer__close', drawer).focus(), 60); }
   function closeCart() { if (!drawer) return; drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true'); lastFocus && lastFocus.focus && lastFocus.focus(); }
 
   function flyFrom(btn, img) {
