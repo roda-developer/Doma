@@ -54,7 +54,7 @@
       <li class="combo__part" style="--i: {{ k | times: 2 }}">
         <a class="combo__tile" href="{{ item.url }}">
           <img width="1000" height="1250" src="{{ icut }}" alt="" loading="lazy" decoding="async">
-          <span class="combo__tag"><span>{{ item.title }}</span><s>{{ iv.price | money_without_trailing_zeros }}</s></span>
+          <span class="combo__tag"><span>{{ item.title | remove_first: 'DOMA Styling ' }}</span><s>{{ iv.price | money_without_trailing_zeros }}</s></span>
         </a>
       </li>
       {%- assign k = k | plus: 1 -%}

@@ -476,8 +476,10 @@ html.bag-open, html.bag-open body { overflow: hidden; }
 
 /* info: one column with a fixed rhythm, held beside the photo while it scrolls */
 .pdp__info { display: grid; gap: 0; max-width: 640px; padding: 8px 0; }
-.pdp__head { display: grid; gap: 0; }
+.pdp__head { display: grid; gap: 0; container-type: inline-size; }
 .pdp__title { font-size: clamp(48px, 5.4vw, 92px); line-height: .92; }
+/* the name stays on one line: the size never goes past what fits the column */
+.pdp__title { white-space: nowrap; font-size: min(clamp(48px, 5.4vw, 92px), 9.8cqw); }
 .pdp__sub { margin-top: 14px; font-size: clamp(18px, 1.6vw, 23px); font-weight: 600; }
 .pdp__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: clamp(16px, 2vw, 28px); font-size: clamp(26px, 2.3vw, 34px); font-weight: 700; font-variant-numeric: tabular-nums; }
 .pdp__price s { font-size: 18px; font-weight: 500; opacity: .7; }
@@ -541,7 +543,7 @@ html.bag-open, html.bag-open body { overflow: hidden; }
 .tpl-product main > .shopify-section:first-child + .shopify-section { margin-top: clamp(96px, 9vw, 150px); }
 
 @media (max-width: 1099px) and (min-width: 760px) {
-  .pdp__title { font-size: clamp(40px, 5.6vw, 60px); }
+  .pdp__title { font-size: min(clamp(40px, 5.6vw, 60px), 9.8cqw); }
   .pdp__more { grid-template-columns: 1fr; }
   .trust { gap: 8px 16px; font-size: 14px; }
 }
@@ -552,7 +554,7 @@ html.bag-open, html.bag-open body { overflow: hidden; }
   .pdp .pdp__arrow { display: none; }
   .pdp__dots { bottom: 14px; left: 20px; right: 20px; }
   .pdp__info { position: static; max-width: none; padding: 0 var(--m); }
-  .pdp__title { font-size: min(12.5vw, 52px); }
+  .pdp__title { font-size: min(12.5vw, 52px, 9.8cqw); }
   .pdp__sub { margin-top: 8px; font-size: 17px; }
   .pdp__price { margin-top: 14px; font-size: 24px; }
   .pdp__desc { margin-top: 14px; font-size: 16px; }
@@ -740,8 +742,8 @@ html.bag-open, html.bag-open body { overflow: hidden; }
   .combo__price strong { font-size: clamp(40px, 3.6vw, 60px); }
   .combo__tile { max-height: min(46vh, 360px); padding-bottom: 58px; }
   .combo__tile--kit { padding-bottom: 0; }
-  .combo__tag { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 14px; font-size: 14px; padding: 7px 12px; white-space: normal; line-height: 1.2; }
-  .combo__tag span { overflow: visible; }
+  .combo__tag { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 14px; font-size: 14px; padding: 7px 12px; line-height: 1.2; }
+  .combo__tag span { max-width: 100%; }
   .combo__stamp { width: clamp(72px, 6vw, 96px); font-size: clamp(13px, 1vw, 15px); }
 }
 
