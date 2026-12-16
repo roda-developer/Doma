@@ -197,6 +197,9 @@
   function openCart() { if (!drawer) return; lastFocus = document.activeElement; render(); drawer.classList.add('is-open', 'is-entering'); document.documentElement.classList.add('bag-open'); clearTimeout(openCart.t); openCart.t = setTimeout(() => drawer.classList.remove('is-entering'), 1200); drawer.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.drawer__close', drawer).focus(), 60); }
   function closeCart() { if (!drawer) return; drawer.classList.remove('is-open'); document.documentElement.classList.remove('bag-open'); drawer.setAttribute('aria-hidden', 'true'); lastFocus && lastFocus.focus && lastFocus.focus(); }
 
+  /* Instant feedback: show the new count before the store answers; render() puts the real numbers back */
+  function preCount(delta) { $$('[data-cart-count]').forEach(el => el.textContent = (cart.item_count || 0) + delta); $$('.bag-btn').forEach(b => b.classList.remove('is-empty')); }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
   function flyFrom(btn, img) {
     const target = $('.bag-btn'); if (!target) return;
     const bump = () => { target.classList.remove('is-bump'); void target.offsetWidth; target.classList.add('is-bump'); };
@@ -221,10 +224,12 @@
       const it = cart.items.find(i => String(i.variant_id || i.key) === String(q.dataset.id));
       const n = it ? it.quantity : 0;
       if (step > 0) {
-        if (await addItems([{ id: q.dataset.id, quantity: 1, name: q.dataset.name, price: q.dataset.price, img: q.dataset.img }])) {
-          if (!n) flyFrom(qa, q.dataset.img);
-          render(); const bag = $('.bag-btn'); if (bag) { bag.classList.remove('is-bump'); void bag.offsetWidth; bag.classList.add('is-bump'); }
-        }
+        const out = $('[data-quick-n]', q);
+        out.textContent = n + 1; out.classList.remove('is-tick'); void out.offsetWidth; out.classList.add('is-tick');
+        q.classList.add('is-open'); preCount(1);
+        if (!n) flyFrom(qa, q.dataset.img); else { const bag = $('.bag-btn'); if (bag) { bag.classList.remove('is-bump'); void bag.offsetWidth; bag.classList.add('is-bump'); } }
+        await addItems([{ id: q.dataset.id, quantity: 1, name: q.dataset.name, price: q.dataset.price, img: q.dataset.img }]);
+        render();
       } else if (it) {
         await changeLine(D.preview ? it.key : (it.key || q.dataset.id), n - 1);
       }
@@ -245,16 +250,14 @@
     if (add) {
       e.preventDefault();
       if (add.disabled || add.getAttribute('aria-busy') === 'true') return;
-      add.setAttribute('aria-busy', 'true'); add.classList.add('is-busy');
-      const ok = await addItems([{ id: add.dataset.add, quantity: +add.dataset.qty || 1, name: add.dataset.name, price: add.dataset.price, img: add.dataset.img }]);
-      add.removeAttribute('aria-busy'); add.classList.remove('is-busy');
-      if (ok) {
-        flyFrom(add, add.dataset.img);
-        const lab = $('.buy__label', add), old = lab.textContent;
-        add.classList.add('is-added'); lab.textContent = 'Added!';
-        setTimeout(() => { add.classList.remove('is-added'); lab.textContent = old; }, 1600);
-        render(); setTimeout(openCart, 700);
-      }
+      add.setAttribute('aria-busy', 'true');
+      const qty = +add.dataset.qty || 1, lab = $('.buy__label', add), old = lab.textContent;
+      flyFrom(add, add.dataset.img); preCount(qty);
+      add.classList.add('is-added'); lab.textContent = 'Added!';
+      const [ok] = await Promise.all([addItems([{ id: add.dataset.add, quantity: qty, name: add.dataset.name, price: add.dataset.price, img: add.dataset.img }]), wait(450)]);
+      add.removeAttribute('aria-busy');
+      setTimeout(() => { add.classList.remove('is-added'); lab.textContent = old; }, 1200);
+      render(); if (ok) openCart(); else { add.classList.remove('is-added'); lab.textContent = old; }
       return;
     }
     if (e.target.closest('[data-cart-open]')) { openCart(); return; }
@@ -314,7 +317,9 @@
       const list = [];
       if (qty) list.push({ id: d.waxId, quantity: qty, name: d.waxName, price: d.waxPrice, img: d.waxImg });
       if (brush) list.push({ id: d.brushId, quantity: 1, name: d.brushName, price: d.brushPrice, img: d.brushImg });
-      if (await addItems(list)) { flyFrom(e.currentTarget, d.waxImg); render(); setTimeout(openCart, 700); }
+      flyFrom(e.currentTarget, d.waxImg); preCount(list.reduce((a, i) => a + i.quantity, 0));
+      const [ok] = await Promise.all([addItems(list), wait(450)]);
+      render(); if (ok) openCart();
     });
   });
 
