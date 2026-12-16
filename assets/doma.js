@@ -86,6 +86,8 @@
   const toastEl = $('[data-toast]');
   let cart = { items: [], total_price: 0, item_count: 0 };
   const LS = 'doma-preview-cart-au';
+  let BAG = [];
+  try { BAG = JSON.parse(($('[data-bag-products]') || {}).textContent || '[]'); } catch (e) {}
 
   function toast(msg) { if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('is-on'), 2600); }
 
@@ -135,26 +137,58 @@
     });
     $$('.bag-btn').forEach(b => { b.classList.toggle('is-empty', !cart.item_count); b.setAttribute('aria-label', `Open cart, ${cart.item_count} items`); });
     const box = $('[data-cart-items]'); if (!box) return;
+    const panel = $('.drawer__panel');
+    if (panel) panel.classList.toggle('is-empty', !cart.items.length);
+    const info = id => BAG.find(p => String(p.id) === String(id)) || {};
     if (!cart.items.length) {
-      box.innerHTML = `<div class="drawer__empty"><p>Nothing here yet. Your hair is waiting.</p><a class="buy" href="${esc(D.routes.all || '/collections/all')}"><span class="buy__label">Shop DOMA</span></a></div>`;
+      box.innerHTML = `<div class="drawer__empty"><span class="drawer__empty-star" aria-hidden="true"></span><p class="drawer__empty-title">Your bag is empty</p><p>Your hair is waiting. Start with a favourite.</p></div>`;
     } else {
-      box.innerHTML = cart.items.map(i => `
-        <div class="line">
-          <img src="${esc(i.image || (i.featured_image && i.featured_image.url) || '')}" alt="">
-          <div><strong>${esc(i.product_title || i.title)}</strong>
-            <div class="stepper" role="group" aria-label="Quantity">
-              <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity - 1}" aria-label="Remove one">&minus;</button>
-              <output>${i.quantity}</output>
-              <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity + 1}" aria-label="Add one">+</button>
-            </div></div>
-          <span class="line__price">${money(i.final_line_price || i.price * i.quantity)}</span>
+      box.innerHTML = cart.items.map((i, n) => {
+        const p = info(i.variant_id || i.key);
+        const unit = i.final_price || i.price;
+        const meta = [p.size, i.quantity > 1 ? `${money(unit)} each` : ''].filter(Boolean).join(' · ');
+        return `
+        <div class="line" style="--panel: ${esc(p.panel || '#ffe3f0')}; --i: ${n}">
+          <a class="line__pic" href="${esc(i.url || p.url || '#')}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img || i.image || (i.featured_image && i.featured_image.url) || '')}" alt=""></a>
+          <div class="line__body">
+            <div class="line__top">
+              <a class="line__name" href="${esc(i.url || p.url || '#')}">${esc(i.product_title || i.title)}</a>
+              <span class="line__price">${money(i.final_line_price || i.price * i.quantity)}</span>
+            </div>
+            ${meta ? `<p class="line__meta">${esc(meta)}</p>` : ''}
+            <div class="line__bottom">
+              <div class="stepper stepper--pill" role="group" aria-label="Quantity of ${esc(i.product_title || i.title)}">
+                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity - 1}" aria-label="One less">&minus;</button>
+                <output>${i.quantity}</output>
+                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity + 1}" aria-label="One more">+</button>
+              </div>
+              <button type="button" class="line__remove" data-line="${esc(i.key)}" data-q="0">Remove</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    // Suggestions: products not in the bag yet, two at most
+    const more = $('[data-bag-more]'), list = $('[data-bag-more-list]');
+    if (more && list) {
+      const inBag = new Set(cart.items.map(i => String(i.variant_id || i.key)));
+      const picks = BAG.filter(p => p.available && !inBag.has(String(p.id))).slice(0, cart.items.length ? 2 : 3);
+      more.hidden = !picks.length;
+      $('.drawer__more-title', more).textContent = cart.items.length ? 'Complete the look' : 'Our favourites';
+      list.innerHTML = picks.map(p => `
+        <div class="pick" style="--panel: ${esc(p.panel)}">
+          <a class="pick__pic" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img)}" alt="" loading="lazy"></a>
+          <div class="pick__body"><a class="pick__name" href="${esc(p.url)}">${esc(p.title)}</a><span class="pick__price">${money(p.price)}</span></div>
+          <button type="button" class="pick__add" data-bag-add="${esc(p.id)}" aria-label="Add ${esc(p.title)} to bag">Add</button>
         </div>`).join('');
     }
-    const tot = $('[data-cart-total]'); if (tot) tot.textContent = money(cart.total_price);
+    const foot = $('[data-bag-foot]'); if (foot) foot.hidden = !cart.items.length;
+    $$('[data-cart-total]').forEach(el => el.textContent = money(cart.total_price));
     const fr = $('[data-free]');
     if (fr) {
       const goal = +fr.dataset.free, left = Math.max(0, goal - cart.total_price);
-      $('[data-free-text]').textContent = left ? `You're ${money(left)} away from free shipping` : 'You get free shipping';
+      fr.classList.toggle('is-done', !left && cart.total_price > 0);
+      $('[data-free-text]').innerHTML = !cart.total_price ? `Free shipping on orders over <b>${money(goal)}</b>` : left ? `You're <b>${money(left)}</b> away from free shipping` : `<b>Free shipping</b> unlocked`;
       $('[data-free-bar]').style.width = Math.min(100, cart.total_price / goal * 100) + '%';
     }
   }
@@ -194,6 +228,17 @@
       } else if (it) {
         await changeLine(D.preview ? it.key : (it.key || q.dataset.id), n - 1);
       }
+      return;
+    }
+    const ba = e.target.closest('[data-bag-add]');
+    if (ba) {
+      e.preventDefault();
+      if (ba.classList.contains('is-busy')) return;
+      ba.classList.add('is-busy');
+      const p = BAG.find(x => String(x.id) === ba.dataset.bagAdd) || {};
+      const ok = await addItems([{ id: ba.dataset.bagAdd, quantity: 1, name: p.title, price: p.price, img: p.img }]);
+      ba.classList.remove('is-busy');
+      if (ok) { render(); const bag = $('.bag-btn'); if (bag) { bag.classList.remove('is-bump'); void bag.offsetWidth; bag.classList.add('is-bump'); } }
       return;
     }
     const add = e.target.closest('[data-add]');

@@ -1,20 +1,62 @@
+{%- comment -%}
+  The bag: a side panel that slides in from the right.
+  Lines and suggestions are drawn by doma.js; the product list below gives it each product's cut-out, panel colour and size.
+{%- endcomment -%}
+<script type="application/json" data-bag-products>
+  [
+    {%- for p in collections.all.products limit: 12 -%}
+      {%- liquid
+        assign v = p.selected_or_first_available_variant
+        if p.metafields.doma.cutout != blank
+          assign img = p.metafields.doma.cutout | image_url: width: 400
+        else
+          assign img = p.featured_image | image_url: width: 400
+        endif
+      -%}
+      {
+        "id": {{ v.id | json }},
+        "title": {{ p.title | json }},
+        "url": {{ p.url | json }},
+        "price": {{ v.price | json }},
+        "img": {{ img | json }},
+        "panel": {{ p.metafields.doma.panel_color.value | default: '#ffe3f0' | append: '' | json }},
+        "size": {{ p.metafields.doma.size.value | default: '' | json }},
+        "available": {{ v.available | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+</script>
 <div class="drawer" data-drawer aria-hidden="true">
   <div class="drawer__scrim" data-cart-close></div>
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
     <div class="drawer__head">
-      <h2 class="display" id="drawer-title">Your bag</h2>
+      <h2 class="display" id="drawer-title">Your bag <span class="drawer__count" data-cart-count>{{ cart.item_count }}</span></h2>
       <button class="drawer__close" type="button" data-cart-close aria-label="Close bag"><i></i><i></i></button>
     </div>
-    <div class="drawer__items" data-cart-items></div>
-    <div class="drawer__foot">
-      {%- if settings.free_shipping_cents > 0 -%}
+    {%- if settings.free_shipping_cents > 0 -%}
       <div class="drawer__progress" data-free="{{ settings.free_shipping_cents }}">
-        <span data-free-text>Free shipping over {{ settings.free_shipping_cents | money_without_trailing_zeros }}</span>
+        <p data-free-text>Free shipping over {{ settings.free_shipping_cents | money_without_trailing_zeros }}</p>
         <div class="drawer__bar"><i data-free-bar></i></div>
       </div>
-      {%- endif -%}
-      <div class="drawer__total"><span>Total</span><b data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</b></div>
-      <a class="buy buy--full" href="/checkout" data-checkout><span class="buy__label">Checkout</span></a>
+    {%- endif -%}
+    <div class="drawer__body">
+      <div class="drawer__items" data-cart-items></div>
+      <div class="drawer__more" data-bag-more hidden>
+        <p class="drawer__more-title">Complete the look</p>
+        <div class="drawer__more-list" data-bag-more-list></div>
+      </div>
+    </div>
+    <div class="drawer__foot" data-bag-foot>
+      <div class="drawer__total"><span>Subtotal</span><b data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</b></div>
+      <p class="drawer__note">Taxes and shipping are worked out at checkout.</p>
+      <a class="buy buy--full drawer__checkout" href="{{ routes.root_url }}checkout" data-checkout>
+        <span class="buy__label">Checkout</span>
+        <span class="buy__price" data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</span>
+      </a>
+      <div class="drawer__trust">
+        <span class="drawer__secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+        {%- render 'payment-icons' -%}
+      </div>
     </div>
   </aside>
 </div>
