@@ -619,6 +619,8 @@ html.bag-open, html.bag-open body { overflow: hidden; }
 .featured__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--m); padding: 0 var(--m) 4px; scrollbar-width: none; }
 .featured__track::-webkit-scrollbar { display: none; }
 .featured__item { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; }
+/* Only two products: they split the full width, nothing to scroll */
+.featured__track:has(> .featured__item:nth-child(2):last-child) > .featured__item { flex: 1 1 0; min-width: 0; }
 .arrow { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--tone); color: var(--vino); cursor: var(--cur-hover, pointer); display: grid; place-items: center; transition: background-color .25s, color .25s, opacity .3s, transform .45s var(--spring); }
 .arrow span { width: 11px; height: 11px; border-top: 2.5px solid currentColor; border-right: 2.5px solid currentColor; }
 .arrow--prev span { transform: translateX(2px) rotate(-135deg); }
