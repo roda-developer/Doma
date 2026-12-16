@@ -5,15 +5,18 @@
 {%- liquid
   if p.metafields.doma.cutout != blank
     assign cut = p.metafields.doma.cutout | image_url: width: 1000
+    assign ar = p.metafields.doma.cutout.value.aspect_ratio
   else
     assign cut = p.featured_image | image_url: width: 1000
+    assign ar = p.featured_image.aspect_ratio
   endif
+  assign ar = ar | default: 0.8
   assign v = p.selected_or_first_available_variant
 -%}
 <article class="card{% unless p.available %} card--out{% endunless %}" style="--panel: {{ panel | default: '#ffb6dc' }}; --panel-star: {{ star | default: '#ffe3f0' }}">
   <a class="card__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true" style="view-transition-name: panel-{{ p.id }}">
     <span class="pdp__star" aria-hidden="true"></span>
-    <img width="1000" height="1250" src="{{ cut }}" alt="" loading="lazy" decoding="async" style="view-transition-name: cut-{{ p.id }}">
+    <img width="1000" height="1250" src="{{ cut }}" alt="" loading="lazy" decoding="async" style="--ar: {{ ar }}; view-transition-name: cut-{{ p.id }}">
     {%- unless p.available -%}
       <span class="card__badge card__badge--out">Sold out</span>
     {%- elsif v.compare_at_price > v.price -%}
