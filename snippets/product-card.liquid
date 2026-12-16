@@ -11,7 +11,7 @@
     assign ar = p.featured_image.aspect_ratio
   endif
   assign ar = ar | default: 0.8
-  comment The kit's box and brush leave air inside the cut-out, so it gets a bigger share to look the same size endcomment
+  # the kit's box and brush leave air inside the cut-out, so it gets a bigger share to look the same size
   assign k = 1
   assign t = p.title | downcase
   if p.handle contains 'kit' or t contains 'kit'
