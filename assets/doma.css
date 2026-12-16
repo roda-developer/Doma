@@ -495,7 +495,7 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 .sec-head--tight { margin-bottom: clamp(32px, 4vw, 56px); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 16px; padding: 0 var(--m); }
 .card { position: relative; container-type: inline-size; display: grid; gap: 12px; align-content: start; }
-.card__pic { position: relative; display: grid; place-items: center; width: 100%; height: min(125cqw, max(260px, calc(100svh - 240px))); overflow: hidden; border-radius: var(--r); background: var(--panel); isolation: isolate; text-decoration: none; }
+.card__pic { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; width: 100%; height: min(125cqw, max(260px, calc(100svh - 240px))); overflow: hidden; border-radius: var(--r); background: var(--panel); isolation: isolate; text-decoration: none; }
 .card__pic img { position: relative; z-index: 1; width: 72%; height: 64%; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(124 0 80 / .22)) drop-shadow(0 26px 30px rgb(124 0 80 / .16)); transition: transform .9s var(--spring); }
 .card:hover .card__pic img { transform: translateY(-8px) rotate(-3deg) scale(1.03); }
 .card__info { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; padding: 0 4px; }
