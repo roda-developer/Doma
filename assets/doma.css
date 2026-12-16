@@ -378,7 +378,7 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 .line__pic img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 10px 12px rgb(124 0 80 / .2)); }
 .line__body { display: grid; align-content: space-between; gap: 6px; min-width: 0; padding: 4px 6px 2px 0; }
 .line__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.line__name { font-weight: 700; line-height: 1.25; text-decoration: none; }
+.line__name { font-weight: 700; line-height: 1.25; text-decoration: none; text-wrap: balance; }
 .line__name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .line__price { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
 .line__meta { margin: -2px 0 0; font-size: 14px; opacity: .7; }
