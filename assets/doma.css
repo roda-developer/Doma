@@ -374,7 +374,7 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 .line { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: stretch; padding: 10px; border-radius: 22px; background: var(--white); box-shadow: 0 1px 0 rgb(124 0 80 / .04), 0 12px 30px -22px rgb(124 0 80 / .35); }
 .drawer.is-entering .line { animation: line-in .6s var(--ease) both; animation-delay: calc(.12s + var(--i, 0) * .06s); }
 @keyframes line-in { from { opacity: 0; transform: translateY(14px); } }
-.line__pic { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: var(--panel, var(--tone)); overflow: hidden; }
+.line__pic { position: relative; align-self: start; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 16px; background: var(--panel, var(--tone)); overflow: hidden; }
 .line__pic img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 10px 12px rgb(124 0 80 / .2)); }
 .line__body { display: grid; align-content: space-between; gap: 6px; min-width: 0; padding: 4px 6px 2px 0; }
 .line__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -417,6 +417,18 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 .drawer__total b { font-size: 22px; }
 .drawer__note { margin: -6px 0 2px; font-size: 14px; opacity: .65; }
 .drawer__checkout { justify-content: space-between; padding: 0 10px 0 30px; }
+.drawer__checkout .buy__label { margin-right: auto; }
+.drawer__panel.is-empty .drawer__progress { display: none; }
+html.bag-open, html.bag-open body { overflow: hidden; }
+@media (max-height: 700px) {
+  .drawer__head { padding-top: 18px; padding-bottom: 10px; }
+  .drawer__head h2 { font-size: 32px; }
+  .drawer__progress { padding: 10px 14px 12px; gap: 8px; }
+  .drawer__note { display: none; }
+  .drawer__foot { gap: 10px; padding-top: 14px; padding-bottom: 16px; }
+  .drawer__foot .buy { height: 56px; }
+  .line { grid-template-columns: 80px minmax(0, 1fr); }
+}
 .drawer__trust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; }
 .drawer__secure { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; opacity: .75; }
 .drawer__trust .pay { margin: 0; gap: 4px; }
