@@ -497,8 +497,8 @@ main > .shopify-section + .shopify-section { margin-top: var(--gap-sec); }
 .card { --ph: min(125cqw, max(260px, calc(100svh - 240px))); position: relative; container-type: inline-size; display: grid; gap: 12px; align-content: start; }
 .card__pic { position: relative; display: grid; place-items: center; width: 100%; height: var(--ph); overflow: hidden; border-radius: var(--r); background: var(--panel); isolation: isolate; text-decoration: none; }
 .card__pic img { position: absolute; inset: 0; margin: auto; z-index: 1; width: 72%; height: 64%; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(124 0 80 / .22)) drop-shadow(0 26px 30px rgb(124 0 80 / .16)); transition: transform .9s var(--spring); }
-/* Same visual area for every cut-out, whatever its shape; never past the 72% x 64% box */
-.card__pic img { --s: min(58cqw, calc(var(--ph) * .5)); width: min(72%, calc(var(--s) * sqrt(var(--ar, .8)))); height: min(64%, calc(var(--s) / sqrt(var(--ar, .8)))); }
+/* Same visual area for every cut-out, whatever its shape (the wax sets the size); never past 80% of the panel */
+.card__pic img { --s: min(70cqw, calc(var(--ph) * .62)); width: min(80%, calc(var(--s) * sqrt(var(--ar, .8)))); height: min(80%, calc(var(--s) / sqrt(var(--ar, .8)))); }
 .card:hover .card__pic img { transform: translateY(-8px) rotate(-3deg) scale(1.03); }
 .card__info { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; padding: 0 4px; }
 .card__name { font-size: 18px; font-weight: 700; line-height: 1.25; text-decoration: none; }
