@@ -8,7 +8,7 @@
 <section class="shop" aria-labelledby="shop-title-{{ section.id }}">
   <div class="sec-head">
     <h1 class="display h2 rise" id="shop-title-{{ section.id }}">{{ s.heading | default: collection.title }}</h1>
-    <p class="lede rise" style="--d: 90ms">{{ s.text }}</p>
+    <p class="lede rise" style="--d: 90ms">{%- render 'fill', text: s.text -%}</p>
   </div>
 
   {%- liquid
@@ -84,7 +84,7 @@
   "name": "Shop page",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "The wax, the brush, or both together for 15% less." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The wax, the brush, or both together for [percent]% less.", "info": "[percent] and [saving] show what the kit saves, [amount] the free shipping amount." },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 },
     { "type": "range", "id": "tools_from", "label": "Show sort and filters from this many products", "min": 0, "max": 12, "step": 1, "default": 6, "info": "Filters come from the Search & Discovery app (free, by Shopify)." },
     { "type": "text", "id": "panel_colors", "label": "Panel colours (comma separated)", "default": "#ffb6dc, #ffe3f0, #f6b6d4" },

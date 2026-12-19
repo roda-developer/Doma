@@ -41,7 +41,7 @@
 <section class="combo" id="{{ s.anchor | default: 'kit' }}" aria-labelledby="bd-{{ section.id }}" data-combo>
   <div class="combo__head">
     <h2 class="display combo__title" id="bd-{{ section.id }}">{{ s.heading }}</h2>
-    <p class="combo__lede">{{ s.text }}</p>
+    <p class="combo__lede">{%- render 'fill', text: s.text, kit: p, base: sum, price: v.price -%}</p>
   </div>
 
   <ol class="combo__sum" role="list">
@@ -89,8 +89,8 @@
   "settings": [
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "kit" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Better together" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Wax to lay it down, brush to smooth it. Get both for 15% less." },
-    { "type": "product", "id": "product", "label": "Kit product", "info": "When empty, the first product tagged kit. Hidden on the kit's own page." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Wax to lay it down, brush to smooth it. Get both for [percent]% less.", "info": "[percent] and [saving] are worked out from the kit's price, so they change when the price does." },
+    { "type": "product", "id": "product", "label": "Kit product", "info": "When empty, the first product tagged kit. Hidden on the kit's own page. To change the offer, change the kit's price in Products: the saving updates by itself." },
     { "type": "product_list", "id": "items", "label": "What's inside (shown as Wax + Brush = Kit)", "limit": 3 },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Add the kit to bag" }
   ],

@@ -9,10 +9,69 @@
   },
   "cart": {
     "title": "Your bag",
-    "empty": "Nothing here yet."
+    "empty": "Your hair is waiting. Start with a favourite.",
+    "shop": "Shop DOMA",
+    "checkout": "Checkout",
+    "keep_shopping": "Keep shopping",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "remove": "Remove",
+    "update": "Update bag",
+    "close": "Close bag",
+    "shipping_note": "Shipping is worked out at checkout.",
+    "free_over": "Free shipping on orders over {{ amount }}",
+    "free_page": "Free Australia-wide over {{ amount }}.",
+    "free_left": "You're {{ amount }} away from free shipping",
+    "free_done": "Free shipping unlocked",
+    "add_error": "We couldn't add that. Try again.",
+    "update_error": "We couldn't update your bag. Try again.",
+    "suggestions": "Complete the look",
+    "taxes_note": "Taxes and shipping are worked out at checkout.",
+    "secure": "Secure checkout",
+    "empty_title": "Your bag is empty",
+    "each": "{{ amount }} each",
+    "quantity_of": "Quantity of {{ name }}",
+    "one_less": "One less",
+    "one_more": "One more",
+    "favourites": "Our favourites",
+    "page_empty": "Nothing here yet. Your hair is waiting."
   },
   "customer": {
     "login": "Log in",
     "register": "Create account"
+  },
+  "discount": {
+    "label": "Discount code",
+    "placeholder": "Discount code",
+    "apply": "Apply",
+    "applied": "Codes applied",
+    "remove": "Remove code",
+    "empty": "Type your code first.",
+    "already": "That code is already on.",
+    "on": "Code on. You save {{ amount }}.",
+    "on_checkout": "Code on. The saving shows at checkout.",
+    "bad": "That code doesn't work with what's in your bag.",
+    "error": "We couldn't check that code. Try again.",
+    "removed": "{{ code }} removed.",
+    "remove_error": "We couldn't remove that code. Try again.",
+    "toggle": "Have a discount code?"
+  },
+  "product": {
+    "add": "Add to bag",
+    "add_short": "Add",
+    "added": "Added!",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "save": "Save {{ amount }}",
+    "add_named": "Add {{ name }} to bag"
+  },
+  "newsletter": {
+    "email": "Your email",
+    "sign_up": "Sign up",
+    "thanks": "You're in. Talk soon."
+  },
+  "contact": {
+    "send": "Send message",
+    "thanks": "Thanks, we'll get back to you soon."
   }
 }

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Discount code box for the bag and the cart page. The shop owner creates the codes in
+  Shopify → Discounts; doma.js applies them to the cart (/cart/update.js, discount) and lists
+  the applied ones with a button to remove each.
+  Usage: {% render 'discount-code', id: 'drawer' %} (folded behind a link) or {% render 'discount-code', id: 'page', open: true %}
+{%- endcomment -%}
+<div class="code{% if open %} is-open{% endif %}" data-code>
+  {%- unless open -%}
+    <button class="code__toggle" type="button" aria-expanded="false" aria-controls="code-form-{{ id }}" data-code-toggle>{{ 'discount.toggle' | t }}</button>
+  {%- endunless -%}
+  <div class="code__form" id="code-form-{{ id }}" role="group" aria-label="{{ 'discount.label' | t }}" data-code-form>
+    <label class="visually-hidden" for="code-{{ id }}">{{ 'discount.label' | t }}</label>
+    <input class="code__input" id="code-{{ id }}" type="text" placeholder="{{ 'discount.placeholder' | t }}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="code-msg-{{ id }}" data-code-input>
+    <button class="code__apply" type="button" data-code-apply><span>{{ 'discount.apply' | t }}</span></button>
+  </div>
+  <p class="code__msg" id="code-msg-{{ id }}" role="status" aria-live="polite" data-code-msg></p>
+  <ul class="code__chips" role="list" aria-label="{{ 'discount.applied' | t }}" data-code-chips></ul>
+</div>

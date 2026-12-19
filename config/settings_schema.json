@@ -12,16 +12,16 @@
     "settings": [
       {
         "type": "number",
-        "id": "free_shipping_cents",
-        "label": "Free shipping from (in cents)",
-        "default": 6000,
-        "info": "6000 = A$60. Used by the bag's progress bar, the announcement and the product page. 0 hides it."
+        "id": "free_shipping_amount",
+        "label": "Free shipping from (A$)",
+        "default": 60,
+        "info": "Only the number, for example 60. Write [amount] in any text and it shows this amount. Set the same amount in Settings → Shipping and delivery, which is what really makes shipping free at checkout. 0 hides it."
       },
       {
         "type": "richtext",
         "id": "shipping_text",
         "label": "Shipping",
-        "info": "Where you ship from and how long it takes. Shown on every product page. Leave empty to hide."
+        "info": "Where you ship from and how long it takes. [amount] shows the free shipping amount. Shown on every product page. Leave empty to hide."
       },
       {
         "type": "richtext",

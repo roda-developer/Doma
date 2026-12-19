@@ -1,9 +1,12 @@
 {%- comment -%}
   Videos of real people using DOMA (influencers, customers). One block per video:
-  the video (or a photo while there is no video yet), who made it and the product in it, with a button to add it.
+  the video, who made it and the product in it, with a button to add it.
+  Only blocks with an uploaded video show; with none, the whole section stays hidden.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-{%- if section.blocks.size > 0 -%}
+{%- assign has_video = false -%}
+{%- for b in section.blocks -%}{%- if b.settings.video != blank -%}{%- assign has_video = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if has_video -%}
 <section class="ugc" id="{{ s.anchor | default: 'real' }}" aria-labelledby="ugc-{{ section.id }}" data-carousel>
   <div class="featured__head">
     <div class="ugc__head">
@@ -18,18 +21,11 @@
   <ul class="ugc__track rise" style="--d: 120ms" data-track role="list">
     {%- for b in section.blocks -%}
       {%- assign bs = b.settings -%}
+      {%- if bs.video == blank -%}{%- continue -%}{%- endif -%}
       {%- assign p = bs.product -%}
       <li class="ugc__item" {{ b.shopify_attributes }}>
         <div class="ugc__media">
-          {%- if bs.video != blank -%}
-            {%- render 'vid', video: bs.video, label: bs.creator -%}
-          {%- elsif bs.image != blank -%}
-            <img src="{{ bs.image | image_url: width: 800 }}" width="800" height="1422" alt="{{ bs.image.alt | default: bs.creator | escape }}" loading="lazy" decoding="async">
-          {%- elsif bs.fallback_image != blank -%}
-            <img src="{{ bs.fallback_image | asset_url }}" width="800" height="1422" alt="{{ bs.alt | escape }}" loading="lazy" decoding="async">
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'ugc__ph' }}
-          {%- endif -%}
+          {%- render 'vid', video: bs.video, label: bs.creator -%}
           {%- if bs.creator != blank -%}
             {%- if bs.creator_url != blank -%}
               <a class="ugc__who" href="{{ bs.creator_url }}" target="_blank" rel="noopener">{{ bs.creator }}</a>
@@ -66,9 +62,9 @@
   ],
   "blocks": [
     { "type": "video", "name": "Video", "settings": [
-      { "type": "video", "id": "video", "label": "Video", "info": "Vertical (9:16), like a reel. It plays silently while it is on screen." },
-      { "type": "image_picker", "id": "image", "label": "Photo", "info": "Shown when there is no video yet." },
-      { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "info": "Placeholder from the theme files until the real video is uploaded." },
+      { "type": "video", "id": "video", "label": "Video", "info": "Vertical (9:16), like a reel. It plays silently while it is on screen. Blocks without a video stay hidden, and the section shows once at least one has a video." },
+      { "type": "image_picker", "id": "image", "label": "Photo", "info": "Not shown on the site: only videos are." },
+      { "type": "text", "id": "fallback_image", "label": "Theme image (file)", "info": "Not shown on the site: only videos are." },
       { "type": "text", "id": "alt", "label": "Image description" },
       { "type": "text", "id": "creator", "label": "Who made it", "info": "For example @name" },
       { "type": "text", "id": "creator_url", "label": "Their profile link" },

@@ -1,8 +1,7 @@
-{%- assign amt = settings.free_shipping_cents | default: 0 | money_without_trailing_zeros -%}
 <section class="benefits" aria-label="{{ section.settings.label }}">
   {%- capture items -%}
     {%- for b in section.blocks -%}
-      <li {{ b.shopify_attributes }}><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text | replace: '[amount]', amt }}</span></li>
+      <li {{ b.shopify_attributes }}><strong>{{ b.settings.title }}</strong><span>{%- render 'fill', text: b.settings.text -%}</span></li>
     {%- endfor -%}
   {%- endcapture -%}
   {%- comment -%} Phones: the strip runs as a marquee; the copy only exists to close the loop. {%- endcomment -%}

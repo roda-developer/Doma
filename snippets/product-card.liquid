@@ -24,9 +24,9 @@
     <span class="pdp__star" aria-hidden="true"></span>
     <img width="1000" height="1250" src="{{ cut }}" alt="" loading="lazy" decoding="async" style="--ar: {{ ar }}; --k: {{ k }}; view-transition-name: cut-{{ p.id }}">
     {%- unless p.available -%}
-      <span class="card__badge card__badge--out">Sold out</span>
+      <span class="card__badge card__badge--out">{{ 'product.sold_out' | t }}</span>
     {%- elsif v.compare_at_price > v.price -%}
-      <span class="card__badge">Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</span>
+      {%- assign off = v.compare_at_price | minus: v.price | money_without_trailing_zeros -%}<span class="card__badge">{{ 'product.save' | t: amount: off }}</span>
     {%- endunless -%}
   </a>
   <div class="card__info">

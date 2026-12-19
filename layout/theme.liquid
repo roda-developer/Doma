@@ -37,9 +37,19 @@
   {% render 'cart-drawer' %}
   <script>
     window.DOMA = {
-      routes: { cartAdd: "{{ routes.cart_add_url }}", cart: "{{ routes.cart_url }}", cartChange: "{{ routes.cart_change_url }}", all: "{{ routes.all_products_collection_url }}" },
+      routes: { cartAdd: "{{ routes.cart_add_url }}", cart: "{{ routes.cart_url }}", cartChange: "{{ routes.cart_change_url }}", cartUpdate: "{{ routes.cart_update_url }}", all: "{{ routes.all_products_collection_url }}" },
       currency: "{{ cart.currency.iso_code | default: 'AUD' }}",
-      preview: {% if preview_mode %}true{% else %}false{% endif %}
+      preview: {% if preview_mode %}true{% else %}false{% endif %},
+      t: {
+        empty: {{ 'cart.empty' | t | json }}, shop: {{ 'cart.shop' | t | json }}, subtotal: {{ 'cart.subtotal' | t | json }}, total: {{ 'cart.total' | t | json }},
+        freeLeft: {{ 'cart.free_left' | t | json }}, freeDone: {{ 'cart.free_done' | t | json }}, addError: {{ 'cart.add_error' | t | json }}, updateError: {{ 'cart.update_error' | t | json }},
+        codeRemove: {{ 'discount.remove' | t | json }}, codeEmpty: {{ 'discount.empty' | t | json }}, codeAlready: {{ 'discount.already' | t | json }}, codeOn: {{ 'discount.on' | t | json }},
+        codeOnCheckout: {{ 'discount.on_checkout' | t | json }}, codeBad: {{ 'discount.bad' | t | json }}, codeError: {{ 'discount.error' | t | json }}, codeRemoved: {{ 'discount.removed' | t | json }},
+        codeRemoveError: {{ 'discount.remove_error' | t | json }}, add: {{ 'product.add' | t | json }}, added: {{ 'product.added' | t | json }}, soldOut: {{ 'product.sold_out' | t | json }}, unavailable: {{ 'product.unavailable' | t | json }},
+        emptyTitle: {{ 'cart.empty_title' | t | json }}, freeOver: {{ 'cart.free_over' | t | json }}, each: {{ 'cart.each' | t | json }}, quantityOf: {{ 'cart.quantity_of' | t | json }},
+        oneLess: {{ 'cart.one_less' | t | json }}, oneMore: {{ 'cart.one_more' | t | json }}, remove: {{ 'cart.remove' | t | json }}, suggestions: {{ 'cart.suggestions' | t | json }},
+        favourites: {{ 'cart.favourites' | t | json }}, addNamed: {{ 'product.add_named' | t | json }}, addShort: {{ 'product.add_short' | t | json }}
+      }
     };
   </script>
   <script src="{{ 'doma.js' | asset_url }}" defer></script>

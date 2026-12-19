@@ -32,7 +32,7 @@
   assign star = m.star_color.value | default: s.star_color
   assign up = m.upsell.value | default: s.upsell
   assign up_title = m.upsell_title.value | default: s.upsell_title
-  assign free = settings.free_shipping_cents | default: 0
+  assign free = settings.free_shipping_amount | default: 0 | times: 100 | round
   assign show_up = false
   if up != blank and up.id != product.id
     assign show_up = true
@@ -71,7 +71,7 @@
         <span data-pdp-price>{{ v.price | money_without_trailing_zeros }}</span>
         {%- if v.compare_at_price > v.price -%}
           <s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>
-          <span class="pdp__save">Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</span>
+          {%- assign off = v.compare_at_price | minus: v.price | money_without_trailing_zeros -%}<span class="pdp__save">{{ 'product.save' | t: amount: off }}</span>
         {%- endif -%}
         {%- if size != blank -%}<span class="pdp__size">{{ size }}</span>{%- endif -%}
       </p>
@@ -104,7 +104,7 @@
         <button type="button" data-pdp-step="1" aria-label="One more">+</button>
       </div>
       <button type="button" class="buy buy--wide" data-pdp-add data-add="{{ v.id }}" data-qty="1" data-name="{{ product.title | escape }}" data-price="{{ v.price }}" data-img="{{ thumb }}"{% unless v.available %} disabled{% endunless %}>
-        <span class="buy__label">{%- if v.available -%}{{ s.button_label }}{%- else -%}Sold out{%- endif -%}</span>
+        <span class="buy__label">{%- if v.available -%}{{ s.button_label }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}</span>
       </button>
     </div>
 
@@ -114,7 +114,7 @@
       <div class="upsell">
         <a class="upsell__pic" href="{{ up.url }}" tabindex="-1" aria-hidden="true"><img width="1000" height="1250" src="{{ ucut }}" alt="" loading="lazy"></a>
         <div class="upsell__text">
-          <p class="upsell__title"><a href="{{ up.url }}">{{ up_title | default: up.title }}</a></p>
+          <p class="upsell__title"><a href="{{ up.url }}">{%- if up_title != blank -%}{%- render 'fill', text: up_title, kit: up -%}{%- else -%}{{ up.title }}{%- endif -%}</a></p>
           <p class="upsell__meta">
             {{ up.title }} · {{ uv.price | money_without_trailing_zeros }}
             {%- if uv.compare_at_price > uv.price %} <s>{{ uv.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
@@ -132,7 +132,7 @@
     {%- endif -%}
 
     <ul class="trust">
-      {%- if s.trust_1 != blank -%}<li>{{ s.trust_1 }}</li>{%- elsif free > 0 -%}<li>Free shipping over {{ free | money_without_trailing_zeros }}</li>{%- endif -%}
+      {%- if s.trust_1 != blank -%}<li>{%- render 'fill', text: s.trust_1 -%}</li>{%- elsif free > 0 -%}{%- assign free_amt = free | money_without_trailing_zeros -%}<li>{{ 'cart.free_over' | t: amount: free_amt }}</li>{%- endif -%}
       {%- if s.trust_2 != blank -%}<li>{{ s.trust_2 }}</li>{%- endif -%}
       {%- if s.trust_3 != blank -%}<li>{%- if s.trust_3_link != blank -%}<a href="{{ s.trust_3_link }}" target="_blank" rel="noopener">{{ s.trust_3 }}</a>{%- else -%}{{ s.trust_3 }}{%- endif -%}</li>{%- endif -%}
     </ul>
@@ -181,7 +181,7 @@
       <details class="fold" open data-fold>
         <summary>{{ s.shipping_title }}<span class="pm" aria-hidden="true"></span></summary>
         <div class="fold__body">
-          {{ ship }}{{ returns }}
+          {%- render 'fill', text: ship -%}{{ returns }}
           {%- if has_policy -%}
             <p class="fold__links">
               {%- if shop.shipping_policy.body != blank -%}<a class="ulink" href="{{ shop.shipping_policy.url }}">Shipping policy</a>{%- endif -%}
@@ -198,7 +198,7 @@
 <div class="pdp-bar" data-pdp-bar aria-hidden="true">
   <img src="{{ thumb }}" alt="" width="44" height="44">
   <div class="pdp-bar__text"><strong>{{ product.title }}</strong><span data-pdp-price>{{ v.price | money_without_trailing_zeros }}</span></div>
-  <button type="button" class="buy" tabindex="-1" data-pdp-proxy{% unless v.available %} disabled{% endunless %}><span class="buy__label">{%- if v.available -%}{{ s.button_label }}{%- else -%}Sold out{%- endif -%}</span></button>
+  <button type="button" class="buy" tabindex="-1" data-pdp-proxy{% unless v.available %} disabled{% endunless %}><span class="buy__label">{%- if v.available -%}{{ s.button_label }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}</span></button>
 </div>
 
 {% schema %}
@@ -215,7 +215,7 @@
     { "type": "text", "id": "subtitle", "label": "Line under the name (fallback)" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Add to bag" },
     { "type": "product", "id": "upsell", "label": "Offer under the button (fallback)", "info": "Used when the product has no doma.upsell. Hidden on its own page." },
-    { "type": "text", "id": "upsell_title", "label": "Offer title (fallback)", "info": "When empty, the offered product's name is shown." },
+    { "type": "text", "id": "upsell_title", "label": "Offer title (fallback)", "info": "When empty, the offered product's name is shown. [percent] and [saving] show what that product saves." },
     { "type": "text", "id": "trust_1", "label": "Trust line 1", "info": "Leave empty to show the free shipping amount from Theme settings." },
     { "type": "text", "id": "trust_2", "label": "Trust line 2", "default": "Secure checkout" },
     { "type": "text", "id": "trust_3", "label": "Trust line 3", "default": "Questions? DM us" },

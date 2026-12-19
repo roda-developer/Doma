@@ -12,11 +12,11 @@
     <figure class="contact__pic rise" style="--d: 220ms"><img width="1000" height="1250" src="{{ src }}" alt="{{ s.alt | escape }}" loading="lazy" decoding="async"></figure>
   </div>
   {%- form 'contact', class: 'contact__form rise', id: 'contact-form' -%}
-    {%- if form.posted_successfully? -%}<p class="contact__ok" role="status">Thanks, we'll get back to you soon.</p>{%- endif -%}
+    {%- if form.posted_successfully? -%}<p class="contact__ok" role="status">{{ 'contact.thanks' | t }}</p>{%- endif -%}
     <label><span>Name</span><input type="text" name="contact[name]" autocomplete="name" required></label>
     <label><span>Email</span><input type="email" name="contact[email]" autocomplete="email" required></label>
     <label><span>Message</span><textarea name="contact[body]" rows="5" required></textarea></label>
-    <button class="buy" type="submit"><span class="buy__label">Send message</span></button>
+    <button class="buy" type="submit"><span class="buy__label">{{ 'contact.send' | t }}</span></button>
   {%- endform -%}
 </section>
 

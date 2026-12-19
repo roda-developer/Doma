@@ -30,31 +30,35 @@
   <div class="drawer__scrim" data-cart-close></div>
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
     <div class="drawer__head">
-      <h2 class="display" id="drawer-title">Your bag <span class="drawer__count" data-cart-count>{{ cart.item_count }}</span></h2>
-      <button class="drawer__close" type="button" data-cart-close aria-label="Close bag"><i></i><i></i></button>
+      <h2 class="display" id="drawer-title">{{ 'cart.title' | t }} <span class="drawer__count" data-cart-count>{{ cart.item_count }}</span></h2>
+      <button class="drawer__close" type="button" data-cart-close aria-label="{{ 'cart.close' | t }}"><i></i><i></i></button>
     </div>
-    {%- if settings.free_shipping_cents > 0 -%}
-      <div class="drawer__progress" data-free="{{ settings.free_shipping_cents }}">
-        <p data-free-text>Free shipping over {{ settings.free_shipping_cents | money_without_trailing_zeros }}</p>
+    {%- assign free = settings.free_shipping_amount | default: 0 | times: 100 | round -%}
+    {%- if free > 0 -%}
+      {%- assign free_amt = free | money_without_trailing_zeros -%}
+      <div class="drawer__progress" data-free="{{ free }}">
+        <p data-free-text>{{ 'cart.free_over' | t: amount: free_amt }}</p>
         <div class="drawer__bar"><i data-free-bar></i></div>
       </div>
     {%- endif -%}
     <div class="drawer__body">
       <div class="drawer__items" data-cart-items></div>
       <div class="drawer__more" data-bag-more hidden>
-        <p class="drawer__more-title">Complete the look</p>
+        <p class="drawer__more-title">{{ 'cart.suggestions' | t }}</p>
         <div class="drawer__more-list" data-bag-more-list></div>
       </div>
     </div>
     <div class="drawer__foot" data-bag-foot>
-      <div class="drawer__total"><span>Subtotal</span><b data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</b></div>
-      <p class="drawer__note">Taxes and shipping are worked out at checkout.</p>
+      {%- render 'discount-code', id: 'drawer' -%}
+      <dl class="sum" data-cart-sum>{%- render 'cart-sum' -%}</dl>
+      <p class="drawer__note">{{ 'cart.taxes_note' | t }}</p>
       <a class="buy buy--full drawer__checkout" href="{{ routes.root_url }}checkout" data-checkout>
-        <span class="buy__label">Checkout</span>
+        <span class="buy__label">{{ 'cart.checkout' | t }}</span>
         <span class="buy__price" data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</span>
       </a>
+      <button class="ulink drawer__keep" type="button" data-cart-close>{{ 'cart.keep_shopping' | t }}</button>
       <div class="drawer__trust">
-        <span class="drawer__secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+        <span class="drawer__secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>{{ 'cart.secure' | t }}</span>
         {%- render 'payment-icons' -%}
       </div>
     </div>

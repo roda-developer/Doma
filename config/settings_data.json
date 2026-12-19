@@ -2,8 +2,8 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "free_shipping_cents": 6000,
-      "shipping_text": "<p>Free shipping Australia-wide on orders over A$60.</p>",
+      "free_shipping_amount": 60,
+      "shipping_text": "<p>Free shipping Australia-wide on orders over [amount].</p>",
       "returns_text": "<p>If something isn't right with your order, message us and we'll sort it out.</p>"
     }
   }

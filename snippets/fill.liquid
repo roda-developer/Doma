@@ -1,0 +1,62 @@
+{%- comment -%}
+  Fills the placeholders a shop owner can write in any text, so numbers live in one place:
+    [amount]  → free shipping amount (Theme settings → Shipping and returns)
+    [saving]  → what the kit saves, in dollars
+    [percent] → what the kit saves, as a whole percent
+  The kit's saving is its compare-at price minus its price. With no compare-at price, the
+  sum of the other products (the first two available) is used, like the Kit offer section.
+  Usage: {% render 'fill', text: s.text %}   Optional: kit (product), base and price (cents) to use instead.
+{%- endcomment -%}
+{%- liquid
+  assign out = text | default: ''
+  if out contains '['
+    assign amt = settings.free_shipping_amount | default: 0 | times: 100 | round | money_without_trailing_zeros
+    assign out = out | replace: '[amount]', amt
+    if out contains '[saving]' or out contains '[percent]'
+      assign k = kit
+      if k == blank
+        for cand in collections.all.products
+          if cand.tags contains 'kit'
+            assign k = cand
+            break
+          endif
+        endfor
+      endif
+      assign kp = price
+      assign kb = base
+      if k != blank
+        assign kv = k.selected_or_first_available_variant
+        if kp == blank
+          assign kp = kv.price
+        endif
+        if kb == blank
+          if kv.compare_at_price > kv.price
+            assign kb = kv.compare_at_price
+          else
+            assign kb = 0
+            assign n = 0
+            for item in collections.all.products
+              if item.id == k.id or item.available == false or n == 2
+                continue
+              endif
+              assign kb = kb | plus: item.selected_or_first_available_variant.price
+              assign n = n | plus: 1
+            endfor
+          endif
+        endif
+      endif
+      assign kp = kp | default: 0
+      assign kb = kb | default: 0
+      assign saved = kb | minus: kp
+      if saved > 0
+        assign pct = saved | times: 100.0 | divided_by: kb | round | append: ''
+        assign sav = saved | money_without_trailing_zeros
+      else
+        assign pct = '0'
+        assign sav = 0 | money_without_trailing_zeros
+      endif
+      assign out = out | replace: '[percent]', pct | replace: '[saving]', sav
+    endif
+  endif
+-%}
+{{- out -}}

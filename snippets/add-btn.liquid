@@ -19,5 +19,5 @@
   endif
 -%}
 <button type="button" class="buy {{ class | default: '' }}" data-add="{{ vid }}" data-name="{{ pname | escape }}" data-price="{{ pc }}" data-img="{{ img }}"{% unless available %} disabled{% endunless %}>
-  <span class="buy__label">{%- if available -%}{{ label | default: 'Add to bag' }}{%- else -%}Sold out{%- endif -%}</span><span class="buy__price">{{ pc | money_without_trailing_zeros }}</span>
+  <span class="buy__label">{%- if available -%}{%- if label != blank -%}{{ label }}{%- else -%}{{ 'product.add' | t }}{%- endif -%}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}</span><span class="buy__price">{{ pc | money_without_trailing_zeros }}</span>
 </button>

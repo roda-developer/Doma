@@ -44,7 +44,14 @@ engine.registerFilter('video_tag', (v, ...args) => {
 engine.registerFilter('payment_type_svg_tag', t => { const f = path.join(OUT, 'samples', 'pay', t + '.svg'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; });
 engine.registerFilter('payment_terms', () => '');
 engine.registerFilter('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 16"><rect width="10" height="16"/></svg>`);
-engine.registerFilter('t', k => k);
+const LOCALE = JSON.parse(fs.readFileSync(T('locales/en.default.json'), 'utf8'));
+// Como Shopify: busca la clave en locales/en.default.json y completa {{ nombre }} con los argumentos (amount: …)
+engine.registerFilter('t', (k, ...args) => {
+  const v = String(k).split('.').reduce((o, p) => (o && o[p] !== undefined ? o[p] : undefined), LOCALE);
+  if (typeof v !== 'string') return `translation missing: ${k}`;
+  const vars = Object.fromEntries(args.filter(Array.isArray));
+  return v.replace(/{{\s*(\w+)\s*}}/g, (m, n) => (n in vars ? vars[n] : m));
+});
 engine.registerFilter('handleize', s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 engine.registerFilter('json', v => JSON.stringify(v));
 engine.registerFilter('structured_data', p => JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p && p.title }));
@@ -91,7 +98,7 @@ const globals = {
   // Muestra: medios de pago de ejemplo para ver el lugar de los logos (en la tienda salen de Shopify Payments)
   shop: { name: 'DOMA', enabled_payment_types: ['visa', 'master', 'american_express', 'apple_pay', 'google_pay', 'afterpay'] },
   cart: { item_count: 0, total_price: 0, currency: { iso_code: 'AUD' } },
-  routes: { root_url: 'index.html', cart_url: '#', cart_add_url: '/cart/add', cart_change_url: '/cart/change', all_products_collection_url: 'collection.html', search_url: '#', account_url: '#' },
+  routes: { root_url: 'index.html', cart_url: '#', cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update', all_products_collection_url: 'collection.html', search_url: '#', account_url: '#' },
   settings: { ...JSON.parse(fs.readFileSync(T('config/settings_data.json'), 'utf8')).presets.Default },
   request: { locale: { iso_code: 'en' }, design_mode: false },
   linklists: {}, preview_mode: true,
@@ -131,7 +138,7 @@ PRODUCTS['styling-hair-wax'].metafields.doma = mf({
   cutout: { src: A('doma-cut-wax.webp') }, tagline: 'A wax stick for frizz and baby hairs', size: '50 g stick',
   highlights: ['Flexible hold, no wet look', 'Sleek ponytails, buns and slick-backs', 'Fits in any bag'],
   how_to: 'Twist up a little wax.\nGlide it straight onto your hair, along the parting and over the baby hairs.\nBrush it through toward your style.\nCap it and keep it for touch-ups.',
-  how_to_video: SAMPLE_VIDEO, upsell: PRODUCTS['doma-kit'], upsell_title: 'Add the brush, save 15%',
+  how_to_video: SAMPLE_VIDEO, upsell: PRODUCTS['doma-kit'], upsell_title: 'Add the brush, save [percent]%',
   panel_color: '#ffb6dc', star_color: '#ffe3f0',
 });
 PRODUCTS['styling-brush'].metafields.doma = mf({
@@ -140,7 +147,7 @@ PRODUCTS['styling-brush'].metafields.doma = mf({
   how_to: 'Swipe the wax on first.\nBrush from the root toward your style.\nFor a sleek ponytail, brush back and tie while the hair is still smooth.',
   how_to_video: SAMPLE_VIDEO, how_to_video_on: false, // muestra: video cargado pero apagado
   care: 'Pull loose hairs from the bristles after use and wipe the brush with a damp cloth now and then.',
-  upsell: PRODUCTS['doma-kit'], upsell_title: 'Add the wax, save 15%', panel_color: '#ffe3f0', star_color: '#ffb6dc',
+  upsell: PRODUCTS['doma-kit'], upsell_title: 'Add the wax, save [percent]%', panel_color: '#ffe3f0', star_color: '#ffb6dc',
 });
 PRODUCTS['doma-kit'].metafields.doma = mf({
   cutout: { src: A('doma-cut-kit.webp') }, tagline: 'Wax stick and brush, 15% off together', size: 'Wax + brush · 15% off',
@@ -177,12 +184,12 @@ async function renderTemplate(name, out, extra = {}) {
   const tpl = JSON.parse(fs.readFileSync(T(`templates/${name}.json`), 'utf8'));
   const parts = [];
   const tplObj = { template: { name: name.split('.')[0], suffix: name.split('.')[1] || null } };
-  for (const id of tpl.order) parts.push(await renderSection(id, tpl.sections[id].type, tpl.sections[id], { ...extra, ...tplObj }));
-  const layout = pre(fs.readFileSync(T(`layout/${tpl.layout || 'theme'}.liquid`), 'utf8'));
   // En Shopify, request, product, page_title y canonical_url se ven también dentro de los snippets
-  const pageGlobals = { request: { ...globals.request, page_type: name.split('.')[0], origin: 'https://doma.example' }, product: extra.product, canonical_url: 'https://doma.example/' + out,
+  const pageGlobals = { cart: extra.cart || globals.cart, request: { ...globals.request, page_type: name.split('.')[0], origin: 'https://doma.example' }, product: extra.product, canonical_url: 'https://doma.example/' + out,
     page_title: extra.page_title || 'DOMA · Styling hair wax and brush', page_description: 'A styling wax stick that tames frizz and baby hairs, and the brush made to go with it.' };
   engine.options.globals = { ...globals, ...pageGlobals };
+  for (const id of tpl.order) parts.push(await renderSection(id, tpl.sections[id].type, tpl.sections[id], { ...extra, ...tplObj }));
+  const layout = pre(fs.readFileSync(T(`layout/${tpl.layout || 'theme'}.liquid`), 'utf8'));
   const html = await engine.parseAndRender(layout, {
     ...globals, ...extra, template: { name: name.split('.')[0], suffix: name.split('.')[1] || null }, content_for_layout: parts.join('\n'), content_for_header: '',
     page_title: extra.page_title || 'DOMA · Styling hair wax and brush',
@@ -219,9 +226,15 @@ await renderTemplate('search', 'search.html', { search: { performed: true, resul
 // Muestra de prueba: la página del carrito con dos productos
 {
   const w = PRODUCTS['styling-hair-wax'], b = PRODUCTS['styling-brush'];
-  const line = (p, q) => ({ quantity: q, url: p.url, url_to_remove: '#', image: p.featured_image, product: p, variant: { title: 'Default Title' }, final_line_price: p.price * q });
+  const line = (p, q, off = 0) => ({ quantity: q, url: p.url, url_to_remove: '#', image: p.featured_image, product: p, variant: { title: 'Default Title' }, original_line_price: p.price * q, final_line_price: p.price * q - off });
   const items = [line(w, 2), line(b, 1)];
-  await renderTemplate('cart', 'cart-full.html', { cart: { ...globals.cart, item_count: 3, items, total_price: items.reduce((a, i) => a + i.final_line_price, 0) }, page_title: 'Your bag · DOMA' });
+  const sum = items.reduce((a, i) => a + i.final_line_price, 0);
+  await renderTemplate('cart', 'cart-full.html', { cart: { ...globals.cart, item_count: 3, items, original_total_price: sum, total_discount: 0, discount_applications: [], total_price: sum }, page_title: 'Your bag · DOMA' });
+  // Muestra de prueba: la misma bolsa con un código del 10 % (DOMA10 es inventado, solo para ver cómo se ve)
+  const off = Math.round(sum / 10);
+  const dItems = [line(w, 2, Math.round(w.price * 2 / 10)), line(b, 1, off - Math.round(w.price * 2 / 10))];
+  await renderTemplate('cart', 'cart-discount.html', { cart: { ...globals.cart, item_count: 3, items: dItems, original_total_price: sum, total_discount: off,
+    discount_applications: [{ title: 'DOMA10', total_allocated_amount: off }], total_price: sum - off }, page_title: 'Your bag · DOMA' });
 }
 await renderTemplate('collection', 'collection.html', { collection: shopCol(Object.values(PRODUCTS)), paginate: { pages: 1 }, page_title: 'Shop · DOMA' });
 // Muestra de prueba: cómo se ve Shop cuando la tienda crece (9 productos repetidos, filtros y 2 páginas de ejemplo)

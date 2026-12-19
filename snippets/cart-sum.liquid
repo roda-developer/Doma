@@ -1,0 +1,13 @@
+{%- comment -%}
+  Bag summary: subtotal and each discount (kit offer, codes) only when something is off, then the total.
+  doma.js redraws the same markup from /cart.js after every change.
+{%- endcomment -%}
+{%- if cart.total_discount > 0 -%}
+  <div class="sum__row"><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.original_total_price | money_without_trailing_zeros }}</dd></div>
+  {%- for d in cart.discount_applications -%}
+    {%- if d.total_allocated_amount > 0 -%}
+      <div class="sum__row sum__row--off"><dt>{{ d.title }}</dt><dd>&minus;{{ d.total_allocated_amount | money_without_trailing_zeros }}</dd></div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<div class="sum__row sum__row--total"><dt>{{ 'cart.total' | t }}</dt><dd data-cart-total>{{ cart.total_price | money_without_trailing_zeros }}</dd></div>

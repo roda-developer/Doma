@@ -32,7 +32,7 @@
           {%- for it in items -%}{%- assign t = it | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
         </ul>
         <div class="actions rise" style="--d: 260ms">
-          {%- render 'add-btn', product: p, name: b.name, price_cents: b.fallback_price, image: b.fallback_image, label: 'Add to bag' -%}
+          {%- render 'add-btn', product: p, name: b.name, price_cents: b.fallback_price, image: b.fallback_image -%}
           <a class="ulink ulink--strong" href="{{ url }}">Details</a>
         </div>
       </div>

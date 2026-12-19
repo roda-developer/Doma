@@ -7,37 +7,49 @@
       {%- if s.perk != blank -%}<p class="news-perk">{{ s.perk }}</p>{%- endif -%}
       {%- form 'customer', class: 'news-form', id: 'news-form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <label class="visually-hidden" for="news-email">Your email</label>
+        <label class="visually-hidden" for="news-email">{{ 'newsletter.email' | t }}</label>
         <input id="news-email" type="email" name="contact[email]" placeholder="you@email.com" autocomplete="email" required>
-        <button class="buy buy--light" type="submit"><span class="buy__label">Sign up</span></button>
-        {%- if form.posted_successfully? -%}<p class="news-ok" role="status">You're in. Talk soon.</p>{%- endif -%}
+        <button class="buy buy--light" type="submit"><span class="buy__label">{{ 'newsletter.sign_up' | t }}</span></button>
+        {%- if form.posted_successfully? -%}<p class="news-ok" role="status">{{ 'newsletter.thanks' | t }}</p>{%- endif -%}
       {%- endform -%}
     </div>
     <nav class="footer__links" aria-label="Footer">
+      {%- assign menu_1 = linklists[s.menu_1] -%}
       <div>
-        <p class="footer__h">Shop</p>
-        <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">Shop all</a>
-        <a href="{{ pages['about'].url | default: '/pages/about' }}">About</a>
-        <a href="{{ pages['how-to'].url | default: '/pages/how-to' }}">How to use</a>
+        <p class="footer__h">{{ menu_1.title | default: 'Shop' }}</p>
+        {%- if menu_1.links.size > 0 -%}
+          {%- for link in menu_1.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">Shop all</a>
+          <a href="{{ pages['about'].url | default: '/pages/about' }}">About</a>
+          <a href="{{ pages['how-to'].url | default: '/pages/how-to' }}">How to use</a>
+        {%- endif -%}
       </div>
+      {%- assign menu_2 = linklists[s.menu_2] -%}
       <div>
-        <p class="footer__h">Help</p>
-        <a href="{{ routes.root_url }}#faq">Shipping &amp; FAQ</a>
-        <a href="/policies/refund-policy">Returns</a>
-        <a href="{{ pages['contact'].url | default: '/pages/contact' }}">Contact</a>
+        <p class="footer__h">{{ menu_2.title | default: 'Help' }}</p>
+        {%- if menu_2.links.size > 0 -%}
+          {%- for link in menu_2.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.root_url }}#faq">Shipping &amp; FAQ</a>
+          <a href="/policies/refund-policy">Returns</a>
+          <a href="{{ pages['contact'].url | default: '/pages/contact' }}">Contact</a>
+        {%- endif -%}
         {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url | default: '/account' }}">My account</a>{%- endif -%}
       </div>
+      {%- if s.instagram != blank or s.tiktok != blank -%}
       <div>
         <p class="footer__h">Follow</p>
-        <a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a>
-        <a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a>
+        {%- if s.instagram != blank -%}<a href="{{ s.instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+        {%- if s.tiktok != blank -%}<a href="{{ s.tiktok }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
       </div>
+      {%- endif -%}
     </nav>
   </div>
   <div class="footer__base">
     <a class="footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home"></a>
     <span>© {{ 'now' | date: '%Y' }} {{ shop.name }} · {{ s.place }}</span>
-    <a href="{{ s.instagram }}" target="_blank" rel="noopener">{{ s.handle }}</a>
+    {%- if s.instagram != blank and s.handle != blank -%}<a href="{{ s.instagram }}" target="_blank" rel="noopener">{{ s.handle }}</a>{%- endif -%}
   </div>
 </footer>
 
@@ -50,8 +62,10 @@
     { "type": "textarea", "id": "text", "label": "Text", "default": "Launches, restocks and styling tips. An email every now and then, never spam." },
     { "type": "text", "id": "place", "label": "Place", "default": "Australia / Argentina" },
     { "type": "text", "id": "handle", "label": "Instagram handle", "default": "@domayourstyle" },
-    { "type": "text", "id": "instagram", "label": "Instagram URL", "default": "https://instagram.com/domayourstyle" },
-    { "type": "text", "id": "tiktok", "label": "TikTok URL", "default": "https://www.tiktok.com/" }
+    { "type": "text", "id": "instagram", "label": "Instagram URL", "default": "https://instagram.com/domayourstyle", "info": "Leave empty to hide." },
+    { "type": "text", "id": "tiktok", "label": "TikTok URL", "info": "Leave empty to hide." },
+    { "type": "link_list", "id": "menu_1", "label": "First column menu", "info": "Pick a menu from Online Store → Navigation. Its name is the column title. Empty: Shop all, About, How to use." },
+    { "type": "link_list", "id": "menu_2", "label": "Second column menu", "info": "Empty: Shipping & FAQ, Returns, Contact. My account is added when customer accounts are on." }
   ]
 }
 {% endschema %}

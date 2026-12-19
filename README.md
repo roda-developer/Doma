@@ -36,15 +36,38 @@ Then open each product and fill them in at the bottom of the page (Metafields).
 ### 2. Products
 
 - One template for every product (`product`). Remove any old `product.brush` / `product.kit` assignment.
-- Tag the kit with `kit` (or pick it in Home → Kit offer) and give it a compare-at price so the saving shows.
+- Tag the kit with `kit` (or pick it in Home → Kit offer) and give it a compare-at price (wax + brush) so the saving shows.
+- The kit's offer is set by its price only. Texts that say how much it saves use `[percent]` and `[saving]`, worked out from that price, so changing the price updates every text. There is no automatic discount to keep in step.
 
 ### 3. Theme settings → Shipping and returns
 
-Free shipping amount (in cents), shipping text and returns text. Write `[amount]` in the announcement, benefits or FAQ and it shows that amount, so it changes in one place.
+Free shipping amount (in dollars, for example 60), shipping text and returns text.
+
+Placeholders work in the announcement, benefits, FAQ, shop text, kit offer, offer titles, trust line and shipping text:
+
+| Write | Shows |
+|---|---|
+| `[amount]` | The free shipping amount |
+| `[percent]` | What the kit saves, as a percent |
+| `[saving]` | What the kit saves, in dollars |
+
+The theme can't read Shopify's shipping rates: set the same amount in **Settings → Shipping and delivery** (a free rate with a minimum order price).
+
+### Discount codes
+
+Codes are created in **Discounts → Create discount** (amount off products or order, or free shipping). Customers type them in the bag or on the cart page; the bag shows the saving and the total. Shopify's checkout only shows its own code field once the shop has at least one active code. For a code to stack with another discount, turn on its **Combinations**.
+
+### Texts
+
+Buttons, bag and form messages live in `locales/en.default.json`, so they can be changed from **Online Store → Themes → … → Edit default theme content**.
 
 ### 4. Home → Videos: real people
 
-One block per influencer video: upload the vertical video, write who made it (@name) and their link, and pick the product in it. They play silently while on screen; the button turns the sound on.
+One block per influencer video: upload the vertical video, write who made it (@name) and their link, and pick the product in it. They play silently while on screen; the button turns the sound on. Blocks without a video stay hidden, and the whole section stays hidden until at least one video is uploaded.
+
+### Footer
+
+Pick a menu for each column (from Online Store → Navigation). Empty Instagram or TikTok links are hidden.
 
 ### 5. Pages
 
@@ -75,4 +98,4 @@ cd .. && python -m http.server 8642
 
 Open http://127.0.0.1:8642/preview/index.html
 
-Test samples (not part of the theme): `collection-many.html` (9 products, filters, a sold-out one, 2 pages), `product-variants.html` (sizes, one sold out), `cart-full.html`, `search.html` (no results) and `404.html`.
+Test samples (not part of the theme): `collection-many.html` (9 products, filters, a sold-out one, 2 pages), `product-variants.html` (sizes, one sold out), `cart-full.html`, `cart-discount.html` (a 10% code; in the preview bag, `DOMA10` works and any other code fails), `search.html` (no results) and `404.html`.

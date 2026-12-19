@@ -1,6 +1,17 @@
 /* DOMA · Shopify theme · interaction and motion */
 (() => {
   const D = window.DOMA || { routes: {} };
+  // Texts from the theme's locale file (Edit theme content), with an English fallback; {{ name }} is filled in
+  const T0 = { empty: 'Your hair is waiting. Start with a favourite.', shop: 'Shop DOMA', subtotal: 'Subtotal', total: 'Total',
+    freeLeft: "You're {{ amount }} away from free shipping", freeDone: 'Free shipping unlocked', addError: "We couldn't add that. Try again.", updateError: "We couldn't update your bag. Try again.",
+    codeRemove: 'Remove code', codeEmpty: 'Type your code first.', codeAlready: 'That code is already on.', codeOn: 'Code on. You save {{ amount }}.',
+    codeOnCheckout: 'Code on. The saving shows at checkout.', codeBad: "That code doesn't work with what's in your bag.", codeError: "We couldn't check that code. Try again.",
+    codeRemoved: '{{ code }} removed.', codeRemoveError: "We couldn't remove that code. Try again.", add: 'Add to bag', added: 'Added!', soldOut: 'Sold out', unavailable: 'Unavailable',
+    emptyTitle: 'Your bag is empty', freeOver: 'Free shipping on orders over {{ amount }}', each: '{{ amount }} each', quantityOf: 'Quantity of {{ name }}',
+    oneLess: 'One less', oneMore: 'One more', remove: 'Remove', suggestions: 'Complete the look', favourites: 'Our favourites', addNamed: 'Add {{ name }} to bag', addShort: 'Add' };
+  const trHtml = (k, vars = {}) => esc(tr(k, Object.fromEntries(Object.keys(vars).map(n => [n, '@@' + n + '@@']))))
+    .replace(/@@(\w+)@@/g, (m, n) => vars[n]);
+  const tr = (k, vars = {}) => String((D.t && D.t[k]) || T0[k]).replace(/{{\s*(\w+)\s*}}/g, (m, n) => n in vars ? vars[n] : m);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -96,9 +107,17 @@
     const r = await fetch((D.routes.cart || '/cart') + '.js', { headers: { Accept: 'application/json' } });
     cart = await r.json(); return cart;
   }
+  // Preview only (no store): DOMA10 takes 10% off so the discount states can be seen. Any other code fails.
+  const PREVIEW_CODES = { DOMA10: 10 };
   function saveLocal() {
     cart.item_count = cart.items.reduce((a, i) => a + i.quantity, 0);
-    cart.total_price = cart.items.reduce((a, i) => a + i.quantity * i.price, 0);
+    const sub = cart.items.reduce((a, i) => a + i.quantity * i.price, 0);
+    cart.discount_codes = (cart.discount_codes || []).map(d => ({ code: d.code, applicable: !!PREVIEW_CODES[d.code.toUpperCase()] && sub > 0 }));
+    cart.cart_level_discount_applications = cart.discount_codes.filter(d => d.applicable)
+      .map(d => ({ title: d.code.toUpperCase(), total_allocated_amount: Math.round(sub * PREVIEW_CODES[d.code.toUpperCase()] / 100) }));
+    cart.original_total_price = sub;
+    cart.total_discount = cart.cart_level_discount_applications.reduce((a, d) => a + d.total_allocated_amount, 0);
+    cart.total_price = sub - cart.total_discount;
     localStorage.setItem(LS, JSON.stringify(cart));
   }
   async function addItems(list) {
@@ -112,7 +131,7 @@
       saveLocal(); return true;
     }
     const r = await fetch((D.routes.cartAdd || '/cart/add') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: list.map(i => ({ id: +i.id, quantity: i.quantity })) }) });
-    if (!r.ok) { const e = await r.json().catch(() => ({})); toast(e.description || "We couldn't add that. Try again."); return false; }
+    if (!r.ok) { const e = await r.json().catch(() => ({})); toast(e.description || tr('addError')); return false; }
     await fetchCart(); return true;
   }
   async function changeLine(key, quantity) {
@@ -120,7 +139,7 @@
     else {
       const r = await fetch((D.routes.cartChange || '/cart/change') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: key, quantity }) }).catch(() => null);
       if (r && r.ok) cart = await r.json();
-      else { const e = r ? await r.json().catch(() => ({})) : {}; toast(e.description || e.message || "We couldn't update your bag. Try again."); await fetchCart().catch(() => {}); }
+      else { const e = r ? await r.json().catch(() => ({})) : {}; toast(e.description || e.message || tr('updateError')); await fetchCart().catch(() => {}); }
     }
     render();
   }
@@ -141,28 +160,28 @@
     if (panel) panel.classList.toggle('is-empty', !cart.items.length);
     const info = id => BAG.find(p => String(p.id) === String(id)) || {};
     if (!cart.items.length) {
-      box.innerHTML = `<div class="drawer__empty"><span class="drawer__empty-star" aria-hidden="true"></span><p class="drawer__empty-title">Your bag is empty</p><p>Your hair is waiting. Start with a favourite.</p></div>`;
+      box.innerHTML = `<div class="drawer__empty"><span class="drawer__empty-star" aria-hidden="true"></span><p class="drawer__empty-title">${esc(tr('emptyTitle'))}</p><p>${esc(tr('empty'))}</p></div>`;
     } else {
       box.innerHTML = cart.items.map((i, n) => {
         const p = info(i.variant_id || i.key);
         const unit = i.final_price || i.price;
-        const meta = [p.size, i.quantity > 1 ? `${money(unit)} each` : ''].filter(Boolean).join(' · ');
+        const meta = [p.size, i.quantity > 1 ? tr('each', { amount: money(unit) }) : ''].filter(Boolean).join(' · ');
         return `
         <div class="line" style="--panel: ${esc(p.panel || '#ffe3f0')}; --i: ${n}">
           <a class="line__pic" href="${esc(i.url || p.url || '#')}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img || i.image || (i.featured_image && i.featured_image.url) || '')}" alt=""></a>
           <div class="line__body">
             <div class="line__top">
               <a class="line__name" href="${esc(i.url || p.url || '#')}">${esc(i.product_title || i.title)}</a>
-              <span class="line__price">${money(i.final_line_price || i.price * i.quantity)}</span>
+              <span class="line__price">${i.original_line_price > i.final_line_price ? `<s>${money(i.original_line_price)}</s> ` : ''}${money(i.final_line_price || i.price * i.quantity)}</span>
             </div>
             ${meta ? `<p class="line__meta">${esc(meta)}</p>` : ''}
             <div class="line__bottom">
-              <div class="stepper stepper--pill" role="group" aria-label="Quantity of ${esc(i.product_title || i.title)}">
-                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity - 1}" aria-label="One less">&minus;</button>
+              <div class="stepper stepper--pill" role="group" aria-label="${esc(tr('quantityOf', { name: i.product_title || i.title }))}">
+                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity - 1}" aria-label="${esc(tr('oneLess'))}">&minus;</button>
                 <output>${i.quantity}</output>
-                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity + 1}" aria-label="One more">+</button>
+                <button type="button" data-line="${esc(i.key)}" data-q="${i.quantity + 1}" aria-label="${esc(tr('oneMore'))}">+</button>
               </div>
-              <button type="button" class="line__remove" data-line="${esc(i.key)}" data-q="0">Remove</button>
+              <button type="button" class="line__remove" data-line="${esc(i.key)}" data-q="0">${esc(tr('remove'))}</button>
             </div>
           </div>
         </div>`;
@@ -174,24 +193,106 @@
       const inBag = new Set(cart.items.map(i => String(i.variant_id || i.key)));
       const picks = BAG.filter(p => p.available && !inBag.has(String(p.id))).slice(0, cart.items.length ? 2 : 3);
       more.hidden = !picks.length;
-      $('.drawer__more-title', more).textContent = cart.items.length ? 'Complete the look' : 'Our favourites';
+      $('.drawer__more-title', more).textContent = cart.items.length ? tr('suggestions') : tr('favourites');
       list.innerHTML = picks.map(p => `
         <div class="pick" style="--panel: ${esc(p.panel)}">
           <a class="pick__pic" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.img)}" alt="" loading="lazy"></a>
           <div class="pick__body"><a class="pick__name" href="${esc(p.url)}">${esc(p.title)}</a><span class="pick__price">${money(p.price)}</span></div>
-          <button type="button" class="pick__add" data-bag-add="${esc(p.id)}" aria-label="Add ${esc(p.title)} to bag">Add</button>
+          <button type="button" class="pick__add" data-bag-add="${esc(p.id)}" aria-label="${esc(tr('addNamed', { name: p.title }))}">${esc(tr('addShort'))}</button>
         </div>`).join('');
     }
     const foot = $('[data-bag-foot]'); if (foot) foot.hidden = !cart.items.length;
-    $$('[data-cart-total]').forEach(el => el.textContent = money(cart.total_price));
+    renderSum();
+    $$('[data-cart-total]', drawer || document).forEach(el => el.textContent = money(cart.total_price));
     const fr = $('[data-free]');
     if (fr) {
       const goal = +fr.dataset.free, left = Math.max(0, goal - cart.total_price);
       fr.classList.toggle('is-done', !left && cart.total_price > 0);
-      $('[data-free-text]').innerHTML = !cart.total_price ? `Free shipping on orders over <b>${money(goal)}</b>` : left ? `You're <b>${money(left)}</b> away from free shipping` : `<b>Free shipping</b> unlocked`;
+      $('[data-free-text]').innerHTML = !cart.total_price ? trHtml('freeOver', { amount: `<b>${money(goal)}</b>` }) : left ? trHtml('freeLeft', { amount: `<b>${money(left)}</b>` }) : `<b>${esc(tr('freeDone'))}</b>`;
       $('[data-free-bar]').style.width = Math.min(100, cart.total_price / goal * 100) + '%';
     }
   }
+
+  /* ---------- Bag summary and discount codes ---------- */
+  // Every discount in the cart (kit offer, codes), added up by name: line-level and cart-level
+  function discountLines() {
+    const by = new Map();
+    const add = (t, a) => { if (a > 0) by.set(t, (by.get(t) || 0) + a); };
+    cart.items.forEach(i => (i.line_level_discount_allocations || []).forEach(d => add(d.discount_application.title, d.amount)));
+    (cart.cart_level_discount_applications || []).forEach(d => add(d.title, d.total_allocated_amount));
+    return [...by];
+  }
+  function renderSum() {
+    if (D.preview && onCartPage()) return; // preview: the cart page is a fixed sample, not the stored bag
+    const off = discountLines();
+    const sub = cart.original_total_price || cart.items.reduce((a, i) => a + (i.original_line_price || i.price * i.quantity), 0);
+    const rows = (off.length ? `<div class="sum__row"><dt>${esc(tr('subtotal'))}</dt><dd>${money(sub)}</dd></div>` +
+      off.map(([t, a]) => `<div class="sum__row sum__row--off"><dt>${esc(t)}</dt><dd>&minus;${money(a)}</dd></div>`).join('') : '') +
+      `<div class="sum__row sum__row--total"><dt>${esc(tr('total'))}</dt><dd data-cart-total>${money(cart.total_price)}</dd></div>`;
+    $$('[data-cart-sum]').forEach(el => { if (el.innerHTML !== rows) el.innerHTML = rows; });
+    const codes = appliedCodes();
+    $$('[data-code-chips]').forEach(ul => {
+      ul.innerHTML = codes.map(c => `<li class="chip"><span>${esc(c)}</span><button type="button" data-code-remove="${esc(c)}" aria-label="${esc(tr('codeRemove'))} ${esc(c)}"><i></i><i></i></button></li>`).join('');
+    });
+    $$('[data-code]').forEach(box => box.classList.toggle('is-empty', !cart.items.length));
+  }
+  const appliedCodes = () => (cart.discount_codes || []).filter(d => d.applicable !== false).map(d => d.code);
+  const sameCode = (a, b) => a.toUpperCase() === b.toUpperCase();
+  async function setCodes(list) {
+    if (D.preview) { cart.discount_codes = list.map(code => ({ code })); saveLocal(); return true; }
+    const r = await fetch((D.routes.cartUpdate || '/cart/update') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ discount: list.join(',') }) }).catch(() => null);
+    if (!r || !r.ok) return false;
+    cart = await r.json(); return true;
+  }
+  function codeMsg(box, text, bad) {
+    const m = $('[data-code-msg]', box); m.textContent = text; m.classList.toggle('is-bad', !!bad);
+    $('[data-code-input]', box).setAttribute('aria-invalid', bad ? 'true' : 'false');
+    m.classList.remove('is-in'); void m.offsetWidth; if (text) m.classList.add('is-in');
+    // good news clears itself: the chip and the discount line stay as proof
+    clearTimeout(m.t); if (text && !bad) m.t = setTimeout(() => { m.textContent = ''; }, 3200);
+  }
+  // On the cart page the lines are drawn by Shopify: reload them after a code changes the prices
+  const onCartPage = () => !!$('.cartpage');
+  async function applyCode(box) {
+    const inp = $('[data-code-input]', box), btn = $('[data-code-apply]', box);
+    const code = inp.value.trim();
+    if (!code) { codeMsg(box, tr('codeEmpty'), true); inp.focus(); return; }
+    if (appliedCodes().some(c => sameCode(c, code))) { codeMsg(box, tr('codeAlready')); inp.value = ''; return; }
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true'); box.classList.add('is-busy'); codeMsg(box, '');
+    const before = cart.total_discount || 0, keep = appliedCodes();
+    let ok = await setCodes([...keep, code]);
+    const hit = ok && (cart.discount_codes || []).find(d => sameCode(d.code, code));
+    // Shopify marks each code applicable true/false; if that flag is missing, a lower total means it worked
+    const works = hit && ('applicable' in hit ? hit.applicable : (cart.total_discount || 0) > before);
+    if (ok && works) {
+      const saved = (cart.total_discount || 0) - before;
+      inp.value = '';
+      const tg = $('[data-code-toggle]', box); // in the bag the field folds away; the chip shows the code
+      if (tg) { box.classList.remove('is-open', 'is-opening'); tg.setAttribute('aria-expanded', 'false'); tg.focus(); }
+      codeMsg(box, saved > 0 ? tr('codeOn', { amount: money(saved) }) : tr('codeOnCheckout'));
+      if (onCartPage()) { location.reload(); return; }
+    } else {
+      if (ok && hit) await setCodes(keep); // leave the cart as it was
+      codeMsg(box, ok ? tr('codeBad') : tr('codeError'), true);
+      inp.focus(); inp.select();
+    }
+    btn.removeAttribute('aria-busy'); box.classList.remove('is-busy');
+    render();
+  }
+  async function removeCode(box, code) {
+    box.classList.add('is-busy');
+    const ok = await setCodes(appliedCodes().filter(c => !sameCode(c, code)));
+    box.classList.remove('is-busy');
+    if (!ok) { codeMsg(box, tr('codeRemoveError'), true); return; }
+    if (onCartPage()) { location.reload(); return; }
+    codeMsg(box, tr('codeRemoved', { code: code.toUpperCase() }));
+    render(); $('[data-code-input]', box).focus();
+  }
+  document.addEventListener('keydown', e => {
+    const inp = e.target.closest && e.target.closest('[data-code-input]');
+    if (inp && e.key === 'Enter') { e.preventDefault(); applyCode(inp.closest('[data-code]')); }
+  });
 
   let lastFocus;
   function openCart() { if (!drawer) return; lastFocus = document.activeElement; render(); drawer.classList.add('is-open', 'is-entering'); document.documentElement.classList.add('bag-open'); clearTimeout(openCart.t); openCart.t = setTimeout(() => drawer.classList.remove('is-entering'), 1200); drawer.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.drawer__close', drawer).focus(), 60); }
@@ -253,13 +354,24 @@
       add.setAttribute('aria-busy', 'true');
       const qty = +add.dataset.qty || 1, lab = $('.buy__label', add), old = lab.textContent;
       flyFrom(add, add.dataset.img); preCount(qty);
-      add.classList.add('is-added'); lab.textContent = 'Added!';
+      add.classList.add('is-added'); lab.textContent = tr('added');
       const [ok] = await Promise.all([addItems([{ id: add.dataset.add, quantity: qty, name: add.dataset.name, price: add.dataset.price, img: add.dataset.img }]), wait(450)]);
       add.removeAttribute('aria-busy');
       setTimeout(() => { add.classList.remove('is-added'); lab.textContent = old; }, 1200);
       render(); if (ok) openCart(); else { add.classList.remove('is-added'); lab.textContent = old; }
       return;
     }
+    const tg = e.target.closest('[data-code-toggle]');
+    if (tg) {
+      const box = tg.closest('[data-code]'), open = !box.classList.contains('is-open');
+      box.classList.toggle('is-open', open); box.classList.toggle('is-opening', open); tg.setAttribute('aria-expanded', open);
+      if (open) $('[data-code-input]', box).focus();
+      return;
+    }
+    const ap = e.target.closest('[data-code-apply]');
+    if (ap) { applyCode(ap.closest('[data-code]')); return; }
+    const rm = e.target.closest('[data-code-remove]');
+    if (rm) { removeCode(rm.closest('[data-code]'), rm.dataset.codeRemove); return; }
     if (e.target.closest('[data-cart-open]')) { openCart(); return; }
     if (e.target.closest('[data-cart-close]')) { closeCart(); return; }
     const ln = e.target.closest('[data-line]');
@@ -281,48 +393,6 @@
   });
   fetchCart().then(render);
 
-  /* ---------- Build your kit ---------- */
-  $$('[data-kit]').forEach(kit => {
-    const d = kit.dataset;
-    let qty = 1, brush = true, shown = 0;
-    const stage = $$('.kit__stage img', kit);
-    const out = { sub: $('[data-sub]', kit), save: $('[data-save]', kit), total: $('[data-total]', kit) };
-    const addBtn = $('[data-kit-add]', kit);
-    function tween(el, to) {
-      const from = +(el.dataset.v || to); el.dataset.v = to;
-      if (reduce || from === to) { el.textContent = money(to); return; }
-      const t0 = performance.now();
-      const step = now => { const k = Math.min(1, (now - t0) / 500), e2 = 1 - Math.pow(1 - k, 3); el.textContent = money(Math.round(from + (to - from) * e2)); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }
-    function update() {
-      const sub = qty * d.waxPrice + (brush ? +d.brushPrice : 0);
-      const deal = brush && qty > 0;
-      const save = deal ? Math.floor(sub * d.discount / 100) : 0;
-      const total = sub - save;
-      tween(out.sub, sub); out.save.textContent = money(save); tween(out.total, total);
-      $('[data-qty]', kit).textContent = qty;
-      $('[data-opt="wax"]', kit).classList.toggle('is-on', qty > 0);
-      $('[data-opt="brush"]', kit).classList.toggle('is-on', brush);
-      $('.buy__label', addBtn).textContent = deal ? 'Add the kit to bag' : 'Add to bag';
-      const want = qty > 0 && brush ? 0 : qty > 0 ? 1 : brush ? 2 : 0;
-      if (want !== shown) { stage.forEach((im, i) => im.classList.toggle('is-on', i === want)); shown = want; }
-      addBtn.disabled = !sub;
-    }
-    out.sub.dataset.v = qty * d.waxPrice + +d.brushPrice;
-    out.total.dataset.v = out.sub.dataset.v - Math.floor(out.sub.dataset.v * d.discount / 100);
-    $$('[data-step]', kit).forEach(b => b.addEventListener('click', () => { qty = Math.max(0, Math.min(6, qty + +b.dataset.step)); update(); }));
-    $('[data-brush-toggle]', kit).addEventListener('click', e => { brush = !brush; e.currentTarget.setAttribute('aria-pressed', brush); update(); });
-    addBtn.addEventListener('click', async e => {
-      const list = [];
-      if (qty) list.push({ id: d.waxId, quantity: qty, name: d.waxName, price: d.waxPrice, img: d.waxImg });
-      if (brush) list.push({ id: d.brushId, quantity: 1, name: d.brushName, price: d.brushPrice, img: d.brushImg });
-      flyFrom(e.currentTarget, d.waxImg); preCount(list.reduce((a, i) => a + i.quantity, 0));
-      const [ok] = await Promise.all([addItems(list), wait(450)]);
-      render(); if (ok) openCart();
-    });
-  });
-
   /* ---------- Product page ---------- */
   $$('.pdp').forEach(pdp => {
     const add = $('[data-pdp-add]', pdp), qtyOut = $('[data-pdp-qty]', pdp);
@@ -338,7 +408,7 @@
     if (vjson) {
       const variants = JSON.parse(vjson.textContent);
       const first = $('.buy__label', add).textContent.trim();
-      const label = first === 'Sold out' ? 'Add to bag' : first;
+      const label = first === tr('soldOut') ? tr('add') : first;
       // a value is crossed out when no in-stock variant has it together with the other picked values
       const markOut = picked => $$('.pdp__opt', pdp).forEach((f, oi) => $$('input', f).forEach(inp => {
         const out = !variants.some(x => x.available && x.options[oi] === inp.value && x.options.every((o, j) => j === oi || !picked[j] || o === picked[j]));
@@ -350,9 +420,9 @@
         const v = variants.find(x => x.options.every((o, i) => o === picked[i]));
         const lab = $('.buy__label', add), proxy = bar && $('[data-pdp-proxy]', bar);
         markOut(picked);
-        if (!v) { add.disabled = true; lab.textContent = 'Unavailable'; if (proxy) { proxy.disabled = true; $('.buy__label', proxy).textContent = 'Unavailable'; } return; }
+        if (!v) { add.disabled = true; lab.textContent = tr('unavailable'); if (proxy) { proxy.disabled = true; $('.buy__label', proxy).textContent = tr('unavailable'); } return; }
         add.dataset.add = v.id; add.dataset.price = v.price; add.disabled = !v.available;
-        lab.textContent = v.available ? label : 'Sold out';
+        lab.textContent = v.available ? label : tr('soldOut');
         if (proxy) { proxy.disabled = !v.available; $('.buy__label', proxy).textContent = lab.textContent; }
         const u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
         paint();
