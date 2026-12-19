@@ -27,7 +27,7 @@
     /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
     addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
   </script>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxuygoyc">
+  <link rel="stylesheet" href="/assets/doma.css?v=mxv19vxp">
   <style>
     @media (hover: hover) and (pointer: fine) {
       :root {
@@ -200,7 +200,7 @@
         "price": 5092,
         "img": "/assets/doma-cut-kit.webp",
         "panel": "#f6b6d4",
-        "size": "Wax + brush · 15% off",
+        "size": "Wax + brush · [percent]% off",
         "available": true
       }]
 </script>
@@ -265,6 +265,6 @@
       }
     };
   </script>
-  <script src="/assets/doma.js?v=mxuygoyc" defer></script>
+  <script src="/assets/doma.js?v=mxv19vxp" defer></script>
 </body>
 </html>

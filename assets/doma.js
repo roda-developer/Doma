@@ -11,7 +11,9 @@
     oneLess: 'One less', oneMore: 'One more', remove: 'Remove', suggestions: 'Complete the look', favourites: 'Our favourites', addNamed: 'Add {{ name }} to bag', addShort: 'Add' };
   const trHtml = (k, vars = {}) => esc(tr(k, Object.fromEntries(Object.keys(vars).map(n => [n, '@@' + n + '@@']))))
     .replace(/@@(\w+)@@/g, (m, n) => vars[n]);
-  const tr = (k, vars = {}) => String((D.t && D.t[k]) || T0[k]).replace(/{{\s*(\w+)\s*}}/g, (m, n) => n in vars ? vars[n] : m);
+  // Liquid's t filter already escapes the text (' → &#39;): decode it once so esc() doesn't escape it twice
+  const unesc = s => { const ta = document.createElement('textarea'); ta.innerHTML = s; return ta.value; };
+  const tr = (k, vars = {}) => String((D.t && D.t[k] && unesc(D.t[k])) || T0[k]).replace(/{{\s*(\w+)\s*}}/g, (m, n) => n in vars ? vars[n] : m);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -219,7 +221,10 @@
     const by = new Map();
     const add = (t, a) => { if (a > 0) by.set(t, (by.get(t) || 0) + a); };
     cart.items.forEach(i => (i.line_level_discount_allocations || []).forEach(d => add(d.discount_application.title, d.amount)));
-    (cart.cart_level_discount_applications || []).forEach(d => add(d.title, d.total_allocated_amount));
+    // /cart.js lists the applications themselves; /cart/update.js lists allocations ({ amount, discount_application })
+    (cart.cart_level_discount_applications || []).forEach(d => d.discount_application
+      ? add(d.discount_application.title, d.amount)
+      : add(d.title, d.total_allocated_amount));
     return [...by];
   }
   function renderSum() {

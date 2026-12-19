@@ -150,7 +150,7 @@ PRODUCTS['styling-brush'].metafields.doma = mf({
   upsell: PRODUCTS['doma-kit'], upsell_title: 'Add the wax, save [percent]%', panel_color: '#ffe3f0', star_color: '#ffb6dc',
 });
 PRODUCTS['doma-kit'].metafields.doma = mf({
-  cutout: { src: A('doma-cut-kit.webp') }, tagline: 'Wax stick and brush, 15% off together', size: 'Wax + brush · 15% off',
+  cutout: { src: A('doma-cut-kit.webp') }, tagline: 'Wax stick and brush, [percent]% off together', size: 'Wax + brush · [percent]% off',
   highlights: ['One Styling Hair Wax and one Styling Brush', '15% less than buying them separately', 'Boxed, ready to gift'],
   how_to: 'Swipe the wax along the parting and over the baby hairs.\nBrush it toward your style.\nCap the stick and take it with you.',
   panel_color: '#f6b6d4', star_color: '#ffe3f0',

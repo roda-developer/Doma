@@ -18,8 +18,8 @@ Namespace and key exactly as below. Every one is optional: when a product leaves
 | Name | Namespace and key | Type | Where it shows |
 |---|---|---|---|
 | Cut-out | `doma.cutout` | File (image) | Coloured panel on cards and the product page |
-| Tagline | `doma.tagline` | Single line text | Line under the product name |
-| Size or format | `doma.size` | Single line text | Next to the price |
+| Tagline | `doma.tagline` | Single line text | Line under the product name (takes [percent], [saving], [amount]) |
+| Size or format | `doma.size` | Single line text | Next to the price (takes [percent], [saving], [amount]) |
 | Highlights | `doma.highlights` | Single line text, **list** | "Why you'll love it" |
 | How to use | `doma.how_to` | Multi-line text | One step per line, numbered |
 | How to use video | `doma.how_to_video` | File (video) | Next to the steps |

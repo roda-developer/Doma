@@ -66,14 +66,14 @@
   <div class="pdp__info">
     <div class="pdp__head">
       <h1 class="display pdp__title" id="pdp-title-{{ section.id }}">{{ product.title }}</h1>
-      {%- if sub != blank -%}<p class="pdp__sub">{{ sub }}</p>{%- endif -%}
+      {%- if sub != blank -%}<p class="pdp__sub">{%- render 'fill', text: sub -%}</p>{%- endif -%}
       <p class="pdp__price">
         <span data-pdp-price>{{ v.price | money_without_trailing_zeros }}</span>
         {%- if v.compare_at_price > v.price -%}
           <s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>
           {%- assign off = v.compare_at_price | minus: v.price | money_without_trailing_zeros -%}<span class="pdp__save">{{ 'product.save' | t: amount: off }}</span>
         {%- endif -%}
-        {%- if size != blank -%}<span class="pdp__size">{{ size }}</span>{%- endif -%}
+        {%- if size != blank -%}<span class="pdp__size">{%- render 'fill', text: size -%}</span>{%- endif -%}
       </p>
       {%- if s.show_payment_icons -%}{%- render 'payment-icons' -%}{%- endif -%}
       {%- for block in section.blocks -%}
