@@ -423,7 +423,6 @@ html.bag-open, html.bag-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .drawer.is-entering .line { animation: none; } .drawer__empty-star { animation: none; } }
 
 .line__price s, .cartpage__price s { font-size: 14px; font-weight: 500; opacity: .6; }
-.drawer__keep { justify-self: center; margin: -2px 0 2px; font-size: 15px; }
 
 /* ---------- Bag summary: subtotal, each discount, total ---------- */
 .sum { display: grid; gap: 6px; margin: 0; font-variant-numeric: tabular-nums; }

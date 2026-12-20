@@ -26,7 +26,6 @@
         <p>{{ 'cart.shipping_note' | t }}{%- if free > 0 %} {{ 'cart.free_page' | t: amount: free_amt }}{%- endif -%}</p>
         <div class="actions">
           <button class="buy" type="submit" name="checkout"><span class="buy__label">{{ 'cart.checkout' | t }}</span></button>
-          <a class="ulink" href="{{ routes.all_products_collection_url }}">{{ 'cart.keep_shopping' | t }}</a>
           <button class="ulink cartpage__update" type="submit" name="update">{{ 'cart.update' | t }}</button>
         </div>
       </div>
