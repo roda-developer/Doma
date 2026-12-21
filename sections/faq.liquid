@@ -7,7 +7,7 @@
   <div class="faq__list rise" style="--d: 160ms">
     {%- for block in section.blocks -%}
       <details class="qa" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
-        <summary>{{ block.settings.q }}<span class="pm" aria-hidden="true"></span></summary>
+        <summary>{{ block.settings.title }}<span class="pm" aria-hidden="true"></span></summary>
         <div class="qa__a">{%- render 'fill', text: block.settings.a -%}</div>
       </details>
     {%- endfor -%}
@@ -23,7 +23,7 @@
   ],
   "blocks": [
     { "type": "qa", "name": "Question", "settings": [
-      { "type": "text", "id": "q", "label": "Question", "default": "What hair types is it for?" },
+      { "type": "text", "id": "title", "label": "Question", "default": "What hair types is it for?" },
       { "type": "richtext", "id": "a", "label": "Answer", "default": "<p>Answer.</p>" }
     ] }
   ],
