@@ -628,6 +628,82 @@
   /* ---------- Product details: open side by side on desktop, folded on phones ---------- */
   if (matchMedia('(max-width: 759px)').matches) $$('[data-fold]').forEach((d, i) => { if (i) d.open = false; });
 
+  /* ---------- Remembered email: every sign-up form saves it so checkout can start with it ---------- */
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const savedEmail = () => store.get('doma:email');
+  $$('form').forEach(f => {
+    const inp = $('input[name="contact[email]"]', f); if (!inp) return;
+    f.addEventListener('submit', () => { const v = inp.value.trim(); if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) store.set('doma:email', v); });
+  });
+  // Bag: the checkout link carries the email (Shopify fills the contact field with checkout[email])
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-checkout]'); const m = savedEmail();
+    if (!a || !m) return;
+    const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('checkout[email]', m); a.href = u.href;
+  }, true);
+  // Cart page: save the quantities first, then go to checkout with the email
+  const cartForm = $('form.cartpage');
+  if (cartForm) cartForm.addEventListener('submit', async e => {
+    const m = savedEmail();
+    if (!m || !e.submitter || e.submitter.name !== 'checkout' || D.preview) return;
+    e.preventDefault(); e.submitter.setAttribute('aria-busy', 'true');
+    const fd = new FormData(cartForm);
+    await fetch((D.routes.cartUpdate || '/cart/update') + '.js', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => null);
+    location.href = '/checkout?checkout%5Bemail%5D=' + encodeURIComponent(m);
+  });
+
+  /* ---------- Email pop-up: once per visitor, after a few seconds or halfway down the page ---------- */
+  const pop = $('[data-pop]');
+  if (pop) {
+    const DAY = 864e5, state = ($('[data-pop-state]', pop) || {}).dataset?.popState || '';
+    const posted = /[?&]customer_posted=true/.test(location.search) || location.hash === '#news-pop';
+    const fine = $('[data-pop-fine]', pop);
+    const show = () => {
+      if (!pop.hidden) return;
+      pop.hidden = false; void pop.offsetWidth; pop.classList.add('is-on');
+    };
+    const hide = (remember = true) => {
+      if (remember) store.set('doma:pop', String(Date.now()));
+      pop.classList.remove('is-on');
+      setTimeout(() => { if (!pop.classList.contains('is-on')) pop.hidden = true; }, 320);
+    };
+    const done = (titleKey = 'done', text) => {
+      pop.classList.add('is-done');
+      $('[data-pop-title]', pop).textContent = $('[data-pop-title]', pop).dataset[titleKey] || '';
+      $('[data-pop-text]', pop).textContent = text || $('[data-pop-text]', pop).dataset.done || '';
+      store.set('doma:pop', 'in');
+    };
+    $('[data-pop-close]', pop).addEventListener('click', () => hide());
+    pop.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    if (D.preview) $('form', pop).addEventListener('submit', e => { e.preventDefault(); done(); setTimeout(() => hide(false), 6000); });
+
+    if (location.hash === '#news-pop' && state) {
+      // Shopify reloads the page after the pop-up form: stay where they were and answer in the card
+      history.replaceState(null, '', location.pathname + location.search.replace(/[?&]customer_posted=true/, '').replace(/^&/, '?'));
+      if (state === 'ok') { done(); show(); setTimeout(() => hide(false), 6000); }
+      else if (state === 'dup') { done('done', fine.dataset.dup); show(); setTimeout(() => hide(false), 6000); }
+      else { fine.textContent = fine.dataset.bad; fine.classList.add('is-alert'); fine.setAttribute('role', 'alert'); show(); $('#pop-email', pop).focus({ preventScroll: true }); }
+    } else {
+      const last = store.get('doma:pop');
+      const away = last === 'in' || savedEmail() || posted || (last && Date.now() - +last < 30 * DAY);
+      if (!away || D.preview) {
+        const delay = Math.max(3, +pop.dataset.delay || 12) * 1000;
+        let t = setTimeout(go, delay);
+        function go() {
+          clearTimeout(t); removeEventListener('scroll', onScroll);
+          // never on top of the open bag: wait until it closes
+          if (document.documentElement.classList.contains('bag-open')) { t = setTimeout(go, 1500); return; }
+          show();
+        }
+        const onScroll = () => { const max = document.documentElement.scrollHeight - innerHeight; if (max > 0 && scrollY / max > .5) go(); };
+        addEventListener('scroll', onScroll, { passive: true });
+      }
+    }
+  }
+
   /* ---------- Newsletter in preview ---------- */
   if (D.preview) $$('form.news-form, form.contact__form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); toast("You're in (the preview doesn't send anything)"); f.reset(); }));
 })();

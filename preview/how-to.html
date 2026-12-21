@@ -27,7 +27,7 @@
     /* Page-to-page transitions: when the browser animates the change, skip the in-page entrances so nothing plays twice */
     addEventListener('pagereveal', e => { if (e.viewTransition) { document.documentElement.classList.add('vt'); e.viewTransition.finished.finally(() => setTimeout(() => document.documentElement.classList.remove('vt'), 50)); } });
   </script>
-  <link rel="stylesheet" href="/assets/doma.css?v=mxw21ang">
+  <link rel="stylesheet" href="/assets/doma.css?v=mxxg1nmj">
   <style>
     @media (hover: hover) and (pointer: fine) {
       :root {
@@ -101,6 +101,7 @@
 
 
 </div>
+<div id="shopify-section-videos" class="shopify-section"></div>
 <div id="shopify-section-kit" class="shopify-section"><section class="combo" id="kit" aria-labelledby="bd-kit" data-combo>
   <div class="combo__head">
     <h2 class="display combo__title" id="bd-kit">Better together</h2>
@@ -261,6 +262,16 @@
 </div>
 <p class="toast" role="status" aria-live="polite" data-toast></p>
 
+  <div id="shopify-section-news-popup" class="shopify-section"><div class="pop" role="dialog" aria-modal="false" aria-labelledby="pop-title" data-pop data-delay="12" hidden>
+  <span class="pop__star" aria-hidden="true"></span>
+  <button class="pop__close" type="button" aria-label="Close" data-pop-close><i></i><i></i></button>
+  <h2 class="display pop__title" id="pop-title" data-pop-title data-done="You&#39;re in">Hear it first</h2>
+  <p class="pop__text" data-pop-text data-done="Talk soon. Keep an eye on your inbox.">Launches, restocks and styling tips. An email every now and then, never spam.</p><form method="post" action="/contact" class="news-form pop__form" id="news-pop"><input type="hidden" name="contact[tags]" value="newsletter">
+    <label class="visually-hidden" for="pop-email">Your email</label>
+    <input id="pop-email" type="email" name="contact[email]" placeholder="you@email.com" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+    <button class="buy buy--light" type="submit"><span class="buy__label">Sign up</span></button>
+    <span hidden data-pop-state=""></span></form><p class="pop__fine" data-pop-fine data-dup="You&#39;re already on the list. Talk soon." data-bad="That email doesn't look right. Check it and try again.">You can unsubscribe from any email.</p>
+</div></div>
   <script>
     window.DOMA = {
       routes: { cartAdd: "/cart/add", cart: "#", cartChange: "/cart/change", cartUpdate: "/cart/update", all: "collection.html" },
@@ -278,6 +289,6 @@
       }
     };
   </script>
-  <script src="/assets/doma.js?v=mxw21ang" defer></script>
+  <script src="/assets/doma.js?v=mxxg1nmj" defer></script>
 </body>
 </html>

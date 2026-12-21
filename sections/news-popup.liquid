@@ -1,0 +1,55 @@
+{%- comment -%}
+  Email pop-up: asks first-time visitors for their email once, a few seconds in.
+  Signing up uses Shopify's customer form (tag "newsletter"), so the person shows up in Customers
+  as subscribed to email marketing and can be reached from Shopify Email.
+  Never shown on the cart, the password page or account pages, nor to signed-in customers.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign skip = false -%}
+{%- if template.name == 'cart' or template.name == 'password' or template.directory == 'customers' -%}{%- assign skip = true -%}{%- endif -%}
+{%- if customer -%}{%- assign skip = true -%}{%- endif -%}
+{%- if s.enabled and skip == false -%}
+<div class="pop" role="dialog" aria-modal="false" aria-labelledby="pop-title" data-pop data-delay="{{ s.delay }}" hidden>
+  <span class="pop__star" aria-hidden="true"></span>
+  <button class="pop__close" type="button" aria-label="Close" data-pop-close><i></i><i></i></button>
+  <h2 class="display pop__title" id="pop-title" data-pop-title data-done="{{ s.thanks_heading | escape }}">{{ s.heading }}</h2>
+  <p class="pop__text" data-pop-text data-done="{{ s.thanks | escape }}">{{ s.text }}</p>
+  {%- if s.perk != blank -%}<p class="news-perk pop__perk" data-pop-perk>{{ s.perk }}</p>{%- endif -%}
+  {%- form 'customer', class: 'news-form pop__form', id: 'news-pop' -%}
+    {%- if form.errors -%}
+      {%- assign err = form.errors.messages.email | append: '' | downcase -%}
+      {%- if err contains 'taken' or err contains 'already' or err contains 'exist' -%}
+        {%- assign pop_state = 'dup' -%}
+      {%- else -%}
+        {%- assign pop_state = 'bad' -%}
+      {%- endif -%}
+    {%- elsif form.posted_successfully? -%}
+      {%- assign pop_state = 'ok' -%}
+    {%- endif -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <label class="visually-hidden" for="pop-email">{{ 'newsletter.email' | t }}</label>
+    <input id="pop-email" type="email" name="contact[email]" placeholder="you@email.com" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+    <button class="buy buy--light" type="submit"><span class="buy__label">{{ s.button | default: 'Sign up' }}</span></button>
+    <span hidden data-pop-state="{{ pop_state }}"></span>
+  {%- endform -%}
+  <p class="pop__fine" data-pop-fine data-dup="{{ s.already | escape }}" data-bad="That email doesn't look right. Check it and try again.">{{ s.fine_print }}</p>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Email pop-up",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the email pop-up", "default": true, "info": "It shows once per visitor, never on the bag page or to signed-in customers. If they close it, it stays away for 30 days." },
+    { "type": "range", "id": "delay", "label": "Seconds before it shows", "min": 3, "max": 60, "step": 1, "unit": "s", "default": 12, "info": "It also shows if they scroll halfway down the page first." },
+    { "type": "text", "id": "perk", "label": "What they get for signing up", "info": "Only if you really offer it, for example: 10% off your first order. Leave empty to hide." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hear it first" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Launches, restocks and styling tips. An email every now and then, never spam." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Sign up" },
+    { "type": "text", "id": "fine_print", "label": "Small print", "default": "You can unsubscribe from any email." },
+    { "type": "text", "id": "thanks_heading", "label": "Thank-you heading", "default": "You're in" },
+    { "type": "textarea", "id": "thanks", "label": "Thank-you message", "default": "Talk soon. Keep an eye on your inbox." },
+    { "type": "text", "id": "already", "label": "Already signed up message", "default": "You're already on the list. Talk soon." }
+  ]
+}
+{% endschema %}

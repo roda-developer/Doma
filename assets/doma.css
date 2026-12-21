@@ -1092,3 +1092,37 @@ a.pager__n:hover { background: var(--tone); }
 /* Search form on the light ground: visible edge and focus */
 .plain .news-form { width: 100%; box-shadow: 0 0 0 1.5px var(--bebe); }
 .plain .news-form:focus-within { box-shadow: 0 0 0 2px var(--vino); }
+
+/* ---------- Email pop-up: a wine card that rises from the corner, once per visitor ---------- */
+.pop {
+  position: fixed; left: var(--m); bottom: var(--m); z-index: 70; width: min(400px, calc(100% - 2 * var(--m)));
+  display: grid; gap: 10px; justify-items: start; padding: 30px 26px 22px; overflow: hidden; isolation: isolate;
+  border-radius: 28px; background: var(--vino); color: var(--white);
+  box-shadow: 0 40px 80px -30px rgb(60 0 38 / .55);
+  opacity: 0; transform: translateY(24px); transition: opacity .25s, transform .3s var(--ease);
+}
+.pop[hidden] { display: none; }
+.pop.is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.pop__star { position: absolute; z-index: -1; right: -70px; top: -70px; width: 200px; aspect-ratio: 1; background: var(--vino-3); -webkit-mask: var(--star-mask) center/contain no-repeat; mask: var(--star-mask) center/contain no-repeat; }
+.pop__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .12); cursor: var(--cur-hover, pointer); transition: background-color .2s, transform .45s var(--spring); }
+.pop__close:hover { background: rgb(255 255 255 / .22); transform: rotate(90deg); }
+.pop__close:active { transform: rotate(90deg) scale(.92); }
+.pop__close:focus-visible { outline-color: var(--bebe); }
+.pop__close i { position: absolute; left: 14px; right: 14px; top: 21px; height: 2px; border-radius: 2px; background: var(--white); transform: rotate(45deg); }
+.pop__close i + i { transform: rotate(-45deg); }
+.pop__title { margin: 0; padding-right: 44px; color: var(--bebe); font-size: clamp(34px, 3vw, 44px); }
+.pop__text { margin: 0; font-size: 16px; }
+.pop__perk { margin-top: 2px; }
+.pop__form { width: 100%; margin-top: 6px; }
+.pop__form .buy { padding: 0 20px; }
+.pop :focus-visible { outline-color: var(--bebe); }
+.pop__fine { margin: 2px 0 0 4px; font-size: 13px; opacity: .8; }
+.pop__fine.is-alert { color: var(--bebe); font-weight: 600; opacity: 1; }
+.pop.is-done .pop__form, .pop.is-done .pop__perk { display: none; }
+.pop.is-done .pop__fine { display: none; }
+@media (max-width: 759px) {
+  .pop { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 26px 20px 18px; border-radius: 24px; }
+  .bag-open .pop { visibility: hidden; }
+}
+.bag-open .pop { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pop, .pop.is-on { transform: none; transition: opacity .2s; } .pop__close:hover { transform: none; } }
