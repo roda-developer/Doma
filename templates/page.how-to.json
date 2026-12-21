@@ -106,10 +106,38 @@
         "q4",
         "q5"
       ]
+    },
+    "videos": {
+      "type": "ugc-videos",
+      "settings": {
+        "anchor": "videos",
+        "heading": "Watch it in action",
+        "text": "Short videos of the routine, from swipe to finished style."
+      },
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {}
+        },
+        "v2": {
+          "type": "video",
+          "settings": {}
+        },
+        "v3": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ]
     }
   },
   "order": [
     "howto",
+    "videos",
     "kit",
     "faq"
   ]
