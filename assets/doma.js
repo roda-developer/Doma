@@ -628,38 +628,21 @@
   /* ---------- Product details: open side by side on desktop, folded on phones ---------- */
   if (matchMedia('(max-width: 759px)').matches) $$('[data-fold]').forEach((d, i) => { if (i) d.open = false; });
 
-  /* ---------- Remembered email: every sign-up form saves it so checkout can start with it ---------- */
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: k => { try { localStorage.removeItem(k); } catch (e) {} },
   };
-  const savedEmail = () => store.get('doma:email');
-  $$('form').forEach(f => {
-    const inp = $('input[name="contact[email]"]', f); if (!inp) return;
-    f.addEventListener('submit', () => { const v = inp.value.trim(); if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) store.set('doma:email', v); });
-  });
-  // Bag: the checkout link carries the email (Shopify fills the contact field with checkout[email])
-  document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[data-checkout]'); const m = savedEmail();
-    if (!a || !m) return;
-    const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('checkout[email]', m); a.href = u.href;
-  }, true);
-  // Cart page: save the quantities first, then go to checkout with the email
-  const cartForm = $('form.cartpage');
-  if (cartForm) cartForm.addEventListener('submit', async e => {
-    const m = savedEmail();
-    if (!m || !e.submitter || e.submitter.name !== 'checkout' || D.preview) return;
-    e.preventDefault(); e.submitter.setAttribute('aria-busy', 'true');
-    const fd = new FormData(cartForm);
-    await fetch((D.routes.cartUpdate || '/cart/update') + '.js', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => null);
-    location.href = '/checkout?checkout%5Bemail%5D=' + encodeURIComponent(m);
-  });
+  // Shopify's checkout ignores checkout[email], so the email is no longer kept (clean up old visits)
+  store.del('doma:email');
+  // Shopify only adds customer_posted=true once a sign-up form went through: from then on, no pop-up
+  const posted = /[?&]customer_posted=true/.test(location.search);
+  if (posted) store.set('doma:pop', 'in');
 
   /* ---------- Email pop-up: once per visitor, after a few seconds or halfway down the page ---------- */
   const pop = $('[data-pop]');
   if (pop) {
     const DAY = 864e5, state = ($('[data-pop-state]', pop) || {}).dataset?.popState || '';
-    const posted = /[?&]customer_posted=true/.test(location.search) || location.hash === '#news-pop';
     const fine = $('[data-pop-fine]', pop);
     const show = () => {
       if (!pop.hidden) return;
@@ -688,7 +671,7 @@
       else { fine.textContent = fine.dataset.bad; fine.classList.add('is-alert'); fine.setAttribute('role', 'alert'); show(); $('#pop-email', pop).focus({ preventScroll: true }); }
     } else {
       const last = store.get('doma:pop');
-      const away = last === 'in' || savedEmail() || posted || (last && Date.now() - +last < 30 * DAY);
+      const away = last === 'in' || posted || (last && Date.now() - +last < 30 * DAY);
       if (!away || D.preview) {
         const delay = Math.max(3, +pop.dataset.delay || 12) * 1000;
         let t = setTimeout(go, delay);
